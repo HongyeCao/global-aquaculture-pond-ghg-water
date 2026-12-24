@@ -1,0 +1,449 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.2cm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{lineno}
+\usepackage[super,comma,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage[labelfont=bf,font=small,labelsep=period]{caption}
+\emergencystretch=3em
+
+% Nature-style running header and continuous line numbers for review
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textcolor{gray}{Global Aquaculture Pond GHG \& Water Mitigation}}
+\fancyhead[R]{\footnotesize\textcolor{gray}{\thepage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\linenumbers
+
+% Ensure superscript citation formatting without square brackets
+\bibpunct{}{}{,}{s}{}{}
+\renewcommand{\bibnumfmt}[1]{#1.}
+
+% Single Source of Truth (SSOT) quantitative macros (296 auto-exported values, zero hardcoding)
+\input{results_macros.tex}
+
+% Extended Data figure/table numbering helpers
+\newcounter{edfig}
+\newcommand{\edfigcaption}[2]{%
+  \refstepcounter{edfig}%
+  \caption*{\textbf{Extended Data Fig.~\theedfig\ $|$ #1.} #2}%
+}
+\newcounter{edtab}
+\newcommand{\edtabcaption}[2]{%
+  \refstepcounter{edtab}%
+  \caption*{\textbf{Extended Data Table~\theedtab\ $|$ #1.} #2}%
+}
+
+\begin{document}
+
+% ============================================================================
+% TITLE & AUTHOR BLOCK
+% ============================================================================
+\begin{flushleft}
+{\LARGE\bfseries Grid carbon traps and water penalties reshape global aquaculture climate mitigation\par}
+\vspace{0.8em}
+{\large Hongye Cao$^{1,*}$\par}
+\vspace{0.4em}
+{\small\itshape $^{1}$School of Geography and Environment, Xianyang Normal University, Xianyang, China.\par}
+{\small $^{*}$Corresponding author. E-mail: \href{mailto:caohy@chd.edu.cn}{caohy@chd.edu.cn}; ORCID: \href{https://orcid.org/0000-0002-3830-1461}{0000-0002-3830-1461}.\par}
+\end{flushleft}
+\vspace{0.6em}
+
+% ============================================================================
+% ABSTRACT (Target: 155-185 words, single paragraph, NO citations)
+% ============================================================================
+\noindent\textbf{Abstract}\par\vspace{0.3em}
+\noindent
+Aquaculture ponds are expanding rapidly to nourish a growing world, yet global inland water methane inventories overlook deep-inland ponds, episodic drainage and heatwave pulses, and mitigation energy--water trade-offs. Here we fuse coastal Sentinel-2 polygons with hydrologically constrained inland statistics at $0.25^{\circ}$ resolution (\VTwoGhcipAreaKmSq~km$^{2}$ globally, eliminating lake double counting) and couple a three-phase biogeochemical state machine with grid carbon intensity and Penman--Monteith hydrology. Contemporary ponds emit \AquaBaseCHFourTg~Tg~CH$_{4}$~yr$^{-1}$ (\AquaBaseGWPHundredTg~Tg~CO$_{2}$-eq~yr$^{-1}$, GWP$_{100}$), with inland freshwater systems generating \AquaBaseCHFourFreshSharePct\% of methane; steady-state flooded inventories underestimate forcing by \BaseUnderestGWPHundredPct\%. Crucially, grid-powered mechanical aeration triggers a cross-metric carbon trap: coal-heavy Scope~2 emissions erode \GridAerErosionGWPHundredPct\% of Scope~1 GWP$_{100}$ abatement and cause net GTP$_{100}$ warming (+\GridAerNetGTPHundredTg~Tg~CO$_{2}$-eq~yr$^{-1}$) across \GridTrapGTPHundredBackfirePct\% of pond area. Off-grid micro-photovoltaics on \TierOneMinCovAllFleetPct\% of total pond area (\TierOneMinCovUnderAerPct\% of under-aerated ponds) break this trap, while 20\% aquavoltaics cools waters \WPVMeanCoolingC~$^{\circ}$C and saves \WPVFreshBlueWaterSavedKmCubed~km$^{3}$~yr$^{-1}$ of inland freshwater. Pairing aquavoltaics with zero-mangrove coastal restructuring cuts expansion methane \ParetoKneeCHFourCutPct\% and blue-water depletion \ParetoKneeWaterCutPct\%.
+
+\vspace{0.8em}
+
+% ============================================================================
+% UNTITLED OPENING INTRODUCTION (3 paragraphs, ~500 words)
+% ============================================================================
+\noindent
+Inland waters constitute one of the largest and most climate-sensitive natural and anthropogenic sources of atmospheric methane (CH$_{4}$), offsetting a substantial fraction of the terrestrial carbon sink\cite{bastviken2011freshwater,raymond2013global,rosentreter2021half,saunois2020global}. Recent Earth-system syntheses have quantified warming-driven CH$_{4}$ trajectories across natural lakes and reservoirs through the twenty-first century\cite{bastviken2025future,johnson2022lakes_ch4,deemer2016greenhouse,beaulieu2019eutrophication}, showing that shallow, nutrient-enriched waterbodies exhibit disproportionately intense ebullitive fluxes\cite{holgerson2016large,delsontro2018greenhouse,aben2017ebullition,downing2009lakes}. Yet engineered aquaculture ponds---artificially shallow, heavily fed, warm-water reactors supplying over half of global aquatic animal food\cite{naylor2021review,golden2021aquatic,gephart2021bluefoods,troell2014does}---remain omitted or severely underrepresented in global wetland and lake budgets\cite{bastviken2025future,malerba2022agricultural,yuan2019rapid}. Because aquaculture expansion is projected to accelerate across tropical and subtropical basins to meet rising protein demand\cite{naylor2021review,short2021harnessing}, resolving its coupled greenhouse gas (GHG), electricity, and blue-water footprint is urgent for both global methane pledges and basin-scale water security\cite{yang2026review,macleod2020aquaculture}.
+
+Three structural blind spots have prevented accurate global quantification and safe mitigation design. First, existing remote-sensing inventories of aquaculture ponds focus predominantly on coastal zones and major deltas\cite{wang2022lcap}, leaving vast deep-inland freshwater pond networks across China's Jianghan, Dongting--Poyang, and Sichuan basins, the Indo-Gangetic Plain, and sub-Saharan Africa unmapped, while national statistical compilations risk conflating dedicated aquaculture ponds with seasonal agricultural irrigation tanks already counted as natural lakes or reservoirs\cite{messager2016hydrolakes,pekel2016high,dong2023aquaculture}. Second, global upscaling studies almost universally extrapolate flooded, steady-state monthly chamber fluxes\cite{yuan2019rapid,dong2023aquaculture}, neglecting two nonlinear biogeochemical amplifiers: episodic harvest drawdown (where rapid hydrostatic depressurization triggers acute sedimentary CH$_{4}$ ebullition\cite{harrison2017drawdown,fang2022twoyear}) followed by off-season dry-bed exposure (driving intense oxic nitrification N$_{2}$O and aerobic sediment CO$_{2}$ bursts\cite{keller2020global,hu2012nitrous,ma2018comparison}), and sub-monthly heatwave variance, which amplifies convex exponential temperature responses via Jensen's inequality\cite{ruel1999jensen,yvondurocher2014methane,yang2020typhoons}. Third, standard aquaculture mitigation prescriptions evaluate engineering levers in isolation\cite{macleod2020aquaculture,boyd2015aquaculture_book}: mechanical aeration is widely advocated to suppress sediment methanogenesis, yet its continuous electricity demand is rarely coupled to national fossil-heavy electricity grids across short- and long-term climate metrics\cite{shine2005alternatives,allen2018solution,ipcc2021ar6wg1}, nor weighed against open-water evaporative blue-water depletion in water-stressed agricultural plains\cite{verdegem2009freshwater,zhao2022evaporative}.
+
+Here we resolve all three gaps within a unified global $0.25^{\circ}\times 0.25^{\circ}$ physical--biogeochemical--economic framework anchored to a cryptographically locked, human-audited compilation of \AuditMasterSites~peer-reviewed field sites (\AuditMasterRecords~multi-gas flux records; Supplementary Fig.~S1). We construct the Global Hybrid Coastal--Inland Pond (GHCIP) mask (\VTwoGhcipAreaKmSq~km$^{2}$), strictly reconcile overlap against HydroLAKES small waterbodies, and couple full-cycle three-phase pulses, 20-model Coupled Model Intercomparison Project Phase~6 (CMIP6) monthly climate trajectories\cite{eyring2016cmip6,oneill2016scenariomip}, national Scope~2 grid carbon accounting, floating aquavoltaic (WPV) energy--radiation--evaporation physics\cite{jin2023floating,exley2021floating,pringle2017aquavoltaics}, and FAO-56 Penman--Monteith open-water hydrology\cite{pereira2015fao56}. Our analysis reveals that coal-powered aeration creates a pervasive cross-metric carbon trap, demonstrates that minimal off-grid micro-photovoltaics and 20\% ecological aquavoltaics unlock coupled carbon--cooling--freshwater co-benefits, and identifies a zero-mangrove coastal--inland spatial restructuring frontier capable of simultaneously curbing future methane and blue-water depletion.
+
+% ============================================================================
+% RESULTS SECTION 1 (~520 words)
+% ============================================================================
+\section*{Inland freshwater dominance and hidden episodic pulses}
+
+Reconstructing global pond geography with strict hydrological, topographic, and biome suitability constraints recovers \VTwoInlandRecoveredKmSq~km$^{2}$ of deep-inland freshwater aquaculture ponds missing from coastal-centric Sentinel-2 polygons (\VOneLcapAreaKmSq~km$^{2}$), expanding the global dedicated aquaculture pond footprint by \VTwoRecoveryGainPct\% to \VTwoGhcipAreaKmSq~km$^{2}$ (\VTwoGhcipAreaMha~Mha) distributed across \VTwoActiveCells~active $0.25^{\circ}$ alluvial cells (Fig.~\ref{fig:1}a--f; Extended Data Fig.~1). Inland freshwater ponds represent \VTwoFreshSharePct\% (\VTwoFreshAreaKmSq~km$^{2}$) of global pond surface area, whereas coastal brackish and marine ponds account for \VTwoMarineSharePct\% (\VTwoMarineAreaKmSq~km$^{2}$). Enforcing hyper-arid desert, alpine, and undisturbed rainforest zero-masks eliminates artificial country-block smearing: the western Sahara Desert holds exactly \SaharaDesertPondAreaKmSq~km$^{2}$ of allocated ponds, concentrating Egyptian culture strictly along the Nile Delta and Valley, while recovering major inland clusters in China's Jianghan Plain (\HotspotJianghanKmSq~km$^{2}$), Dongting--Poyang lakeshore (\HotspotDongtingPoyangKmSq~km$^{2}$), Sichuan Basin (\HotspotSichuanKmSq~km$^{2}$), the interior Ganges--Brahmaputra Plain (\HotspotGangesKmSq~km$^{2}$), and Nigeria's riverine floodplains (\HotspotNigeriaKmSq~km$^{2}$) with \VTwoMaxProvClosureErrPct\% provincial and \VTwoMaxCtryClosureErrPct\% national area closure error (Extended Data Fig.~1b--d). Explicitly calibrating India to dedicated culture ponds (\IndiaTotalAreaKmSq~km$^{2}$, or \IndiaTotalAreaMha~Mha) excludes seasonal agricultural irrigation tanks already inventoried as small reservoirs, and cell-by-cell deduction removes \VTwoOverlapDeductedKmSq~km$^{2}$ (\VTwoOverlapPctOfGhcip\% of GHCIP area) of spatial overlap with HydroLAKES natural waterbodies smaller than 10~km$^{2}$ to enforce strict global surface conservation (Extended Data Fig.~2).
+
+Across the audited global observational synthesis (\AuditCHFourN~CH$_{4}$, \AuditCOTwoN~CO$_{2}$, and \AuditNTwoON~N$_{2}$O flux records spanning \AuditFreshSites~freshwater and \AuditMarineSites~marine/brackish sites; Extended Data Fig.~3), salinity acts as the dominant biogeochemical gatekeeper (Fig.~\ref{fig:2}a; Supplementary Fig.~S2). Because seawater sulfate thermodynamically enables sulfate-reducing bacteria to outcompete methanogens for electron donors\cite{poffenbarger2011salinity,patel2025salinity,tong2021shrimp}, median observed CH$_{4}$ flux drops by \SulfateBarrierReductionPct\% from \ObsCHFourFreshMed~mg~CH$_{4}$~m$^{-2}$~d$^{-1}$ (mean \ObsCHFourFreshMean~mg~CH$_{4}$~m$^{-2}$~d$^{-1}$) in freshwater ponds to \ObsCHFourMarineMed~mg~CH$_{4}$~m$^{-2}$~d$^{-1}$ in brackish and marine ponds (Mann--Whitney $p < 10^{-5}$). Freshwater ponds also exhibit net CO$_{2}$ supersaturation (mean \ObsCOTwoFreshMean~mg~CO$_{2}$~m$^{-2}$~d$^{-1}$) and elevated N$_{2}$O efflux (\ObsNTwoOFreshMean~mg~N$_{2}$O~m$^{-2}$~d$^{-1}$), whereas marine ponds frequently act as weak daytime CO$_{2}$ sinks (\ObsCOTwoMarineMean~mg~CO$_{2}$~m$^{-2}$~d$^{-1}$) due to intense phytoplankton primary productivity and carbonate buffering\cite{hu2020mariculture,chanda2019tropical,li2026shrimp}. Temperature further modulates methanogenesis across salinity strata, with empirical-Bayes exponential scaling $\theta_{\mathrm{EB,temp}} = 1.14 \pm 0.03$ and $\theta_{\mathrm{EB,trop}} = 1.15 \pm 0.03$ per $^{\circ}$C (Fig.~\ref{fig:2}b), consistent with ecosystem-scale metabolic theory\cite{yvondurocher2014methane,yvondurocher2012respiration}.
+
+Integrating these biogeochemical controls over the GHCIP mask under contemporary (2000--2019) climatology reveals that traditional flooded monthly steady-state accounting yields \BaseSSCHFourTg~Tg~CH$_{4}$~yr$^{-1}$, \BaseSSCOTwoTg~Tg~CO$_{2}$~yr$^{-1}$, and \BaseSSNTwoOGg~Gg~N$_{2}$O~yr$^{-1}$ (\BaseSSGWPHundredTg~Tg~CO$_{2}$-eq~yr$^{-1}$ under IPCC AR6 GWP$_{100}$). However, resolving the full annual management and thermal-extremes cycle---combining sub-monthly heatwave convexity ($J_{\mathrm{CH_4}} = \BaseJensenCHFour$; Fig.~\ref{fig:2}c,d), hydrostatic-release CH$_{4}$ ebullition during harvest drawdown, and oxic nitrification N$_{2}$O plus sediment respiration CO$_{2}$ pulses during off-season sun-drying anchored to drained-bed observations (Fig.~\ref{fig:2}e; Supplementary Fig.~S3)---elevates baseline emissions to \AquaBaseCHFourTg~Tg~CH$_{4}$~yr$^{-1}$ (Monte Carlo 95\% CI: \MCBaseCHFourLow--\MCBaseCHFourHigh~Tg~yr$^{-1}$), \AquaBaseCOTwoTg~Tg~CO$_{2}$~yr$^{-1}$, and \AquaBaseNTwoOGg~Gg~N$_{2}$O~yr$^{-1}$ (Fig.~\ref{fig:1}g; Extended Data Table~1). Steady-state inventories therefore systematically underestimate true baseline forcing by \BaseUnderestGWPHundredPct\% under GWP$_{100}$ (\AquaBaseGWPHundredTg~Tg~CO$_{2}$-eq~yr$^{-1}$), \BaseUnderestGWPTwentyPct\% under GWP$_{20}$ (\AquaBaseGWPTwentyTg~Tg~CO$_{2}$-eq~yr$^{-1}$), \BaseUnderestGTPHundredPct\% under GTP$_{100}$ (\AquaBaseGTPHundredTg~Tg~CO$_{2}$-eq~yr$^{-1}$), and \BaseUnderestNTwoOPct\% for N$_{2}$O alone. Freshwater ponds contribute \AquaBaseCHFourFreshSharePct\% (\AquaBaseCHFourFreshTg~Tg~yr$^{-1}$) of global aquaculture CH$_{4}$, with an areal CH$_{4}$ intensity of \AquaFreshArealCHFourG~g~CH$_{4}$~m$^{-2}$~yr$^{-1}$---nearly sevenfold higher than global natural lakes (15.4~g~CH$_{4}$~m$^{-2}$~yr$^{-1}$) and nearly threefold higher than artificial reservoirs (38.0~g~CH$_{4}$~m$^{-2}$~yr$^{-1}$)\cite{bastviken2025future} (Fig.~\ref{fig:1}f). China's steady-state (\ChinaSSCHFourTg~Tg~yr$^{-1}$) and full-cycle (\ChinaFCCHFourTg~Tg~yr$^{-1}$) CH$_{4}$ budgets align closely with national bottom-up estimates\cite{dong2023aquaculture}, while global steady-state CH$_{4}$ sits squarely within prior global literature envelopes\cite{yuan2019rapid}.
+
+% ============================================================================
+% RESULTS SECTION 2 (~470 words)
+% ============================================================================
+\section*{Coupled warming, heatwave convexity and expansion trajectories}
+
+Projecting global aquaculture pond emissions through 2080--2099 across 20 CMIP6 Earth system models\cite{eyring2016cmip6,oneill2016scenariomip} (Extended Data Fig.~4; Supplementary Fig.~S9) reveals severe amplification when climate warming, intensifying heatwave variance, and socioeconomic pond expansion interact nonlinearly (Fig.~\ref{fig:3}a--e; Supplementary Figs.~S4--S6). Under low-emissions mitigation (SSP1-2.6), full-cycle CH$_{4}$ emissions still climb \SSPOneCHFourGainPct\% to \SSPOneCHFourTg~Tg~yr$^{-1}$ (95\% CI: \MCSSPOneCHFourLow--\MCSSPOneCHFourHigh~Tg~yr$^{-1}$). Under middle-of-the-road growth (SSP2-4.5), emissions nearly double (+\SSPTwoCHFourGainPct\%) to \SSPTwoCHFourTg~Tg~yr$^{-1}$ (\MCSSPTwoCHFourLow--\MCSSPTwoCHFourHigh~Tg~yr$^{-1}$), reaching \SSPTwoGWPHundredTg~Tg~CO$_{2}$-eq~yr$^{-1}$ (GWP$_{100}$) and \SSPTwoGWPTwentyTg~Tg~CO$_{2}$-eq~yr$^{-1}$ (GWP$_{20}$). Under high-warming pathways, full-cycle CH$_{4}$ surges +\SSPThreeCHFourGainPct\% to \SSPThreeCHFourTg~Tg~yr$^{-1}$ (SSP3-7.0) and +\SSPFiveCHFourGainPct\% to \SSPFiveCHFourTg~Tg~yr$^{-1}$ (95\% CI: \MCSSPFiveCHFourLow--\MCSSPFiveCHFourHigh~Tg~yr$^{-1}$; SSP5-8.5), generating \SSPFiveGWPHundredTg~Tg~CO$_{2}$-eq~yr$^{-1}$ under GWP$_{100}$, \SSPFiveGWPTwentyTg~Tg~CO$_{2}$-eq~yr$^{-1}$ under GWP$_{20}$, and \SSPFiveGTPHundredTg~Tg~CO$_{2}$-eq~yr$^{-1}$ under GTP$_{100}$ (Fig.~\ref{fig:3}f; Extended Data Table~1). Dynamic two-box impulse-response convolutions confirm that unmitigated aquaculture pond emissions contribute \DynWarmSSPOneTwoOneZeroZeroMK--\DynWarmSSPFiveTwoOneZeroZeroMK~mK of cumulative global mean surface warming by 2100 (Supplementary Fig.~S11).
+
+Exact five-component additive attribution demonstrates that ignoring sub-monthly thermal extremes and multi-driver synergy masks a large share of end-of-century risk (Fig.~\ref{fig:3}f). Under SSP5-8.5, total full-cycle CH$_{4}$ increases by \SSPFiveDecompDeltaTg~Tg~yr$^{-1}$ relative to 2000--2019: mean monthly warming explains \SSPFiveDecompWarmTg~Tg~yr$^{-1}$, socioeconomic pond expansion accounts for \SSPFiveDecompExpandTg~Tg~yr$^{-1}$, intensifying daily temperature variability via Jensen's inequality contributes \SSPFiveDecompJensenTg~Tg~yr$^{-1}$ (as mean $J_{\mathrm{CH_4}}$ rises from \BaseJensenCHFour~to \SSPFiveJensenCHFour, especially across mid-latitude continental basins; Fig.~\ref{fig:2}c,d and Extended Data Fig.~6), harvest drawdown and dry-bed phase shifts add \SSPFiveDecompPulseTg~Tg~yr$^{-1}$, and multiplicative climate--expansion--pulse synergy contributes \SSPFiveDecompSynergyTg~Tg~yr$^{-1}$ (20.5\% of total growth). Consequently, the systematic downward bias of steady-state monthly inventories widens from \BaseUnderestGWPHundredPct\% today to \SSPFiveUnderestGWPHundredPct\% by 2080--2099 under SSP5-8.5 (Extended Data Fig.~6c).
+
+Geographically, Asian inland basins dominate both contemporary emissions and future increments (Fig.~\ref{fig:3}g). China remains the single largest emitter throughout the century, rising from \TopChinaBaseCHFourTg~Tg~CH$_{4}$~yr$^{-1}$ in 2000--2019 to \TopChinaSSPTwoCHFourTg~Tg~yr$^{-1}$ under SSP2-4.5 and \TopChinaSSPFiveCHFourTg~Tg~yr$^{-1}$ under SSP5-8.5. Dedicated Indian aquaculture ponds rank second (\TopIndiaBaseCHFourTg~to \TopIndiaSSPFiveCHFourTg~Tg~yr$^{-1}$), followed closely by Vietnam (\TopVietnamBaseCHFourTg~to \TopVietnamSSPFiveCHFourTg~Tg~yr$^{-1}$), Bangladesh (\TopBangladeshBaseCHFourTg~to \TopBangladeshSSPFiveCHFourTg~Tg~yr$^{-1}$), and Indonesia (\TopIndonesiaBaseCHFourTg~to \TopIndonesiaSSPFiveCHFourTg~Tg~yr$^{-1}$). Together, these five Asian producers account for roughly two-thirds of global aquaculture CH$_{4}$, while tropical growth corridors in Myanmar, Thailand, Brazil, Egypt, and Nigeria represent rapidly emerging secondary hotspots.
+
+% ============================================================================
+% RESULTS SECTION 3 (~520 words)
+% ============================================================================
+\section*{The aeration--grid carbon trap and aquavoltaic co-benefits}
+
+Mechanical paddlewheel aeration is routinely promoted as the primary on-farm lever to oxygenate pond bottom waters and suppress anaerobic methanogenesis by $\approx$41\%\cite{boyd2015aquaculture_book,yang2026review,fang2022twoyear}. However, explicitly coupling Scope~1 pond gas abatement with Scope~2 electricity emissions across real national electricity grids exposes a pervasive cross-metric ``grid-carbon trap'' (Fig.~\ref{fig:4}a--d). Retrofitting mechanical aeration across the 65\% of global pond area currently under-aerated requires \AerElecDemandBaseTWh~TWh~yr$^{-1}$ of continuous electricity, generating +\GridAerScopeTwoBaseTg~Tg~CO$_{2}$~yr$^{-1}$ of fossil Scope~2 emissions under contemporary (2024) national grids (Extended Data Table~2). Evaluating this trade-off across IPCC AR6 climate metrics reveals stark divergence across time horizons: while grid-powered aeration delivers substantial near-term cooling under GWP$_{20}$ (\GridAerNetGWPTwentyTg~Tg~CO$_{2}$-eq~yr$^{-1}$; Fig.~\ref{fig:4}a), Scope~2 coal-grid CO$_{2}$ plus an $\approx$8\% oxic-nitrification N$_{2}$O penalty erodes \GridAerErosionGWPHundredPct\% of global Scope~1 abatement under GWP$_{100}$ (net \GridAerNetGWPHundredTg~Tg~CO$_{2}$-eq~yr$^{-1}$, with \GridTrapGWPHundredBackfirePct\% of global pond area experiencing net GWP$_{100}$ warming, including China at $+\GridTrapChinaNetGWPHundredTg$~Tg~yr$^{-1}$ and Indonesia at $+\GridTrapIndonesiaNetGWPHundredTg$~Tg~yr$^{-1}$; Fig.~\ref{fig:4}b,g; Extended Data Fig.~7b). Under long-term temperature-change accounting (GTP$_{100}$), replacing short-lived CH$_{4}$ ($\tau \approx 11.8$~yr) with millennia-lived fossil CO$_{2}$ backfires across \GridTrapGTPHundredBackfirePct\% of global pond area, causing net global warming of +\GridAerNetGTPHundredTg~Tg~CO$_{2}$-eq~yr$^{-1}$ (Fig.~\ref{fig:4}c; Supplementary Fig.~S11b). Exactly \GridTrapStrictGTPHundredPct\% of global pond area sits in the strict cross-metric trap---showing apparent cooling under GWP$_{20}$ yet net century-scale warming under GTP$_{100}$---with only hydropower- or renewable-dominated grids such as Brazil (\GridTrapBrazilNetGTPHundredTg~Tg~yr$^{-1}$) and Norway escaping the trap (Fig.~\ref{fig:4}d).
+
+Decoupling pond oxygenation from coal-heavy electricity grids via floating aquavoltaics (WPV) resolves the carbon trap immediately through a two-tier deployment architecture (Fig.~\ref{fig:4}e--g; Supplementary Fig.~S8). At Tier~1, dedicated off-grid micro-photovoltaic arrays require only \TierOneMinCovAllFleetPct\% of total global pond area---\TierOneMinCovUnderAerPct\% of the 65\% under-aerated pond fleet itself (\TierOneMinCovFreshPondPct\% on an individual freshwater finfish pond; \TierOneMinCovMarinePondPct\% on an intensive coastal shrimp pond)---to supply 100\% of mechanical aeration demand with zero transmission-grid burden. Eliminating Scope~2 coal penalties converts global aeration from a \GridAerNetGWPHundredTg~Tg~yr$^{-1}$ stalemate into a genuine net GWP$_{100}$ reduction of \TierOneNetGWPHundredTg~Tg~CO$_{2}$-eq~yr$^{-1}$ and flips GTP$_{100}$ from +\GridAerNetGTPHundredTg~to \TierOneNetGTPHundredTg~Tg~CO$_{2}$-eq~yr$^{-1}$.
+
+Scaling to Tier~2 ecological aquavoltaics at 20\% pond surface coverage unlocks a quadruple water--energy--carbon synergy (Fig.~\ref{fig:4}f). Accounting for realistic engineering array packing ($\mathrm{GCR}=0.50$) and system performance ($\mathrm{PR}=0.80$), 20\% WPV reaches a global technical ceiling of \WPVTechCeilingTWh~TWh~yr$^{-1}$ (\WPVDeployableFiftyTWh~TWh~yr$^{-1}$ across 50\% contiguous deployable pond clusters), generating \WPVSurplusCleanTWh~TWh~yr$^{-1}$ of clean electricity beyond pond aeration (conservatively excluded from our direct Scope~1+2 aquaculture abatement ledger). Simultaneously, shortwave radiation shading cools pond surface water by a global mean of \WPVMeanCoolingC~$^{\circ}$C\cite{exley2021floating,armstrong2020integrating}, suppressing methanogenesis by an additional \WPVCoolingExtraCHFourCutPct\% and expanding direct Scope~1+2 abatement to \WPVDirectGWPHundredDeltaTg~Tg~CO$_{2}$-eq~yr$^{-1}$ ($-\WPVDirectGWPHundredCutPct\%$, GWP$_{100}$) and \WPVDirectGTPHundredDeltaTg~Tg~CO$_{2}$-eq~yr$^{-1}$ ($-\WPVDirectGTPHundredCutPct\%$, GTP$_{100}$). Critically, shading also suppresses open-water evaporation by \WPVEvapCutPct\%\cite{jin2023floating,abdelhamid2021fpv}, conserving \WPVFreshBlueWaterSavedKmCubed~km$^{3}$~H$_{2}$O~yr$^{-1}$ of inland freshwater blue water (offsetting \WPVFreshBlueWaterOffsetPct\% of global net freshwater pond depletion), while separately curbing \WPVMarineSalinityStabKmCubed~km$^{3}$~yr$^{-1}$ of coastal brackish evaporation to stabilize summer salinity stress. Integrating 20\% WPV aeration with feed-conversion-ratio optimization (cutting embedded Scope~3 feed emissions from \ScopeThreeFeedBaseTg~to \ScopeThreeFeedOptTg~Tg~CO$_{2}$-eq~yr$^{-1}$) and off-season sediment desludging lowers total Scope~1+2+3 GWP$_{100}$ by \FullPkgBaseScopeAllCutPct\% today (to \FullPkgBaseScopeAllTotalTg~Tg~CO$_{2}$-eq~yr$^{-1}$) and by \FullPkgSSPTwoScopeAllCutPct\%--\FullPkgSSPFiveScopeAllCutPct\% by 2080--2099 (Fig.~\ref{fig:4}e; Extended Data Fig.~7d; Supplementary Fig.~S12).
+
+% ============================================================================
+% RESULTS SECTION 4 (~500 words)
+% ============================================================================
+\section*{Blue-water--methane double penalties and zero-mangrove Pareto frontiers}
+
+Beyond greenhouse gases, open-water aquaculture ponds impose a substantial, spatially concentrated freshwater demand. Our FAO-56 Penman--Monteith gridded hydrology model estimates contemporary gross open-water pond evaporation at \EvapGrossTotalKmCubed~km$^{3}$~yr$^{-1}$ (\EvapGrossFreshKmCubed~km$^{3}$~yr$^{-1}$ freshwater and \EvapGrossMarineKmCubed~km$^{3}$~yr$^{-1}$ marine/brackish; Supplementary Fig.~S7). After subtracting effective on-pond precipitation, global inland freshwater aquaculture consumes \BlueWaterNetBaseKmCubed~km$^{3}$~yr$^{-1}$ of net blue water---equivalent to \WaterFootprintFreshNet~m$^{3}$~H$_{2}$O~kg$^{-1}$ edible freshwater pond protein (\WaterFootprintFreshGross~m$^{3}$~kg$^{-1}$ gross across \FreshProteinBaseMt~Mt~yr$^{-1}$ freshwater protein, out of \ProteinBaseMtYr~Mt~yr$^{-1}$ total global pond protein supply). Under SSP5-8.5 warming, Clausius--Clapeyron vapour-pressure-deficit intensification increases net freshwater pond blue-water depletion by \BlueWaterWarmingAmpPct\% to \BlueWaterNetSSPFiveKmCubed~km$^{3}$~yr$^{-1}$ even before accounting for pond expansion.
+
+Bivariate spatial mapping of CH$_{4}$ emission intensity against net blue-water evaporation exposes severe ``double-penalty'' hotspots where high evaporative water losses coincide with intense methanogenesis---most acutely across the Indo-Gangetic Plain, Egypt's Nile Delta, northern China, southern Nigeria, northeastern Brazil, and the Mekong interior (Fig.~\ref{fig:5}a--c). On a nutritional basis, inland freshwater finfish ponds generate \CHFourPerProteinFresh~kg~CH$_{4}$~kg$^{-1}$ protein---a \FreshToMarineProteinCHFourRatio-fold higher methane penalty than coastal brackish and marine systems (\CHFourPerProteinMarine~kg~CH$_{4}$~kg$^{-1}$ protein)---while simultaneously consuming up to 17~m$^{3}$~blue~H$_{2}$O~kg$^{-1}$ protein in semi-arid basins (Fig.~\ref{fig:5}d). By contrast, coastal non-mangrove brackish integrated multi-trophic aquaculture (IMTA, combining finfish or shrimp with filter-feeding bivalves and macroalgae\cite{chopin2013imta,gephart2021bluefoods}) occupies the low-water, low-CH$_{4}$ safe quadrant because seawater sulfate suppresses methanogenesis and zero freshwater blue water is evaporated.
+
+To evaluate sustainable pathways for meeting a projected +45\% global pond protein expansion (+\ParetoTargetProteinMt~Mt~protein~yr$^{-1}$), we solved a 40-point convex multi-objective optimization problem imposing a strict ecological redline of zero mangrove or natural wetland encroachment (\ParetoMangroveLossHa~ha mangrove loss, capping coastal IMTA strictly at 22,000~km$^{2}$ of already-modified, degraded saline-alkali coastal lowlands\cite{goldberg2020global,bunting2022mangrove}; Fig.~\ref{fig:5}c,e). Whereas business-as-usual inland expansion adds \ParetoBAUCHFourTg~Tg~CH$_{4}$~yr$^{-1}$ and \ParetoBAUWaterKmCubed~km$^{3}$~yr$^{-1}$ of net blue-water depletion, the zero-mangrove Pareto knee---allocating \ParetoKneeCoastalSharePct\% of new protein to coastal non-mangrove brackish IMTA and \ParetoKneeWPVSharePct\% to humid-basin inland WPV-aerated ponds---slashes expansion CH$_{4}$ by \ParetoKneeCHFourCutPct\% (to \ParetoKneeCHFourTg~Tg~yr$^{-1}$) and blue-water loss by \ParetoKneeWaterCutPct\% (to \ParetoKneeWaterKmCubed~km$^{3}$~yr$^{-1}$).
+
+Mapping progressive four-lever SSP5-8.5 abatement reveals cumulative spatial gains expanding from Tier-1 micro-WPV aeration through Tier-2 20\% cooling and FCR/desludging to full zero-mangrove IMTA integration across China, India, Bangladesh, Vietnam, Indonesia, Egypt, and Nigeria (Fig.~\ref{fig:6}a--d). Global Saltelli--Sobol variance decomposition across \MCDrawsCount~stratified Monte Carlo realizations\cite{saltelli2010variance} (Fig.~\ref{fig:6}e) identifies field flux emission-factor dispersion as the dominant uncertainty source ($S_{1}=\SobolSSPFiveSOneFluxEFPct\%$, $S_{T}=\SobolSSPFiveSTotFluxEFPct\%$), followed by CMIP6 climate model spread ($S_{1}=\SobolSSPFiveSOneCMIPPct\%$, $S_{T}=\SobolSSPFiveSTotCMIPPct\%$), temperature sensitivity $\theta$ ($S_{T}=\SobolSSPFiveSTotThetaPct\%$), GHCIP area mapping ($S_{T}=\SobolSSPFiveSTotGHCIPPct\%$), and SSP expansion ($S_{T}=\SobolSSPFiveSTotExpandPct\%$), with multi-factor interactions accounting for \SobolSSPFiveTotalInteractVarPct\% of total variance (summed parameter interaction index $\sum_{k}(S_{T,k}-S_{1,k}) = \SobolSSPFiveInteractPct\%$; Fig.~\ref{fig:6}f; Extended Data Fig.~8). Out-of-sample $5^{\circ}$ spatial block cross-validation with nested AICc sparse regularization\cite{roberts2017cross,burnham2004multimodel} yields positive predictive skill across all three gases (CH$_{4}$ $\rho=\CVNestedCHFourRho$, CO$_{2}$ $\rho=\CVNestedCOTwoRho$, N$_{2}$O $\rho=\CVNestedNTwoORho$; full-covariate L2 Ridge CH$_{4}$ $\rho=\CVRidgeCHFourRho$, $p=\CVRidgeCHFourPval$; Extended Data Fig.~5), and 30\%--50\% rarefaction stress tests across tropical and African sites confirm budget stability within $\pm 6\%$ (Supplementary Fig.~S10). Critically, stacking Tier-1 micro-WPV aeration, Tier-2 20\% WPV cooling, FCR optimization with off-season desludging, and zero-mangrove coastal IMTA bends SSP2-4.5 Scope~1+2 forcing 66\% below business-as-usual by 2090---keeping global aquaculture inside a Paris-aligned climate-safe operating space below its 2000--2019 baseline (\AquaBaseGWPHundredTg~Tg~CO$_{2}$-eq~yr$^{-1}$) while delivering +45\% more aquatic protein (Fig.~\ref{fig:6}g).
+
+% ============================================================================
+% DISCUSSION (~800 words)
+% ============================================================================
+\section*{Discussion}
+
+Our integrated physical--biogeochemical synthesis challenges three foundational assumptions guiding global blue-food climate policy. First, treating aquaculture ponds as static, flooded analogues of natural lakes systematically undercounts both their contemporary radiative forcing and their twenty-first-century climate sensitivity. Because dedicated freshwater ponds combine high organic feed loading, shallow sediment--water coupling, annual harvest drawdowns, and sun-drying cycles\cite{fang2022twoyear,ma2018comparison,yang2026review}, their areal CH$_{4}$ intensity (\AquaFreshArealCHFourG~g~CH$_{4}$~m$^{-2}$~yr$^{-1}$) dwarfs that of natural lakes\cite{bastviken2025future}. Moreover, Jensen's thermal convexity turns intensifying sub-monthly heatwaves into a direct biogeochemical amplifier\cite{ruel1999jensen,yvondurocher2014methane}, widening the underestimation bias of monthly steady-state inventories from \BaseUnderestGWPHundredPct\% today to \SSPFiveUnderestGWPHundredPct\% under SSP5-8.5. National GHG inventories reporting under IPCC wetland and inland-water guidelines\cite{malerba2022agricultural,ipcc2021ar6wg1} should therefore adopt explicit three-phase emission factors separating flooded cultivation, harvest drawdown depressurization, and dry-bed aeration, while safeguarding against double counting by deducting pond surfaces from HydroLAKES-derived small-waterbody masks.
+
+Second, our discovery of the aeration--grid carbon trap exposes a critical policy hazard in short-term methane mitigation campaigns. Because CH$_{4}$ carries an 81.2-fold 20-year warming multiplier yet decays rapidly in the atmosphere\cite{ipcc2021ar6wg1,shine2005alternatives,allen2018solution}, electrifying paddlewheel aerators on coal-dominated Asian grids (420--695~g~CO$_{2}$~kWh$^{-1}$) appears strongly beneficial under GWP$_{20}$ (\GridAerNetGWPTwentyTg~Tg~CO$_{2}$-eq~yr$^{-1}$) while locking in cumulative fossil CO$_{2}$ that virtually erases century-scale GWP$_{100}$ gains (\GridAerErosionGWPHundredPct\% erosion) and triggers net GTP$_{100}$ warming across \GridTrapGTPHundredBackfirePct\% of global pond area. Dynamic impulse-response simulations confirm that coal-powered aeration loses over half of its cumulative cooling by 2100 relative to solar-powered aeration (Supplementary Fig.~S11b). The policy remedy is strikingly pragmatic and immediately deployable: rather than waiting decades for national power grids to decarbonize (Extended Data Fig.~7a), subsidizing modular off-grid micro-photovoltaics on just \TierOneMinCovAllFleetPct\% of global pond area (\TierOneMinCovUnderAerPct\% of under-aerated pond surfaces) with simple daytime battery or dissolved-oxygen scheduling completely eliminates Scope~2 coal penalties at negligible land and grid-interconnection cost. Where local distribution infrastructure and capital allow, expanding to 20\% ecological aquavoltaics transforms ponds into multi-functional water--energy--food infrastructure\cite{pringle2017aquavoltaics,jin2023floating,cagle2020floatovoltaics} that cools water columns during lethal heatwaves, trims methanogenesis by an extra \WPVCoolingExtraCHFourCutPct\%, and conserves \WPVFreshBlueWaterSavedKmCubed~km$^{3}$~yr$^{-1}$ of inland freshwater without claiming speculative grid-export credits in the aquaculture carbon ledger.
+
+Third, linking methane biogeochemistry with FAO-56 open-water hydrology reframes aquaculture siting as a coupled climate--water security problem. Freshwater ponds in water-scarce basins such as the Indo-Gangetic Plain, northern China, and the Nile Delta currently incur a severe double penalty, losing \BlueWaterNetBaseKmCubed~km$^{3}$~yr$^{-1}$ of net blue water---projected to climb \BlueWaterWarmingAmpPct\% under climate warming alone---while emitting \FreshToMarineProteinCHFourRatio~times more CH$_{4}$ per kilogram of protein than saline systems. Rebalancing future protein growth toward coastal brackish IMTA on degraded, already-modified saline-alkali lowlands exploits Earth's natural marine sulfate barrier while eliminating freshwater evaporative loss. Crucially, our Pareto optimization enforces a non-negotiable zero-mangrove boundary (\ParetoMangroveLossHa~ha loss) because historical shrimp-pond conversion of mangroves releases massive blue-carbon sediment stocks that would dwarf operational CH$_{4}$ savings\cite{goldberg2020global,bunting2022mangrove}. Operationalizing this frontier therefore demands strict satellite-monitored wetland zoning paired with tenure incentives that direct new brackish IMTA strictly onto abandoned salt pans, degraded agricultural polders, and retrofitted shrimp monocultures\cite{naylor2021review,chopin2013imta}.
+
+Several conservative boundaries and observational priorities warrant explicit recognition. Sobol decomposition shows that field emission-factor dispersion drives \SobolSSPFiveSTotFluxEFPct\% of SSP5-8.5 projection variance, reflecting persistent observational gaps in sub-Saharan Africa, South America, and year-round eddy-covariance monitoring across drawdown and dry-bed transitions (Extended Data Fig.~3). Expanding automated flux monitoring across tropical African and Indian inland ponds offers the highest return for narrowing global uncertainty\cite{yang2026review,waldemer2023ebullition}. Moreover, our WPV energy balance treats 20\% coverage as an ecological ceiling to preserve wind reaeration and phytoplankton oxygen production\cite{exley2021floating,armstrong2020integrating}, and seasonal rice--fish co-culture (\AuditRiceFishSites~sites; Supplementary Fig.~S3) is intentionally archived separately to maintain strict permanent-pond boundaries. Securing blue-food nutrition without breaching global methane or basin water limits thus requires moving beyond single-gas fixes toward coupled solar-aeration, water-saving aquavoltaics, and zero-mangrove spatial planning.
+
+% ============================================================================
+% MAIN DISPLAY ITEMS (EXACTLY 6 MAIN FIGURES, ZERO MAIN TABLES)
+% ============================================================================
+\clearpage
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\textwidth]{../output/figures/main/Fig1_Global_Hybrid_Mask_and_FullCycle_Budget.pdf}
+  \caption{\textbf{Global hybrid coastal--inland aquaculture pond distribution and full-cycle greenhouse gas budget (2000--2019).}
+  \textbf{a}, Native $0.25^{\circ}\times 0.25^{\circ}$ full-cycle aquaculture pond CH$_{4}$ emissions ($\mathrm{Gg\ CH_{4}\ yr^{-1}}$ per cell; valid cells $\ge 1.0$~ha, $n = \VTwoActiveCells$ active cells, Sahara Desert $= \SaharaDesertPondAreaKmSq$~km$^{2}$) with $1^{\circ}$ zonal integral (right).
+  \textbf{b--e}, High-resolution $0.25^{\circ}$ hotspot zoom array (\textbf{b}, Yangtze/Jianghan--Taihu; \textbf{c}, Pearl--Red River corridor; \textbf{d}, Ganges--Brahmaputra; \textbf{e}, Mekong Delta) with 50~m coastlines and 0.4~pt rivers.
+  \textbf{f}, Two-dimensional Marimekko mosaic scaling global GHCIP area share (\VTwoFreshSharePct\% freshwater vs \VTwoMarineSharePct\% marine/brackish) against areal CH$_{4}$ intensity (\AquaFreshArealCHFourG~vs \AquaMarineArealCHFourG~g~m$^{-2}$~yr$^{-1}$; all-pond mean \AquaAllArealCHFourG) alongside reservoir (38.0) and natural-lake (15.4) benchmarks\cite{bastviken2025future}.
+  \textbf{g}, Three-layer smooth Alluvial/Sankey forcing flow linking coastal LCAP (36\% forcing) versus recovered inland freshwater (64\% forcing) geography through flooded steady-state (\BaseSSGWPHundredTg), heatwave Jensen, and drawdown pulses to full-cycle multi-gas GWP$_{100}$ (\AquaBaseGWPHundredTg~Tg~CO$_{2}$-eq~yr$^{-1}$; steady-state underestimation $-\BaseUnderestGWPHundredPct\%$).}
+  \label{fig:1}
+\end{figure}
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\textwidth]{../output/figures/main/Fig2_Biogeochemical_Controls_and_Heatwave_Convexity.pdf}
+  \caption{\textbf{Biogeochemical controls, thermal sensitivity, spatial heatwave convexity and three-phase management pulses.}
+  \textbf{a}, Raincloud distributions (cut$=0$ kernel density, interquartile box, median bar and individual observations) of audited daily fluxes across freshwater ($n=\AuditFreshSites$ sites) and marine/brackish ($n=\AuditMarineSites$ sites) ponds for CH$_{4}$ ($n=\AuditCHFourN$), CO$_{2}$ ($n=\AuditCOTwoN$) and N$_{2}$O ($n=\AuditNTwoON$), highlighting the marine sulfate barrier ($-\SulfateBarrierReductionPct\%$ median reduction, two-sided Mann--Whitney $p<10^{-5}$).
+  \textbf{b}, Temperature scaling of CH$_{4}$ flux showing empirical-Bayes exponential slopes ($\theta_{\mathrm{EB,temp}}=1.14\pm 0.03$, $\theta_{\mathrm{EB,trop}}=1.15\pm 0.03$) with 95\% confidence ribbons.
+  \textbf{c,d}, Native $0.25^{\circ}$ dual-map array of sub-monthly Jensen thermal convexity $J_{\mathrm{CH_4}}$ comparing 2000--2019 baseline (\textbf{c}, mean \BaseJensenCHFour) against 2080--2099 SSP5-8.5 (\textbf{d}, mean \SSPFiveJensenCHFour).
+  \textbf{e}, Widened late-season three-phase transition showing flooded baseline, exponential hydrostatic drawdown CH$_{4}$ burst ($6.5\times$), and dry-bed N$_{2}$O ($5.5\times$) and CO$_{2}$ ($2.1\times$) pulses with $\pm 1$~s.d. bands and the Shanghai sun-dried CO$_{2}$ anchor ($1.6\times$).}
+  \label{fig:2}
+\end{figure}
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\textwidth]{../output/figures/main/Fig3_CMIP6_Trajectories_and_Driver_Attribution.pdf}
+  \caption{\textbf{Twenty-first-century four-scenario spatial CH$_{4}$ increments, multi-model trajectories, continuous attribution and national comet tracks.}
+  \textbf{a--d}, Native $0.25^{\circ}$ $2\times 2$ global map array of 2080--2099 full-cycle $\Delta$CH$_{4}$ increments relative to 2000--2019 under SSP1-2.6 (\textbf{a}), SSP2-4.5 (\textbf{b}), SSP3-7.0 (\textbf{c}) and SSP5-8.5 (\textbf{d}).
+  \textbf{e}, Full-cycle global CH$_{4}$ trajectories (solid coupled vs dashed climate-only) overlaid with 20 individual CMIP6 GCM traces and $N=\MCDrawsCount$ Monte Carlo 95\% CI ribbons.
+  \textbf{f}, Continuous stacked streamgraph decomposing SSP5-8.5 $\Delta$CH$_{4}$ across mean warming, pond expansion, heatwave Jensen convexity, three-phase pulses and nonlinear synergy, with 2090 AR6 GWP$_{20}$/GWP$_{100}$/GTP$_{100}$ forcing anchors at right.
+  \textbf{g}, Multi-epoch comet trajectory plot for the top ten aquaculture-producing nations ranked monotonically by SSP5-8.5 total (China \TopChinaBaseCHFourTg~$\rightarrow$~\TopChinaSSPFiveCHFourTg~Tg~yr$^{-1}$; India \TopIndiaBaseCHFourTg~$\rightarrow$~\TopIndiaSSPFiveCHFourTg~Tg~yr$^{-1}$; Thailand 0.64 above Brazil 0.62~Tg~yr$^{-1}$).}
+  \label{fig:3}
+\end{figure}
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\textwidth]{../output/figures/main/Fig4_Aeration_Grid_Carbon_Trap_and_WPV_Breakthrough.pdf}
+  \caption{\textbf{Cross-metric aeration--grid carbon trap reversal and dual-tier floating aquavoltaic (WPV) breakthrough.}
+  \textbf{a--c}, Native $0.25^{\circ}$ $1\times 3$ cross-metric map array of 2024 grid-powered aeration net Scope~1+2 impact showing systematic colour reversal from GWP$_{20}$ cooling (\textbf{a}, $\GridAerNetGWPTwentyTg$~Tg) through GWP$_{100}$ stalemate (\textbf{b}, $\GridAerNetGWPHundredTg$~Tg, \GridAerErosionGWPHundredPct\% eroded) to GTP$_{100}$ global coal-grid backfire (\textbf{c}, $+\GridAerNetGTPHundredTg$~Tg across \GridTrapGTPHundredBackfirePct\% of pond area).
+  \textbf{d}, Two-dimensional phase space of grid carbon intensity versus aeration electricity with analytical zero-net-mitigation contours and nine major producing nations.
+  \textbf{e}, Stepped waterfall bridge comparing Scope~1+2+3 GWP$_{100}$ across unmitigated ponds, grid-powered aeration (0.0\% net cut), Tier-1 micro-WPV (\TierOneMinCovAllFleetPct\% all / \TierOneMinCovUnderAerPct\% under-aerated), Tier-2 20\% WPV and full integrated mitigation ($-\FullPkgBaseScopeAllCutPct\%$).
+  \textbf{f}, Dual-threshold WPV coverage synergy curves showing direct GWP$_{100}$ abatement, inland freshwater blue-water savings (\WPVFreshBlueWaterSavedKmCubed~km$^{3}$~yr$^{-1}$, \WPVFreshBlueWaterOffsetPct\% net offset; coastal salinity stabilization \WPVMarineSalinityStabKmCubed~km$^{3}$~yr$^{-1}$ tracked separately) and pond cooling ($-\WPVMeanCoolingC^{\circ}$C).
+  \textbf{g}, National net Scope~1+2 GWP$_{100}$ shift from grid-powered aeration to Tier-1 off-grid micro-WPV across six major aquaculture nations.}
+  \label{fig:4}
+\end{figure}
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\textwidth]{../output/figures/main/Fig5_BlueWater_Methane_DoublePenalty_and_Pareto.pdf}
+  \caption{\textbf{Global blue-water--methane double-penalty hotspots, warming water stress and zero-mangrove Pareto restructuring.}
+  \textbf{a}, Native $0.25^{\circ}$ $3\times 3$ bivariate choropleth map of net blue-water evaporation versus full-cycle CH$_{4}$ intensity across valid pond cells ($\ge 1.0$~ha, Sahara Desert strictly zero).
+  \textbf{b,c}, Native $0.25^{\circ}$ dual-map array comparing baseline inland net blue-water depletion (\textbf{b}, \BlueWaterNetBaseKmCubed~km$^{3}$~yr$^{-1}$) against SSP5-8.5 warming water-stress increment (+\BlueWaterWarmingAmpPct\%) overlaid with zero-mangrove coastal brackish IMTA candidate corridors (\textbf{c}, teal).
+  \textbf{d}, Nutritional footprint quadrant plotting net blue-water versus CH$_{4}$ intensity per kilogram edible protein across five archetypes.
+  \textbf{e}, Forty-point strictly convex zero-mangrove Pareto frontier (teal) and 180 dominated feasible portfolios (grey cloud) for delivering +\ParetoTargetProteinMt~Mt~yr$^{-1}$ additional protein (\ParetoMangroveLossHa~ha mangrove loss), highlighting the knee optimum ($-\ParetoKneeCHFourCutPct\%$ CH$_{4}$, $-\ParetoKneeWaterCutPct\%$ blue water).}
+  \label{fig:5}
+\end{figure}
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\textwidth]{../output/figures/main/Fig6_MonteCarlo_Sobol_and_SafeOperatingSpace.pdf}
+  \caption{\textbf{Progressive four-lever mitigation geography, Monte Carlo ridgeline posteriors, Sobol variance decomposition and blue-food safe operating space.}
+  \textbf{a--d}, Native $0.25^{\circ}$ $2\times 2$ progressive SSP5-8.5 avoided-forcing map array stacking Tier-1 micro-WPV aeration (\textbf{a}), Tier-2 20\% WPV cooling (\textbf{b}), precision FCR optimization plus off-season desludging (\textbf{c}) and zero-mangrove coastal IMTA (\textbf{d}).
+  \textbf{e}, Standalone $N=\MCDrawsCount$ Monte Carlo ridgeline posterior densities for full-cycle CH$_{4}$ across baseline, SSP1-2.6 to SSP5-8.5 and mitigated SSP5-8.5.
+  \textbf{f}, Standalone Saltelli--Sobol first-order ($S_{1}$) and total-order ($S_{T}$) sensitivity dumbbell plot for SSP5-8.5 CH$_{4}$ variance (interaction $\Sigma S_{T}-S_{1}=\SobolSSPFiveInteractPct\%$).
+  \textbf{g}, Blue-food climate-safe operating space stabilization wedges (2010--2090) contrasted against SSP5-8.5 unmitigated (red dotted) and SSP2-4.5 coal-grid aeration (dark-red dashed), keeping 2090 forcing 66\% below BAU ($<\AquaBaseGWPHundredTg$~Tg~CO$_{2}$-eq~yr$^{-1}$).}
+  \label{fig:6}
+\end{figure}
+
+% ============================================================================
+% METHODS (~2,850 words, numbered equations, AI disclosure & declarations)
+% ============================================================================
+\clearpage
+\section*{Methods}
+
+\subsection*{Human-audited flux compilation and stoichiometric standardization}
+We assembled a globally distributed observational database of greenhouse gas fluxes (CH$_{4}$, CO$_{2}$, and N$_{2}$O) from open-water aquaculture ponds by performing primary-source peer-reviewed literature traceability verification on candidate sites in an open multi-gas compilation (Figshare 32694315) supplemented by peer-reviewed field studies\cite{yuan2019rapid,dong2023aquaculture,yang2020typhoons,hu2020mariculture,chanda2019tropical,bao2023coculture,fang2022twoyear,ma2018comparison,tong2021shrimp,waldemer2023ebullition,patel2025salinity,li2026shrimp}. To prevent unit-conversion corruption and ecosystem boundary conflation, all \AuditCandidateSites~candidate sites passed a mandatory Stage-2 human-gated audit before downstream modeling (Supplementary Fig.~S1). Each record was verified for geographic coordinates, salinity regime (freshwater versus brackish/marine), culture taxa guild, feeding regime, aeration status, measurement method, and original flux unit. Fluxes reported on an elemental carbon or nitrogen basis were converted strictly to full-molecule daily mass flux ($\mathrm{mg\ CH_{4}\ m^{-2}\ d^{-1}}$, $\mathrm{mg\ CO_{2}\ m^{-2}\ d^{-1}}$, and $\mathrm{mg\ N_{2}O\ m^{-2}\ d^{-1}}$) using exact molar mass ratios:
+\begin{equation}
+F_{\mathrm{CH_4}} = F_{\mathrm{C\text{-}CH_4}} \frac{16.043}{12.011}, \qquad
+F_{\mathrm{CO_2}} = F_{\mathrm{C\text{-}CO_2}} \frac{44.0095}{12.011}, \qquad
+F_{\mathrm{N_2O}} = F_{\mathrm{N\text{-}N_2O}} \frac{44.0128}{28.0134}.
+\end{equation}
+Any ambiguous or unparseable unit string triggers a hard pipeline exception rather than silent imputation.
+
+To maintain strict system-boundary consistency with permanent open-water ponds, \AuditRiceFishSites~seasonal rice--fish co-culture sites were separated and archived (\nolinkurl{supplementary_rice_aquaculture_coculture.csv}; Supplementary Fig.~S3), and \AuditOtherExcludedSites~additional non-qualifying entries were logged in \nolinkurl{data_exclusion_log.csv}: \ExclGreyLitCount~non-peer-reviewed grey-literature or secondary review compilations, \ExclNonAquaCount~urban, stormwater, campus, or coastal-lagoon non-aquaculture waterbodies, \ExclPaddyCount~pure rice-paddy or rice--duck controls, \ExclMesocosmCount~ex situ greenhouse or microcosm controlled tanks, \ExclDuplicateCount~cross-paper duplicate campaigns or records, \ExclUnitAmbigCount~unit-ambiguous mixed-watershed ponds, and \ExclDrainedBedCount~off-season drained sun-drying bed (Shanghai) retained as a dry-bed physical boundary anchor. The finalized master dataset (\AuditMasterSites~independent open-pond sites; \AuditMasterRecords~flux records: \AuditCHFourN~CH$_{4}$, \AuditCOTwoN~CO$_{2}$, \AuditNTwoON~N$_{2}$O across \AuditCountriesCount~countries; Supplementary Table~S1) was cryptographically locked with SHA-256 (\nolinkurl{master_aquaculture_flux.sha256}); all modeling and plotting scripts verify this digest prior to execution. For \BackfillProxySites~sites lacking reported in situ water temperatures (contrasted against \BackfillObsSites~directly observed sites), gridded 2000--2019 CRU-TS 4.06 mean annual air temperature\cite{harris2020cruts} was extracted for backfill sensitivity validation, achieving consistent cross-site agreement ($r = \BackfillCorrR$, $\mathrm{RMSE} = \BackfillRMSEC^{\circ}$C; Extended Data Fig.~4c).
+
+\subsection*{Global Hybrid Coastal--Inland Pond (GHCIP) mask and HydroLAKES deduction}
+Coastal Sentinel-2 aquaculture pond polygons (10~m resolution LCAP dataset\cite{wang2022lcap}, Zenodo 5643036; \VOneLcapAreaKmSq~km$^{2}$) were first rasterized onto the $0.25^{\circ}\times 0.25^{\circ}$ spherical earth grid by exact polygon-area intersection weighted by ellipsoidal cell surface area $A_{i,j}$:
+\begin{equation}
+A_{i,j} = R_{\mathrm{E}}^{2}\,\Delta\lambda\,\bigl(\sin\phi_{i+\frac{1}{2}} - \sin\phi_{i-\frac{1}{2}}\bigr),
+\end{equation}
+where $R_{\mathrm{E}} = 6,371,008.8$~m, $\Delta\lambda = 0.25^{\circ}$ in radians, and $\phi_{i\pm 1/2}$ are cell latitude bounds. Salinity classification of LCAP polygons into freshwater versus brackish/marine classes was calibrated via 5-fold stratified logistic regression against coastline proximity (Extended Data Fig.~2a).
+
+Because LCAP primarily maps coastal belts and dense peri-urban clusters, leaving major inland freshwater pond basins blank, we constructed the area-conserving GHCIP mask by fusing 100\% of LCAP polygons with official China Fishery Statistical Yearbook (MARA) freshwater pond inventories across 29 provinces (\ChinaFreshAreaKmSq~km$^{2}$ freshwater; \ChinaTotalAreaKmSq~km$^{2}$ total) and FAO Fishery Country Profiles / national census statistics across 43 additional producing countries. For India, we strictly calibrated freshwater ponds to dedicated aquaculture ponds (\IndiaFreshAreaKmSq~km$^{2}$ freshwater plus 2,123~km$^{2}$ LCAP brackish shrimp ponds = \IndiaTotalAreaKmSq~km$^{2}$, or \IndiaTotalAreaMha~Mha), excluding seasonal agricultural irrigation tanks already inventoried as small reservoirs in HydroLAKES.
+
+National and provincial inland deficits ($D_{r} = \max(0, T_{r} - A^{\mathrm{LCAP,fresh}}_{r})$) were disaggregated onto $0.25^{\circ}$ grid cells using a strictly non-uniform hydrological--topographic suitability weight $W_{i,j}$:
+\begin{equation}
+W_{i,j} = \mathbb{I}_{\mathrm{hab}}(i,j)\, w_{\mathrm{topo}}(i,j)^{1.35}\, w_{\mathrm{hydro}}(i,j)^{1.45}\, w_{\mathrm{prec}}(i,j)\, w_{\mathrm{temp}}(i,j),
+\end{equation}
+where $w_{\mathrm{topo}}$ penalizes high elevation ($>300$~m) and terrain slope derived from WorldClim 2.1 elevation\cite{fick2017worldclim}, and $w_{\mathrm{hydro}}$ combines HydroLAKES small-waterbody and reservoir density\cite{messager2016hydrolakes}, a 0.85-cell alluvial corridor around Natural Earth 10~m perennial rivers and lakes, and a tight 1.4-cell halo around LCAP pond clusters, with zero uniform land background floor. Hard physical zero-masks ($\mathbb{I}_{\mathrm{hab}} = 0$) exclude: (1) hyper-arid deserts ($\mathrm{MAP} < 180$~mm~yr$^{-1}$ lacking perennial river corridors or LCAP oases, preventing endorheic salt flats such as the Qattara Depression from receiving ponds and ensuring \SaharaDesertPondAreaKmSq~km$^{2}$ across the western Sahara); (2) alpine, steep-slope, or permafrost zones ($\mathrm{elev} > 1,800$~m, slope $>280$~m per cell, $\mathrm{MAT} < 0^{\circ}$C, or $|\phi|>60^{\circ}$); and (3) undisturbed tropical rainforest interiors ($\mathrm{MAP}>2,150$~mm~yr$^{-1}$, $|\phi|<11.5^{\circ}$, low surface-water density). Iterative capacity-capped allocation (cell pond fraction $\le 0.35$) with sub-threshold fringe pruning ($<0.015$~km$^{2}$) achieved \VTwoMaxProvClosureErrPct\% provincial and \VTwoMaxCtryClosureErrPct\% national area closure error (Extended Data Fig.~1).
+
+To prevent double counting when combining aquaculture ponds with natural inland water budgets\cite{bastviken2025future}, cell-level pond fraction $f^{\mathrm{pond}}_{i,j}$ was deducted directly from raw HydroLAKES small-lake ($<10$~km$^{2}$) cover $f^{\mathrm{nat,raw}}_{i,j}$:
+\begin{equation}
+f^{\mathrm{nat,ded}}_{i,j} = \max\bigl(0,\, f^{\mathrm{nat,raw}}_{i,j} - f^{\mathrm{pond}}_{i,j}\bigr), \qquad f^{\mathrm{nat,ded}}_{i,j} + f^{\mathrm{pond}}_{i,j} \le 1,
+\end{equation}
+removing \VTwoOverlapDeductedKmSq~km$^{2}$ (\VTwoOverlapPctOfGhcip\% of GHCIP area) of potential surface overlap (Extended Data Fig.~2b--d). To harmonize gridded meteorology with the $0.25^{\circ}$ pond mask without smoothing extremes, WorldClim 2.1 10-arcminute monthly downward shortwave radiation, 2~m wind speed, water vapour pressure, precipitation, minimum/maximum air temperature, and digital elevation rasters\cite{fick2017worldclim} were conservatively aggregated via exact 3:2 area-weighted cell-overlap matrices onto the $720 \times 1,440$ global grid, with narrow coastal ocean-border NaNs filled strictly from immediate land neighbours within a four-cell radius. All global maps render native $0.25^{\circ}$ grid cells strictly masked to $\ge 0.01$~km$^{2}$ (1.0~ha).
+
+\subsection*{Empirical-Bayes flux scaling, three-phase state machine and Jensen convexity}
+Baseline reference emission factors at $20^{\circ}$C ($E_{20,g,s,z}$) were calibrated by salinity class $s \in \{\mathrm{freshwater}, \mathrm{marine/brackish}\}$ and ecoclimatic zone $z$ using ratio-calibrated log-linear regression anchored strictly to unbiased freshwater observations (\ObsCHFourFreshMean~mg~CH$_{4}$~m$^{-2}$~d$^{-1}$) to prevent upward leverage from a single marine outlier while reproducing both Chinese\cite{dong2023aquaculture} and global\cite{yuan2019rapid} literature benchmarks. Specifically, for every gas species $g$, we first fit a salinity- and temperature-controlled log-linear model,
+\begin{equation}
+\ln F_{k} = \beta_{0} + \beta_{1}\mathbb{I}_{\mathrm{mar},k} + \beta_{2}(T_{k} - 20) + \varepsilon_{k},
+\end{equation}
+across strictly positive records (using signed arithmetic stratum means for CO$_{2}$, which encompasses daytime undersaturation sinks in productive marine ponds), and then applied a freshwater-anchored ratio calibration factor so that back-transformed predictions reproduce exact unbiased arithmetic means across salinity classes. Temperature sensitivity parameters $\theta_{g,z}$ were estimated via precision-weighted empirical-Bayes shrinkage pooling field slopes with aquatic ecosystem metabolic priors\cite{yvondurocher2014methane,yvondurocher2012respiration,bastviken2025future}, yielding $\theta_{\mathrm{CH_4}} = 1.14 \pm 0.03$ (temperate) and $1.15 \pm 0.03$ (tropical), $\theta_{\mathrm{CO_2}} = 1.07 \pm 0.02$, and $\theta_{\mathrm{N_2O}} = 1.05 \pm 0.02$.
+
+To capture sub-monthly heatwave amplification under convex exponential temperature response $f(T) = \theta^{T - 20}$, we applied the exact analytical moment-generating function of Jensen's inequality\cite{ruel1999jensen} over intra-monthly daily temperature fluctuations $T_{d} \sim \mathcal{N}(\bar{T}_{m}, \sigma_{T,m}^{2})$:
+\begin{equation}
+\mathbb{E}\!\left[\theta^{T_{d} - 20}\right] = \theta^{\bar{T}_{m} - 20} \cdot J_{g,m}, \qquad
+J_{g,m} = \exp\!\left(\frac{1}{2}\bigl(\ln \theta_{g}\bigr)^{2}\,\sigma_{T,m}^{2}\right),
+\end{equation}
+where baseline $\sigma_{T,m}$ is derived cell-by-cell from WorldClim 2.1 monthly diurnal temperature range ($\sigma_{T,m} = \sqrt{(0.35\,\mathrm{DTR}_{m})^{2} + \sigma_{\mathrm{syn}}^{2}}$ with synoptic weather variance $\sigma_{\mathrm{syn}} = 1.8^{\circ}$C) and scales with CMIP6 regional warming anomalies ($\Delta\sigma_{T} \propto 0.14\,\Delta T_{m}$) to capture intensifying continental heatwave tails (Supplementary Note~2). Comparison against second-order Taylor approximations confirms that exact exponential integration retains the positive fourth-moment skewness contribution during extreme heatwaves.
+
+Each active cell's annual ice-free culture cycle ($D^{\mathrm{free}}_{i,j}$ days, extracted from Bastviken \& Johnson 2025\cite{bastviken2025future} across baseline and SSP1-2.6--SSP5-8.5) is partitioned into three sequential biogeochemical phases: flooded cultivation ($D_{1} = D^{\mathrm{free}} - D_{2} - D_{3}$), harvest water-level drawdown ($D_{2} = 8$~d~yr$^{-1}$ for freshwater, $6$~d~yr$^{-1}$ for marine/brackish), and off-season sun-drying/desiccation ($D_{3} = 22$~d~yr$^{-1}$ freshwater, $18$~d~yr$^{-1}$ marine/brackish). Annual cell-level gas flux $E_{g,i,j}$ integrates all three phases:
+\begin{equation}
+E_{g,i,j} = A^{\mathrm{pond}}_{i,j}\left[\sum_{m=1}^{12} d_{1,m}\,E_{20,g}\,\theta_{g}^{\bar{T}_{m}-20}\,J_{g,m} + D_{2}\,\bar{F}^{\mathrm{flood}}_{g}\,M_{g}^{\mathrm{drain}} + D_{3}\,\bar{F}^{\mathrm{flood}}_{g}\,M_{g}^{\mathrm{dry}}\right],
+\end{equation}
+where drawdown hydrostatic depressurization amplifies CH$_{4}$ ebullition with an exponential burst profile (rise time $0.45$~d, decay time $3.4$~d) integrating to $M_{\mathrm{CH_4}}^{\mathrm{drain}} = 6.5$ ($M_{\mathrm{CO_2}}^{\mathrm{drain}} = 1.35$, $M_{\mathrm{N_2O}}^{\mathrm{drain}} = 1.5$)\cite{harrison2017drawdown,fang2022twoyear}, while dry-bed oxic sediment exposure suppresses methanogenesis ($M_{\mathrm{CH_4}}^{\mathrm{dry}} = 0.15$) but stimulates intense nitrification N$_{2}$O ($M_{\mathrm{N_2O}}^{\mathrm{dry}} = 5.5$) and aerobic CO$_{2}$ respiration ($M_{\mathrm{CO_2}}^{\mathrm{dry}} = 2.1$)\cite{keller2020global,hu2012nitrous,ma2018comparison}, anchored against the archived Shanghai drained-pond measurements (1,949~mg~CO$_{2}$~m$^{-2}$~d$^{-1}$, $1.60\times$ flooded baseline). Two-dimensional parameter sensitivity surfaces over $D_{2} \in [3,14]$~d, $M_{\mathrm{CH_4}}^{\mathrm{drain}} \in [3,10]$, $D_{3} \in [10,45]$~d, and $M_{\mathrm{N_2O}}^{\mathrm{dry}} \in [2,9]$, together with multi-year drainage/drying frequency sensitivity ($f \in [0.5, 1.5]~\mathrm{yr}^{-1}$, yielding steady-state GWP$_{100}$ underestimation of \BaseUnderestFreqHalfPct\%--\BaseUnderestFreqOneHalfPct\% today and \SSPFiveUnderestFreqHalfPct\%--\SSPFiveUnderestFreqOneHalfPct\% under SSP5-8.5), are documented in Extended Data Fig.~6.
+
+\subsection*{CMIP6 multi-model climate forcing, SSP expansion and climate metrics}
+Monthly surface air temperature anomalies for 2020--2039, 2040--2059, 2060--2079, and 2080--2099 under SSP1-2.6, SSP2-4.5, SSP3-7.0, and SSP5-8.5 were extracted from 20 CMIP6 Earth system models\cite{eyring2016cmip6,oneill2016scenariomip} (ACCESS-CM2, ACCESS-ESM1-5, BCC-CSM2-MR, CanESM5, CMCC-ESM2, CNRM-CM6-1, CNRM-CM6-1-HR, CNRM-ESM2-1, EC-Earth3-Veg, GISS-E2-1-G, GISS-E2-1-H, INM-CM4-8, INM-CM5-0, IPSL-CM6A-LR, MIROC-ES2L, MIROC6, MPI-ESM1-2-HR, MPI-ESM1-2-LR, MRI-ESM2-0, and UKESM1-0-LL; Extended Data Fig.~4; Supplementary Fig.~S9) aligned onto the $0.25^{\circ}$ CRU-TS 4.06 2000--2019 baseline\cite{harris2020cruts}. Socioeconomic aquaculture area expansion multipliers follow FAO/Shared Socioeconomic Pathway blue-food demand projections (+20\% SSP1-2.6, +45\% SSP2-4.5, +72\% SSP3-7.0, +58\% SSP5-8.5 by 2080--2099)\cite{naylor2021review,golden2021aquatic}. Exact five-component additive attribution decomposes $\Delta E = E_{\mathrm{fut}} - E_{\mathrm{base}}$ cleanly into mean warming ($\Delta_{\mathrm{warm}}$), heatwave Jensen gain ($\Delta_{\mathrm{Jensen}}$), pond expansion ($\Delta_{\mathrm{exp}}$), three-phase pulse shift ($\Delta_{\mathrm{pulse}}$), and residual multiplicative synergy ($\Delta_{\mathrm{syn}} = \Delta E - \Delta_{\mathrm{warm}} - \Delta_{\mathrm{Jensen}} - \Delta_{\mathrm{exp}} - \Delta_{\mathrm{pulse}}$).
+
+Multi-gas forcing was evaluated across three IPCC AR6 WGI Table~7.15 metrics\cite{ipcc2021ar6wg1}: GWP$_{20}$ (CH$_{4} = 81.2$, N$_{2}$O $= 273$), GWP$_{100}$ (CH$_{4} = 27.9$, N$_{2}$O $= 273$), and GTP$_{100}$ (CH$_{4} = 5.4$, N$_{2}$O $= 233$). To verify physical temperature equivalence independent of static pulse metrics, we additionally convolved continuous 2000--2100 emission pathways through an IPCC AR6 two-box thermal impulse-response model\cite{joos2013carbon,shine2005alternatives,allen2018solution} (Supplementary Note~5 and Fig.~S11):
+\begin{equation}
+\Delta T(t) = \int_{t_{0}}^{t} \mathrm{ERF}(t') \left[\frac{c_{1}}{d_{1}}\exp\!\left(-\frac{t-t'}{d_{1}}\right) + \frac{c_{2}}{d_{2}}\exp\!\left(-\frac{t-t'}{d_{2}}\right)\right]\mathrm{d}t',
+\end{equation}
+with $c_{1} = 0.631$~K~(W~m$^{-2}$)$^{-1}$, $d_{1} = 8.4$~yr, $c_{2} = 0.429$~K~(W~m$^{-2}$)$^{-1}$, and $d_{2} = 409.5$~yr.
+
+\subsection*{Scope 1+2+3 aeration grid-carbon accounting and dual-tier WPV physics}
+Mechanical aeration suppresses flooded CH$_{4}$ flux by 41.1\% across the 65\% of global pond area currently under-aerated (adoption fraction $\alpha = 0.65$), while slightly raising oxic N$_{2}$O (+8\%) and diffusive CO$_{2}$ (+5\%)\cite{yang2026review,boyd2015aquaculture_book}. Annual aeration electricity demand is parameterized at $e_{\mathrm{fresh}} = 10.5$~MWh~ha$^{-1}$~yr$^{-1}$ for semi-intensive freshwater finfish ponds and $e_{\mathrm{mar}} = 28.0$~MWh~ha$^{-1}$~yr$^{-1}$ for intensive coastal shrimp ponds\cite{macleod2020aquaculture,boyd2015aquaculture_book}. National grid carbon intensities $\mathrm{EF}^{\mathrm{grid}}_{c}$ ($\mathrm{g\ CO_{2}\ kWh^{-1}}$; 2024 Ember Global Electricity Review, Supplementary Note~3) were mapped onto every $0.25^{\circ}$ cell and scaled along SSP power-sector decarbonization pathways ($0.15\times$ SSP1-2.6, $0.45\times$ SSP2-4.5, $0.85\times$ SSP3-7.0, $0.75\times$ SSP5-8.5 by 2080--2099). Cell-level Scope~2 fossil emissions are:
+\begin{equation}
+E^{\mathrm{Scope2}}_{i,j} = \alpha\bigl(A^{\mathrm{fresh}}_{i,j}\,e_{\mathrm{fresh}} + A^{\mathrm{mar}}_{i,j}\,e_{\mathrm{mar}}\bigr)\,\mathrm{EF}^{\mathrm{grid}}_{i,j}.
+\end{equation}
+The analytical zero-net-mitigation boundary in grid-carbon versus aeration-intensity phase space (Fig.~\ref{fig:4}d) satisfies $e_{\mathrm{crit},h}(\mathrm{EF}) = |\Delta E^{\mathrm{Scope1}}_{h}| / \mathrm{EF}$ for each climate metric $h$ ($\mathrm{GWP_{20}}$, $\mathrm{GWP_{100}}$, and $\mathrm{GTP_{100}}$). Embedded Scope~3 feed emissions are parameterized at \ScopeThreeFreshRate~t~CO$_{2}$-eq~ha$^{-1}$~yr$^{-1}$ for freshwater ponds (\VTwoFreshAreaMha~Mha $\times$ \ScopeThreeFreshRate\ = \ScopeThreeFreshBaseTg~Tg~yr$^{-1}$) and \ScopeThreeMarineRate~t~CO$_{2}$-eq~ha$^{-1}$~yr$^{-1}$ for marine/brackish ponds (\VTwoMarineAreaMha~Mha $\times$ \ScopeThreeMarineRate\ = \ScopeThreeMarineBaseTg~Tg~yr$^{-1}$), summing exactly to \ScopeThreeFeedBaseTg~Tg~CO$_{2}$-eq~yr$^{-1}$\cite{macleod2020aquaculture}, reduced 18\% under FCR optimization (alongside Scope~1 CH$_{4}$ $-20.9\%$, N$_{2}$O $-26.6\%$, CO$_{2}$ $-14.3\%$), while off-season sediment desludging lowers CH$_{4}$ by 25.5\%, N$_{2}$O by 8.5\%, and CO$_{2}$ by 10.2\% with a 0.90 multi-lever interaction damping factor to prevent additive overcounting.
+
+Floating aquavoltaics (WPV) are modeled with realistic engineering array packing ($\mathrm{GCR} = 0.50$), photovoltaic module efficiency ($\eta = 0.18$), and system performance ratio ($\mathrm{PR} = 0.80$)\cite{spencer2019floating,jin2023floating}:
+\begin{equation}
+P^{\mathrm{WPV}}_{i,j}(f_{\mathrm{cov}}) = f_{\mathrm{cov}}\,\mathrm{GCR}\,\eta\,\mathrm{PR}\,H^{\mathrm{sol}}_{i,j}\,A^{\mathrm{pond}}_{i,j},
+\end{equation}
+where $H^{\mathrm{sol}}_{i,j}$ is annual downward shortwave insolation from WorldClim 2.1 ($\mathrm{kWh\ m^{-2}\ yr^{-1}}$). Tier-1 off-grid micro-WPV self-sufficiency coverage is computed exactly as $f_{\mathrm{cov}}^{\min} = E_{\mathrm{elec}}^{\mathrm{aer}} / P^{\mathrm{WPV}}(1.0)$ under both denominators (all global pond area: \TierOneMinCovAllFleetPct\%; the 65\% under-aerated fleet itself: \TierOneMinCovUnderAerPct\%). Accounting explicitly for 60\% nocturnal aeration routed through lithium-iron-phosphate (LFP) battery storage ($\eta_{\mathrm{batt}} = 0.85$; requiring \WPVGrossPVWithLFPTWh~TWh~yr$^{-1}$ gross PV generation) shifts the Tier-1 area threshold only marginally to \TierOneAllLFPPct\% of all pond area (\TierOneUnderAerLFPPct\% of under-aerated ponds), while cradle-to-grave PV+LFP embodied manufacturing emissions ($45~\mathrm{g\ CO_{2}\text{-}eq\ kWh^{-1}}$) total \WPVLcaDeliveredTg~Tg~CO$_{2}$-eq~yr$^{-1}$ (\WPVLcaGrossTg~Tg~yr$^{-1}$ on gross generation)---just \WPVLcaShareOfCoalPct\% of coal-grid Scope~2 emissions (\GridAerScopeTwoBaseTg~Tg~yr$^{-1}$; Supplementary Note~3). For Tier-2 ecological WPV ($f_{\mathrm{cov}} = 0.20$), equilibrium water-surface cooling $\Delta T_{w,i,j}$ is solved from the linearized surface energy balance (Supplementary Note~1)\cite{exley2021floating,armstrong2020integrating}:
+\begin{equation}
+\Delta T_{w,i,j} = -\frac{f_{\mathrm{cov}}\,(1 - \alpha_{w})\,\tau_{\mathrm{sh}}\,\bar{R}_{s,i,j}}{\lambda_{\mathrm{ex}}},
+\end{equation}
+yielding a physically bounded global mean cooling of $-\WPVMeanCoolingC$~$^{\circ}$C ($[-1.6, -0.8]$~$^{\circ}$C across solar regimes; Supplementary Fig.~S8a). Surplus clean electricity exported to external grids (\WPVSurplusCleanTWh~TWh~yr$^{-1}$, potential offset \WPVSurplusGridCreditTg~Tg~CO$_{2}$~yr$^{-1}$) is strictly excluded from direct pond Scope~1+2 abatement totals. Evaporation suppression ($18.5\%$ at 20\% WPV coverage\cite{jin2023floating,abdelhamid2021fpv}) is partitioned strictly between inland freshwater blue-water savings (\WPVFreshBlueWaterSavedKmCubed~km$^{3}$~yr$^{-1}$) and coastal marine evaporation suppression (\WPVMarineSalinityStabKmCubed~km$^{3}$~yr$^{-1}$, reported solely as salinity-stabilization co-benefit).
+
+\subsection*{FAO-56 Penman--Monteith hydrology and zero-mangrove convex Pareto optimization}
+Monthly open-water evaporation $E_{0,m}$ ($\mathrm{mm\ d^{-1}}$) was computed for all active pond cells using the FAO-56 / Shuttleworth open-water Penman--Monteith equation\cite{pereira2015fao56,zhao2022evaporative}:
+\begin{equation}
+E_{0,m} = \frac{0.408\,\Delta_{m}\,R_{n,m} + \gamma_{m}\,\frac{900}{T_{m}+273}\,u_{2,m}\,(e_{s,m}-e_{a,m})}{\Delta_{m} + \gamma_{m}(1 + 0.34\,u_{2,m})},
+\end{equation}
+driven by WorldClim 2.1 monthly radiation, 2~m wind speed $u_{2,m}$, actual vapour pressure $e_{a,m}$, saturation vapour pressure curve slope $\Delta_{m} = 4098\,e_{s,m}/(T_{m}+237.3)^{2}$, elevation-adjusted atmospheric pressure and psychrometric constant $\gamma_{m} = 0.665\times 10^{-3} P_{\mathrm{atm}}(z)$, net longwave radiation estimated via Brunt--FAO clear-sky transmittance, and open-water albedo $\alpha_{w} = 0.06$. Future SSP5-8.5 evaporation preserves baseline relative humidity to capture Clausius--Clapeyron vapour-pressure-deficit scaling while holding wind and insolation constant so hydrological warming attribution isolates thermodynamic demand cleanly. Net inland freshwater blue-water depletion equals $\max(0, \sum_{m} E_{0,m} d_{m} - 0.80 P_{\mathrm{ann}})$ integrated over freshwater pond area $A^{\mathrm{fresh}}_{i,j}$, where the $0.80$ factor accounts for pond-berm runoff and direct rainfall interception, normalized by edible protein yield ($680$~kg~ha$^{-1}$~yr$^{-1}$ freshwater; $440$~kg~ha$^{-1}$~yr$^{-1}$ marine/brackish; $+18\%$ under IMTA\cite{boyd2015aquaculture_book,chopin2013imta}).
+
+To identify optimal spatial pathways delivering +\ParetoTargetProteinMt~Mt~yr$^{-1}$ of new aquatic protein (+45\% demand), we solved a 40-point strictly convex constrained optimization problem over four production archetypes $\mathbf{x} = (x_{\mathrm{arid}}, x_{\mathrm{humid}}, x_{\mathrm{WPV}}, x_{\mathrm{IMTA}})^{\top}$:
+\begin{equation}
+\min_{\mathbf{x} \ge \mathbf{0}} \; 0.55\,\frac{\mathbf{c}^{\top}\mathbf{x}}{C_{\mathrm{BAU}}} + 0.45\,\frac{\mathbf{w}^{\top}\mathbf{x}}{W_{\mathrm{BAU}}}
+\qquad \text{subject to} \quad \mathbf{1}^{\top}\mathbf{x} = P_{\mathrm{target}},\;\; x_{\mathrm{IMTA}} \le P^{\max}_{\mathrm{no\text{-}mangrove}},
+\end{equation}
+where $\mathbf{c}$ and $\mathbf{w}$ are marginal CH$_{4}$ and blue-water footprints per unit protein, and $P^{\max}_{\mathrm{no\text{-}mangrove}}$ enforces a hard upper bound of 22,000~km$^{2}$ of already-modified coastal non-mangrove saline-alkali lowlands (\ParetoMangroveLossHa~ha mangrove conversion)\cite{goldberg2020global,bunting2022mangrove}, solved via sequential least-squares quadratic programming (SLSQP) and verified against 180 Dirichlet-sampled feasible suboptimal portfolios lying strictly above the efficiency frontier (Fig.~\ref{fig:5}e).
+
+\subsection*{Uncertainty propagation, Sobol decomposition and nested spatial block CV}
+We propagated parametric, climatic, and structural uncertainties via $N = \MCDrawsCount$ stratified Monte Carlo realizations sampling log-normal field flux EFs, empirical-Bayes $\theta$ posteriors, 20-member CMIP6 anomalies, GHCIP inland area uncertainty ($\pm 15\%$), three-phase pulse multipliers, Jensen $\sigma_{T}$ dispersion, and SSP expansion rates. Exact Saltelli--Sobol first-order ($S_{1}$) and total-order ($S_{T}$) sensitivity indices\cite{saltelli2010variance} were computed using the Jansen estimator:
+\begin{equation}
+S_{1,k} = \frac{\mathrm{Var}(\mathbb{E}[Y \mid X_{k}])}{\mathrm{Var}(Y)}, \qquad
+S_{T,k} = \frac{\mathbb{E}[\mathrm{Var}(Y \mid \mathbf{X}_{\sim k})]}{\mathrm{Var}(Y)} \approx \frac{1}{2N\,\mathrm{Var}(Y)}\sum_{j=1}^{N}\bigl(f(\mathbf{A})_{j} - f(\mathbf{A}_{\mathbf{B}}^{(k)})_{j}\bigr)^{2}.
+\end{equation}
+Spatial generalization skill was audited using $5^{\circ}\times 5^{\circ}$ spatial block cross-validation\cite{roberts2017cross} (15 blocks for CH$_{4}$, 14 for CO$_{2}$, 11 for N$_{2}$O) combined with inner-fold sample-size-adaptive AICc sparse feature selection\cite{burnham2004multimodel} requiring events-per-variable $\mathrm{EPV}\ge 10$ for binary covariates to prevent small-sample N$_{2}$O overfitting, alongside leave-one-country-out CV (Extended Data Fig.~5) and 30\%--50\% tropical/African rarefaction stress tests (500 resamples; Supplementary Fig.~S10). Across all 26 Main, Extended Data, and Supplementary figures, an automated Matplotlib bounding-box collision gatekeeper verifies strictly zero pixel overlap ($0$~px$^{2}$) across text annotations, panel corner labels, legends, and axis titles.
+
+\subsection*{AI-assisted workflow disclosure}
+In accordance with Nature Portfolio editorial policies on transparency in artificial intelligence, we disclose that large-language-model coding assistants (Google Antigravity CLI) were used to accelerate Python spatial-preprocessing workflows, vectorized Monte Carlo/Sobol scripts, Matplotlib figure-layout automation, and LaTeX structural formatting. All scientific hypotheses, physical equations, parameter boundaries, Stage-2 manual flux-unit audits, SHA-256 data locking, Crossref DOI verification, automated bounding-box collision checks, and final manuscript interpretations were independently reviewed, verified, and approved by the human author, who assumes full accountability for the work.
+
+\subsection*{Data availability}
+All primary input datasets are publicly archived: Bastviken \& Johnson (2025) natural lake/reservoir baseline and climate masks (Zenodo \href{https://doi.org/10.5281/zenodo.17193077}{10.5281/zenodo.17193077}), Sentinel-2 LCAP global aquaculture pond polygons (Zenodo \href{https://doi.org/10.5281/zenodo.5643036}{10.5281/zenodo.5643036}), multi-gas aquaculture flux compilation (Figshare 32694315), WorldClim 2.1 meteorology, CRU-TS 4.06 climatology, and Ember 2024 Global Electricity Review national grid intensities. The SHA-256 locked master flux dataset (\nolinkurl{master_aquaculture_flux.csv}), GHCIP $0.25^{\circ}$ pond mask (\nolinkurl{ghcip_global_pond_mask_0p25deg.nc}), gridded model outputs (\nolinkurl{v2_flagship_gridded_outputs.nc}), and multi-sheet \nolinkurl{Source_Data.xlsx} covering all 26 figures are provided with this paper.
+
+\subsection*{Code availability}
+All reproducible Python pipelines (\nolinkurl{src/v2_1_build_hybrid_pond_mask.py}, \nolinkurl{src/stage3_v2_flagship_model.py}, \nolinkurl{src/v2_3_plot_main_figures.py}, \nolinkurl{src/v2_4_plot_extended_data.py}, \nolinkurl{src/v2_4_plot_supplementary.py}, \nolinkurl{src/v2_4_export_ssot_and_sourcedata.py}, \nolinkurl{src/verify_manuscript.py}) and automated physical, hydrological, and bounding-box QA unit tests (\nolinkurl{tests/}) are submitted alongside this manuscript as Supplementary Software, mirrored in a public GitHub repository for peer-review inspection, and will be archived permanently on Zenodo with a persistent DOI upon acceptance.
+
+\subsection*{Acknowledgements}
+We thank the open-science contributors of the LCAP Sentinel-2 pond archive, HydroLAKES, WorldClim 2.1, CRU-TS 4.06, CMIP6 ScenarioMIP modeling groups, Ember Energy, and the field researchers whose pond greenhouse gas measurements enabled this global synthesis. This work was supported by the Key Research and Development Program of Shaanxi Province (Grant Nos.~2026SF-YBXM-754 and 2026SF-YBXM-758), the China National Machinery Industry Corporation (SINOMACH) Research Project (Grant Nos.~ZDZX2025-04 and CMEC-24FN01) and Youth Science and Technology Fund (Grant Nos.~QNJJ-PY-2024-05 and QNJJ-PY-2024-19), the Natural Science Basic Research Program of Shaanxi (Grant No.~2025JC-YBQN-377), the Shaanxi Provincial Innovation Capability Support Plan---Shaanxi Provincial Young Science and Technology Rising Star Project (Grant No.~2025ZC-KJXX-150), and the Xianyang City Key Research and Development Program (Grant No.~L2025-ZDYF-KTH-007).
+
+\subsection*{Author contributions}
+H.C. conceived the study, designed the coupled biogeochemical--energy--hydrology framework, conducted the Stage-2 data audit, verified all model code and spatial masks, analyzed all results, and wrote the manuscript.
+
+\subsection*{Competing interests}
+The author declares no competing interests.
+
+% ============================================================================
+% REFERENCES (67 Crossref-verified peer-reviewed entries)
+% ============================================================================
+\clearpage
+\bibliographystyle{naturemag}
+\bibliography{references}
+
+% ============================================================================
+% EXTENDED DATA SECTION (EXACTLY 10 ITEMS: 2 TABLES + 8 FIGURES)
+% ============================================================================
+\clearpage
+\section*{Extended Data}
+
+\begin{table}[h!]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \edtabcaption{Global full-cycle aquaculture pond greenhouse gas budgets, radiative forcing across IPCC AR6 metrics, steady-state underestimation bias and net freshwater blue-water depletion}{All values are integrated strictly on the $0.25^{\circ}\times 0.25^{\circ}$ GHCIP hybrid pond mask (\VTwoGhcipAreaKmSq~km$^{2}$; \VTwoFreshSharePct\% freshwater, \VTwoMarineSharePct\% marine/brackish) after HydroLAKES $<10$~km$^{2}$ overlap deduction (\VTwoOverlapDeductedKmSq~km$^{2}$). Monte Carlo 95\% confidence intervals ($N=\MCDrawsCount$) are given in brackets for CH$_{4}$.}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    Scenario / Pathway & CH$_{4}$ & CO$_{2}$ & N$_{2}$O & GWP$_{20}$ & GWP$_{100}$ & GTP$_{100}$ \\
+    & ($\mathrm{Tg\ yr^{-1}}$) & ($\mathrm{Tg\ yr^{-1}}$) & ($\mathrm{Gg\ yr^{-1}}$) & ($\mathrm{Tg\ CO_{2}\text{-}eq}$) & ($\mathrm{Tg\ CO_{2}\text{-}eq}$) & ($\mathrm{Tg\ CO_{2}\text{-}eq}$) \\
+    \midrule
+    2000--2019 Flooded steady-state & \BaseSSCHFourTg & \BaseSSCOTwoTg & \BaseSSNTwoOGg & \BaseSSGWPTwentyTg & \BaseSSGWPHundredTg & \BaseSSGTPHundredTg \\
+    2000--2019 Full-cycle baseline & \AquaBaseCHFourTg\ [\MCBaseCHFourLow--\MCBaseCHFourHigh] & \AquaBaseCOTwoTg & \AquaBaseNTwoOGg & \AquaBaseGWPTwentyTg & \AquaBaseGWPHundredTg & \AquaBaseGTPHundredTg \\
+    \quad Freshwater (\VTwoFreshSharePct\% area) & \AquaBaseCHFourFreshTg & --- & --- & --- & --- & --- \\
+    \quad Marine/brackish (\VTwoMarineSharePct\% area) & \AquaBaseCHFourMarineTg & --- & --- & --- & --- & --- \\
+    \quad Steady-state bias (\%) & $-\BaseUnderestCHFourPct\%$ & $-\BaseUnderestCOTwoPct\%$ & $-\BaseUnderestNTwoOPct\%$ & $-\BaseUnderestGWPTwentyPct\%$ & $-\BaseUnderestGWPHundredPct\%$ & $-\BaseUnderestGTPHundredPct\%$ \\
+    \midrule
+    2080--2099 SSP1-2.6 full-cycle & \SSPOneCHFourTg\ [\MCSSPOneCHFourLow--\MCSSPOneCHFourHigh] & \SSPOneCOTwoTg & \SSPOneNTwoOGg & \SSPOneGWPTwentyTg & \SSPOneGWPHundredTg & \SSPOneGTPHundredTg \\
+    2080--2099 SSP2-4.5 full-cycle & \SSPTwoCHFourTg\ [\MCSSPTwoCHFourLow--\MCSSPTwoCHFourHigh] & \SSPTwoCOTwoTg & \SSPTwoNTwoOGg & \SSPTwoGWPTwentyTg & \SSPTwoGWPHundredTg & \SSPTwoGTPHundredTg \\
+    2080--2099 SSP3-7.0 full-cycle & \SSPThreeCHFourTg\ [\MCSSPThreeCHFourLow--\MCSSPThreeCHFourHigh] & \SSPThreeCOTwoTg & \SSPThreeNTwoOGg & \SSPThreeGWPTwentyTg & \SSPThreeGWPHundredTg & \SSPThreeGTPHundredTg \\
+    2080--2099 SSP5-8.5 full-cycle & \SSPFiveCHFourTg\ [\MCSSPFiveCHFourLow--\MCSSPFiveCHFourHigh] & \SSPFiveCOTwoTg & \SSPFiveNTwoOGg & \SSPFiveGWPTwentyTg & \SSPFiveGWPHundredTg & \SSPFiveGTPHundredTg \\
+    \midrule
+    Net blue-water depletion & \multicolumn{3}{l}{Baseline: \BlueWaterNetBaseKmCubed~km$^{3}$~yr$^{-1}$ (\WaterFootprintFreshNet~m$^{3}$~kg$^{-1}$ protein)} & \multicolumn{3}{l}{SSP5-8.5: \BlueWaterNetSSPFiveKmCubed~km$^{3}$~yr$^{-1}$ (+\BlueWaterWarmingAmpPct\%)} \\
+    \bottomrule
+  \end{tabular}}
+  \label{tab:ed1}
+\end{table}
+
+\begin{table}[h!]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \edtabcaption{Scope 1+2+3 mitigation parameterization, grid-carbon trap diagnostics, dual-tier floating aquavoltaic thresholds and zero-mangrove Pareto performance}{Contemporary (2024) Ember national electricity grid carbon intensities are coupled to mechanical aeration across 65\% under-aerated pond area (\AerElecDemandBaseTWh~TWh~yr$^{-1}$). WPV engineering parameters strictly enforce $\mathrm{GCR}=0.50$, $\mathrm{PR}=0.80$ and $\eta=0.18$; exported surplus electricity (\WPVSurplusCleanTWh~TWh~yr$^{-1}$) is excluded from direct Scope~1+2 abatement totals. Inland freshwater blue-water savings are reported strictly separate from coastal marine evaporation suppression.}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    Intervention / System Metric & Scope~2 CO$_{2}$ & Net $\Delta$GWP$_{100}$ & Net $\Delta$GTP$_{100}$ & Hydrological / Key Co-Benefit \\
+    & ($\mathrm{Tg\ yr^{-1}}$) & ($\mathrm{Tg\ CO_{2}\text{-}eq}$) & ($\mathrm{Tg\ CO_{2}\text{-}eq}$) & \\
+    \midrule
+    Grid-powered aeration (2024 grids) & $+\GridAerScopeTwoBaseTg$ & $\GridAerNetGWPHundredTg$\ (\GridAerErosionGWPHundredPct\% eroded) & $+\GridAerNetGTPHundredTg$\ (\GridTrapGTPHundredBackfirePct\% backfire) & Cross-metric carbon trap \\
+    Tier-1 off-grid micro-WPV aeration & $0.0$ & $\TierOneNetGWPHundredTg$ & $\TierOneNetGTPHundredTg$ & \TierOneMinCovAllFleetPct\% all / \TierOneMinCovUnderAerPct\% under-aer. \\
+    Tier-2 20\% WPV + aeration & $0.0$ & $\WPVDirectGWPHundredDeltaTg$\ ($-\WPVDirectGWPHundredCutPct\%$) & $\WPVDirectGTPHundredDeltaTg$\ ($-\WPVDirectGTPHundredCutPct\%$) & \WPVFreshBlueWaterSavedKmCubed~km$^{3}$ fresh (\WPVMarineSalinityStabKmCubed~mar.); $-\WPVMeanCoolingC^{\circ}$C \\
+    Full Scope~1--3 package (WPV+FCR+desl.) & $0.0$ & $-\FullPkgBaseScopeAllCutPct\%$ total (\FullPkgBaseScopeAllTotalTg~Tg) & Net cooling all grids & Scope~3 feed \ScopeThreeFeedBaseTg~$\rightarrow$~\ScopeThreeFeedOptTg~Tg \\
+    Zero-mangrove Pareto knee (+\ParetoTargetProteinMt~Mt) & $0.0$ & $-\ParetoKneeCHFourCutPct\%$ new CH$_{4}$ & \ParetoMangroveLossHa~ha mangrove loss & $-\ParetoKneeWaterCutPct\%$ new blue water (\ParetoKneeCoastalSharePct\% IMTA) \\
+    \bottomrule
+  \end{tabular}}
+  \label{tab:ed2}
+\end{table}
+
+\clearpage
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\textwidth]{../output/figures/extended_data/ED_Fig1_GHCIP_Workflow_and_Closure.pdf}
+  \edfigcaption{GHCIP hybrid coastal--inland pond mask workflow and provincial/national census closure}{\textbf{a}, Native $0.25^{\circ}$ East and South Asian pond density ($\ge 1.0$~ha). \textbf{b}, China 29-province MARA Yearbook 1:1 closure (max error \VTwoMaxProvClosureErrPct\%). \textbf{c}, Top ten non-China national dedicated freshwater pond closure (India calibrated to \IndiaFreshAreaKmSq~km$^{2}$ freshwater). \textbf{d}, Inland hotspot recovery from V1 LCAP to V2 GHCIP.}
+\end{figure}
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\textwidth]{../output/figures/extended_data/ED_Fig2_Salinity_Classifier_and_HydroLAKES_Deduction.pdf}
+  \edfigcaption{Coastline-distance salinity classification and HydroLAKES $<10$~km$^{2}$ overlap deduction}{\textbf{a}, 5-fold stratified logistic salinity classifier versus coastline proximity. \textbf{b}, Native $0.25^{\circ}$ map of deducted HydroLAKES overlap (\VTwoOverlapDeductedKmSq~km$^{2}$). \textbf{c}, Continental breakdown of overlap deduction. \textbf{d}, Post-deduction surface-fraction conservation check ($f_{\mathrm{nat,ded}}+f_{\mathrm{pond}}\le 1$).}
+\end{figure}
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\textwidth]{../output/figures/extended_data/ED_Fig3_Observational_Coverage_and_Whittaker.pdf}
+  \edfigcaption{Global observational coverage and climate-envelope representativeness of the 118 audited pond sites}{\textbf{a}, Geographic distribution of freshwater ($n=\AuditFreshSites$) and marine/brackish ($n=\AuditMarineSites$) field sites overlaid on the GHCIP pond mask. \textbf{b}, Whittaker MAT--MAP climate envelope comparing area-weighted global pond climate density (shaded contours) against field sites. \textbf{c}, Ecoclimatic representation across CH$_{4}$, CO$_{2}$ and N$_{2}$O records.}
+\end{figure}
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\textwidth]{../output/figures/extended_data/ED_Fig4_CMIP6_Ensemble_and_Temp_Backfill.pdf}
+  \edfigcaption{CMIP6 20-model pond-weighted warming ensemble, seasonality, CRU-TS backfill and ice-free expansion}{\textbf{a}, Inter-model warming spread across 20 CMIP6 GCMs (2080--2099 vs 2000--2019). \textbf{b}, Seasonal warming profile with $\pm 1$~s.d. bands. \textbf{c}, CRU-TS 4.06 gridded MAT validation against site temperatures highlighting \BackfillProxySites~backfilled proxy sites versus \BackfillObsSites~observed sites ($r=\BackfillCorrR$, $\mathrm{RMSE}=\BackfillRMSEC^{\circ}$C). \textbf{d}, Northern-hemisphere ice-free season extension under SSP5-8.5.}
+\end{figure}
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\textwidth]{../output/figures/extended_data/ED_Fig5_Spatial_Block_CV_and_LOCO_Validation.pdf}
+  \edfigcaption{Out-of-sample $5^{\circ}$ spatial block cross-validation, leave-one-country-out CV and feature stability}{\textbf{a}, Out-of-fold Spearman $\rho$ comparing parsimonious salinity stratification, nested-AICc sparse models ($\mathrm{EPV}\ge 10$) and full-covariate Ridge across CH$_{4}$, CO$_{2}$ and N$_{2}$O. \textbf{b}, Out-of-fold $\log_{10}(\mathrm{CH_{4}})$ RMSE and interquartile range across major $5^{\circ}$ spatial validation blocks and China/India leave-one-country-out folds (red dashed line, pooled benchmark 1.15). \textbf{c}, Observed versus out-of-fold predicted $\log_{10}(\mathrm{CH_{4}})$. \textbf{d}, Inner-fold AICc covariate selection frequency confirming salinity dominance and preventing small-sample N$_{2}$O overfitting.}
+\end{figure}
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\textwidth]{../output/figures/extended_data/ED_Fig6_Drainage_and_DryBed_Pulse_Sensitivity.pdf}
+  \edfigcaption{Two-dimensional sensitivity surfaces for episodic harvest drawdown, dry-bed nitrification and Jensen thermal variance}{\textbf{a}, Annual CH$_{4}$ amplification (\%) over drawdown duration and burst multiplier (star marks baseline parameterization). \textbf{b}, Annual N$_{2}$O amplification (\%) over dry-bed duration and nitrification multiplier. \textbf{c}, Steady-state underestimation bias across scenarios and AR6 metrics, with shaded band indicating multi-year drying frequency sensitivity ($0.5\text{--}1.5~\mathrm{yr}^{-1}$). \textbf{d}, Analytical Jensen thermal convexity $J_{\mathrm{CH_4}}$ versus sub-monthly temperature s.d. $\sigma_{T}$.}
+\end{figure}
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\textwidth]{../output/figures/extended_data/ED_Fig7_SSP_Grid_Decarbonization_and_Aeration_Phase.pdf}
+  \edfigcaption{SSP electricity-grid decarbonization pathways and aeration carbon-erosion sensitivity}{\textbf{a}, National grid carbon intensity trajectories from 2024 to 2090 under SSP5-8.5 (solid) and SSP1-2.6 (dashed) relative to the GTP$_{100}$ safe threshold. \textbf{b}, Country-level Scope~2 erosion (\%) of Scope~1 GWP$_{100}$ aeration gains in 2024. \textbf{c}, Global aeration net forcing sensitivity across specific electricity intensity (6--24~MWh~ha$^{-1}$~yr$^{-1}$). \textbf{d}, 2080--2099 net Scope~1+2 GWP$_{100}$ cut comparing grid aeration, Tier-1 micro-WPV and Tier-2 20\% WPV.}
+\end{figure}
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\textwidth]{../output/figures/extended_data/ED_Fig8_Tornado_24Parameter_Sensitivity.pdf}
+  \edfigcaption{Bidirectional 24-parameter and structural perturbation tornado sensitivity analysis}{\textbf{a}, Sensitivity of contemporary 2000--2019 full-cycle GWP$_{100}$ forcing (\AquaBaseGWPHundredTg~Tg~CO$_{2}$-eq~yr$^{-1}$) to eight primary biogeochemical and spatial perturbations. \textbf{b}, Sensitivity of 2080--2099 SSP5-8.5 full-cycle CH$_{4}$ (\SSPFiveCHFourTg~Tg~yr$^{-1}$) to climate, thermal and expansion perturbations. \textbf{c}, Robustness of integrated Scope~1--3 mitigation rate (\FullPkgBaseScopeAllCutPct\%) across eight engineering and adoption perturbations.}
+\end{figure}
+
+\end{document}

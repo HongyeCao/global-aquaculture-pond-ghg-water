@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nw-aquaculture-ghg"
+version = "1.0.0"
+description = "Global gridded aquaculture pond GHG projection, grid-carbon trap, aquavoltaic and blue-water mitigation pipeline"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Hongye Cao", email = "caohy@chd.edu.cn"},
+]
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "scipy>=1.13",
+    "xarray>=2024.6",
+    "netcdf4>=1.7",
+    "geopandas>=1.0",
+    "matplotlib>=3.9",
+    "openpyxl>=3.1",
+    "pyyaml>=6.0",
+    "requests>=2.32",
+    "tqdm>=4.66",
+    "statsmodels>=0.14",
+    "scikit-learn>=1.5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.2"]
+geo = ["cartopy>=0.23", "rasterio>=1.3", "earthengine-api>=1.0", "cdsapi>=0.7"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

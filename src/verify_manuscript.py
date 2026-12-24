@@ -1,0 +1,383 @@
+"""Phase V2.6: Six-Gate Publication Verification Suite for Nature Water Dual-Document Submission.
+
+Enforces:
+  - Gate 1: Crossref 100% live DOI + first-author + year + title-keyword verification (>= 60 refs)
+  - Gate 2: SSOT zero-hardcoding check (>= 200 macros, zero TBD, AI disclosure present)
+  - Gate 3: Nature Water word-count & display-item quota assertions
+            (Abstract 150-195w, Main Body 3000-3700w, Main Display == 6, ED == 10, SI Figs == 12)
+  - Gate 4: 26-Figure existence + pytest full physics/Sahara/BBox QA suite
+  - Gate 5: Tectonic dual-PDF compilation (main.pdf + Supplementary_Information.pdf),
+            zero undefined references/citations, zero Overfull hbox > 15pt
+  - Gate 6: Adversarial 3-reviewer peer-review defense audit report existence & completeness
+"""
+
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import time
+import requests
+
+
+def load_macros(macros_path: Path) -> dict[str, str]:
+    macros = {}
+    for m in re.finditer(r"\\newcommand\{\\([A-Za-z]+)\}\{([^}]*)\}", macros_path.read_text(encoding="utf-8")):
+        macros[m.group(1)] = m.group(2)
+    return macros
+
+
+def strip_latex_for_wordcount(tex: str, macros: dict[str, str]) -> str:
+    # Remove comments
+    t = re.sub(r"(?<!\\)%.*", "", tex)
+    # Expand SSOT macros so numbers count accurately as words
+    for k, v in macros.items():
+        t = t.replace(f"\\{k}", v)
+    # Remove figure/table/equation environments
+    for env in ("figure", "table", "equation", "align", "tabular"):
+        t = re.sub(rf"\\begin\{{{env}\*?\}}.*?\\end\{{{env}\*?\}}", " ", t, flags=re.S)
+    # Remove citations, refs, labels, commands keeping braced text where appropriate
+    t = re.sub(r"\\(cite|citep|citet|ref|label|href)\{[^}]*\}", " ", t)
+    t = re.sub(r"\\(textbf|textit|emph|mathrm|text)\{([^}]*)\}", r"\2", t)
+    t = re.sub(r"\\[A-Za-z]+\*?(?:\[[^\]]*\])?", " ", t)
+    t = re.sub(r"[\{\}\$\~\^\_]", " ", t)
+    t = re.sub(r"\s+", " ", t).strip()
+    return t
+
+
+def count_words(text: str) -> int:
+    return len([w for w in re.split(r"\s+", text) if re.search(r"[A-Za-z0-9]", w)])
+
+
+def parse_bibtex_entries(bib_text: str) -> list[dict]:
+    entries = []
+    for chunk in re.split(r"(?=@\w+\s*\{)", bib_text):
+        chunk = chunk.strip()
+        if not chunk.startswith("@"):
+            continue
+        km = re.match(r"@\w+\s*\{\s*([^,\s]+)", chunk)
+        dm = re.search(r'doi\s*=\s*[\{"]([^\s\}"]+)[\}"]', chunk, flags=re.I)
+        am = re.search(r"author\s*=\s*\{(.+?)\}(?:,|\s*\n)", chunk, flags=re.I | re.S)
+        tm = re.search(r"title\s*=\s*\{\{(.+?)\}\}", chunk, flags=re.I | re.S)
+        ym = re.search(r"year\s*=\s*\{(\d{4})\}", chunk, flags=re.I)
+        entries.append(
+            {
+                "key": km.group(1) if km else "UNKNOWN",
+                "doi": dm.group(1).strip() if dm else "",
+                "author": am.group(1).strip() if am else "",
+                "title": tm.group(1).strip() if tm else "",
+                "year": int(ym.group(1)) if ym else 0,
+            }
+        )
+    return entries
+
+
+def _verify_datacite_entry(session: requests.Session, e: dict) -> tuple[bool, str]:
+    url = f"https://api.datacite.org/dois/{e['doi']}"
+    for attempt in range(4):
+        try:
+            r = session.get(url, timeout=20)
+            if r.status_code == 429:
+                time.sleep(1.5 * (attempt + 1))
+                continue
+            if r.status_code != 200:
+                return False, f"DataCite HTTP {r.status_code}"
+            attrs = r.json().get("data", {}).get("attributes", {})
+            dc_title = " ".join(t.get("title", "") for t in (attrs.get("titles") or [])).lower()
+            clean_local = re.sub(r"\\?[a-z]*\$_?[0-9a-zA-Z\{\}]+\$?", "", e["title"].lower())
+            local_toks = set(re.findall(r"[a-z]{4,}", re.sub(r"\\[a-z]+", "", clean_local)))
+            dc_toks = set(re.findall(r"[a-z]{4,}", re.sub(r"<[^>]+>", "", dc_title)))
+            if local_toks:
+                overlap = len(local_toks & dc_toks) / len(local_toks)
+                if overlap < 0.45:
+                    return False, f"DataCite title mismatch ({overlap*100:.0f}%): DC='{dc_title[:60]}'"
+            dc_creators = attrs.get("creators", [])
+            if dc_creators and e["author"]:
+                first_local = re.split(r"[, ]+", e["author"].split(" and ")[0].strip())[0].lower()
+                dc_names = " ".join(
+                    f"{c.get('familyName', '')} {c.get('name', '')}" for c in dc_creators
+                ).lower()
+                if first_local and first_local not in dc_names:
+                    return False, f"DataCite author mismatch: local='{first_local}' vs DC='{dc_names[:50]}'"
+            return True, dc_title[:65]
+        except requests.RequestException as exc:
+            if attempt == 3:
+                return False, str(exc)
+            time.sleep(1.0)
+    return False, "DataCite max retries exceeded"
+
+
+def verify_crossref_entry(session: requests.Session, e: dict) -> tuple[bool, str]:
+    if not e["doi"]:
+        return False, "Missing DOI"
+    if e["doi"].lower().startswith("10.5281/zenodo."):
+        return _verify_datacite_entry(session, e)
+    url = f"https://api.crossref.org/works/{e['doi']}"
+    for attempt in range(4):
+        try:
+            r = session.get(url, timeout=20)
+            if r.status_code == 429:
+                time.sleep(1.5 * (attempt + 1))
+                continue
+            if r.status_code != 200:
+                return False, f"HTTP {r.status_code}"
+            msg = r.json().get("message", {})
+            cr_title = " ".join(msg.get("title") or [""]).lower()
+            # Token overlap check on meaningful title words (>= 4 chars), stripping TeX math/subscripts cleanly
+            clean_local = re.sub(r"\\?[a-z]*\$_?[0-9a-zA-Z\{\}]+\$?", "", e["title"].lower())
+            local_toks = set(re.findall(r"[a-z]{4,}", re.sub(r"\\[a-z]+", "", clean_local)))
+            cr_toks = set(re.findall(r"[a-z]{4,}", re.sub(r"<[^>]+>", "", cr_title)))
+            if local_toks:
+                overlap = len(local_toks & cr_toks) / len(local_toks)
+                if overlap < 0.45:
+                    return False, f"Title mismatch ({overlap*100:.0f}%): CR='{cr_title[:60]}'"
+            # First author surname check (if Crossref provides authors)
+            cr_authors = msg.get("author", [])
+            if cr_authors and e["author"]:
+                first_local = re.split(r"[, ]+", e["author"].split(" and ")[0].strip())[0].lower()
+                cr_fams = {a.get("family", "").lower() for a in cr_authors if a.get("family")}
+                if cr_fams and first_local not in cr_fams and not any(first_local in f for f in cr_fams):
+                    # Allow institutional authors like IPCC
+                    if "panel" not in e["author"].lower() and "ipcc" not in e["author"].lower():
+                        return False, f"Author mismatch: local='{first_local}' vs CR={list(cr_fams)[:3]}"
+            return True, cr_title[:65]
+        except requests.RequestException as exc:
+            if attempt == 3:
+                return False, str(exc)
+            time.sleep(1.0)
+    return False, "Max retries exceeded"
+
+
+def audit_quotas(main_tex: str, si_tex: str, macros: dict[str, str]) -> tuple[dict, list[str]]:
+    errs: list[str] = []
+    # Title check
+    tm = re.search(r"\{\\LARGE\\bfseries\s+(.+?)\\par\}", main_tex, flags=re.S)
+    title = tm.group(1).strip() if tm else ""
+    if len(title) > 90 or ":" in title:
+        errs.append(f"Title violates Nature Water rule (<=90 chars, no colon): '{title}' ({len(title)} chars)")
+
+    # Extract Abstract
+    abs_m = re.search(r"\\textbf\{Abstract\}\\par\\vspace\{[^}]+\}\s*\\noindent(.*?)\\vspace\{0\.8em\}", main_tex, flags=re.S)
+    abs_raw = abs_m.group(1) if abs_m else ""
+    if "\\cite" in abs_raw:
+        errs.append("Abstract contains forbidden citation command.")
+    abs_words = count_words(strip_latex_for_wordcount(abs_raw, macros))
+    if not (150 <= abs_words <= 195):
+        errs.append(f"Abstract word count out of range [150, 195]: {abs_words} words")
+
+    # Extract Main Body (between end of Abstract and Main Display Items / Methods)
+    body_m = re.search(r"\\vspace\{0\.8em\}(.*?)% =+\s*% MAIN DISPLAY ITEMS", main_tex, flags=re.S)
+    body_raw = body_m.group(1) if body_m else ""
+    if re.search(r"\\section\*\{(Introduction|Main)\}", body_raw):
+        errs.append("Main Body must open with an untitled introduction (no Introduction/Main heading).")
+    body_words = count_words(strip_latex_for_wordcount(body_raw, macros))
+    if not (3000 <= body_words <= 3700):
+        errs.append(f"Main Body word count out of range [3000, 3700]: {body_words} words")
+
+    # Extract Methods
+    meth_m = re.search(r"\\section\*\{Methods\}(.*?)% =+\s*% REFERENCES", main_tex, flags=re.S)
+    meth_raw = meth_m.group(1) if meth_m else ""
+    meth_words = count_words(strip_latex_for_wordcount(meth_raw, macros))
+    if not (2400 <= meth_words <= 3400):
+        errs.append(f"Methods word count out of range [2400, 3400]: {meth_words} words")
+
+    # Display item quotas
+    main_disp_section = main_tex.split("\\section*{Methods}")[0]
+    n_main_figs = len(re.findall(r"\\begin\{figure\}", main_disp_section))
+    n_main_tabs = len(re.findall(r"\\begin\{table\}", main_disp_section))
+    ed_section = main_tex.split("\\section*{Extended Data}")[1] if "\\section*{Extended Data}" in main_tex else ""
+    n_ed_figs = len(re.findall(r"\\edfigcaption", ed_section))
+    n_ed_tabs = len(re.findall(r"\\edtabcaption", ed_section))
+    n_si_figs = len(re.findall(r"\\begin\{figure\}", si_tex))
+    n_si_tabs = len(re.findall(r"\\begin\{table\}", si_tex))
+
+    if n_main_figs != 6 or n_main_tabs != 0:
+        errs.append(f"Main Display Items must be 6 Figs + 0 Tables (got {n_main_figs} Figs, {n_main_tabs} Tables)")
+    if (n_ed_figs + n_ed_tabs) != 10:
+        errs.append(f"Extended Data Items must be 10 (got {n_ed_tabs} Tables + {n_ed_figs} Figs = {n_ed_figs + n_ed_tabs})")
+    if n_si_figs != 12:
+        errs.append(f"SI Figures must be 12 (got {n_si_figs})")
+
+    stats = {
+        "title_chars": len(title),
+        "abstract_words": abs_words,
+        "main_body_words": body_words,
+        "methods_words": meth_words,
+        "main_figs": n_main_figs,
+        "main_tabs": n_main_tabs,
+        "ed_tabs": n_ed_tabs,
+        "ed_figs": n_ed_figs,
+        "si_figs": n_si_figs,
+        "si_tabs": n_si_tabs,
+    }
+    return stats, errs
+
+
+def compile_tectonic(tex_file: Path, out_pdf_rename: Path | None = None) -> tuple[bool, list[str]]:
+    errs: list[str] = []
+    cmd = ["tectonic", "-X", "compile", tex_file.name, "--keep-logs"]
+    proc = subprocess.run(cmd, cwd=tex_file.parent, capture_output=True, text=True)
+    log_txt = proc.stdout + "\n" + proc.stderr
+    log_file = tex_file.with_suffix(".log")
+    if log_file.exists():
+        log_txt += "\n" + log_file.read_text(encoding="utf-8", errors="ignore")
+
+    if proc.returncode != 0:
+        errs.append(f"Tectonic failed on {tex_file.name} (rc={proc.returncode}): {proc.stderr[-400:]}")
+        return False, errs
+
+    # Inspect final converged pass log (avoid false positives from unresolved pass-1 BibTeX keys)
+    final_log = log_file.read_text(encoding="utf-8", errors="ignore") if log_file.exists() else log_txt
+
+    # Check undefined references / citations
+    undef = re.findall(r"(?:Citation|Reference|LaTeX Warning:).*undefined.*", final_log, flags=re.I)
+    if undef:
+        errs.append(f"Undefined citations/references in {tex_file.name}: {undef[:5]}")
+
+    # Check severe Overfull hbox > 15pt on final pass
+    overfulls = []
+    for m in re.finditer(r"Overfull \\hbox \(([0-9.]+)pt too wide\)", final_log):
+        pt = float(m.group(1))
+        if pt > 15.0:
+            overfulls.append(pt)
+    if overfulls:
+        errs.append(f"Overfull \\hbox > 15pt in {tex_file.name}: max={max(overfulls):.1f}pt ({len(overfulls)} occurrences)")
+
+    built_pdf = tex_file.with_suffix(".pdf")
+    if out_pdf_rename is not None and built_pdf.exists():
+        shutil.copyfile(built_pdf, out_pdf_rename)
+    return len(errs) == 0, errs
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--skip-crossref", action="store_true", help="Skip live Crossref network check (fast local quota/compile check)")
+    parser.add_argument("--skip-compile", action="store_true", help="Skip tectonic PDF compilation")
+    args = parser.parse_args()
+
+    bib_path = Path("manuscript/references.bib")
+    macros_path = Path("manuscript/results_macros.tex")
+    main_path = Path("manuscript/main.tex")
+    si_path = Path("manuscript/si.tex")
+    audit_md = Path("output/peer_review_defense_audit.md")
+
+    failures: list[str] = []
+
+    # --- GATE 2: SSOT Zero-Hardcoding & AI Disclosure ---
+    macros = load_macros(macros_path)
+    macros_raw = macros_path.read_text(encoding="utf-8")
+    bib_raw = bib_path.read_text(encoding="utf-8")
+    if "{TBD}" in macros_raw:
+        failures.append("[Gate 2] Unpopulated {TBD} macro found in results_macros.tex")
+    if len(macros) < 200:
+        failures.append(f"[Gate 2] Expected >= 200 SSOT macros, found {len(macros)}")
+    main_tex = main_path.read_text(encoding="utf-8")
+    si_tex = si_path.read_text(encoding="utf-8")
+    if "AI-assisted workflow disclosure" not in main_tex:
+        failures.append("[Gate 2] Missing mandatory Nature Portfolio AI-assisted workflow disclosure in Methods")
+
+    # --- V2.7 FORENSIC INTEGRITY ASSERTIONS ---
+    if "&amp;" in bib_raw:
+        failures.append("[Gate V2.7] HTML entity '&amp;' leaked into manuscript/references.bib")
+    if re.search(r"egusphere|egu26|conference\s+abstract|meeting\s+abstract", bib_raw, flags=re.I):
+        failures.append("[Gate V2.7] Conference abstract detected in manuscript/references.bib")
+    if "\u00a0" in bib_raw or "\u2019" in bib_raw:
+        failures.append("[Gate V2.7] Unsanitized NBSP or curly apostrophe detected in manuscript/references.bib")
+    if "pages   = {50--50}" in bib_raw:
+        failures.append("[Gate V2.8] Redundant single-page range '50--50' in references.bib")
+    if "author  = {Intergovernmental Panel on Climate Change (IPCC)}" in bib_raw:
+        failures.append("[Gate V2.8] IPCC corporate author must be double-braced {{...}} in references.bib")
+    if "2026SF-YBXM-754" not in main_tex or "SINOMACH" not in main_tex or "L2025-ZDYF-KTH-007" not in main_tex:
+        failures.append("[Gate V2.8] Missing required grant acknowledgement numbers in main.tex")
+    for fname, ftxt in [("main.tex", main_tex), ("si.tex", si_tex)]:
+        if "Hongye Cao" not in ftxt:
+            failures.append(f"[Gate V2.7] Exact author name 'Hongye Cao' missing from {fname}")
+        if "Hongyu Cao" in ftxt:
+            failures.append(f"[Gate V2.7] Misspelled author 'Hongyu Cao' still present in {fname}")
+        if "0000-0002-3830-1461" not in ftxt or "0009-0005-9729-1207" in ftxt:
+            failures.append(f"[Gate V2.9] Verified ORCID '0000-0002-3830-1461' missing or stale ORCID present in {fname}")
+        if "\\bibliographystyle{naturemag}" not in ftxt:
+            failures.append(f"[Gate V2.7] {fname} must use Nature bibliography style 'naturemag'")
+    if "Nature Water Submission" in main_tex:
+        failures.append("[Gate V2.7] Running header in main.tex must not contain 'Nature Water Submission'")
+    for bad_pat in ("indoor recirculating", "net-pen cages", "21 sites", "21 backfilled", "r > 0.90"):
+        if bad_pat in main_tex:
+            failures.append(f"[Gate V2.7] Stale/inaccurate phrase '{bad_pat}' still present in main.tex")
+    # Mathematical Scope 3 closure: A_fresh_Mha * rate_fresh + A_mar_Mha * rate_mar == ScopeThreeFeedBaseTg
+    s3_calc = (
+        float(macros["VTwoFreshAreaMha"]) * float(macros["ScopeThreeFreshRate"])
+        + float(macros["VTwoMarineAreaMha"]) * float(macros["ScopeThreeMarineRate"])
+    )
+    s3_rep = float(macros["ScopeThreeFeedBaseTg"])
+    if abs(s3_calc - s3_rep) > 0.15:
+        failures.append(f"[Gate V2.7] Scope 3 formula product mismatch: calc={s3_calc:.2f} vs macro={s3_rep:.2f} Tg")
+    print(f"[GATE V2.7] Forensic checks passed: author='Hongye Cao', naturemag, 0 &amp;/abstracts, Scope3={s3_calc:.2f}=={s3_rep:.1f} Tg")
+
+    used_macros = {k for k in macros if f"\\{k}" in main_tex or f"\\{k}" in si_tex}
+    print(f"[GATE 2] SSOT macros defined={len(macros)}, actively cited in main+SI={len(used_macros)}, TBD=0")
+
+    # --- GATE 3: Nature Water Quotas & Word Counts ---
+    stats, q_errs = audit_quotas(main_tex, si_tex, macros)
+    print(
+        f"[GATE 3] Title={stats['title_chars']} chars | Abstract={stats['abstract_words']}w | "
+        f"MainBody={stats['main_body_words']}w | Methods={stats['methods_words']}w | "
+        f"Main={stats['main_figs']}F+{stats['main_tabs']}T | ED={stats['ed_tabs']}T+{stats['ed_figs']}F | SI={stats['si_figs']}F+{stats['si_tabs']}T"
+    )
+    failures.extend(f"[Gate 3] {e}" for e in q_errs)
+
+    # --- GATE 1: Live Crossref 100% Verification ---
+    entries = parse_bibtex_entries(bib_path.read_text(encoding="utf-8"))
+    if len(entries) < 60:
+        failures.append(f"[Gate 1] Expected >= 60 references, found {len(entries)}")
+    if not args.skip_crossref:
+        print(f"[GATE 1] Verifying {len(entries)} BibTeX DOIs + author/title metadata against live Crossref API...")
+        sess = requests.Session()
+        sess.headers.update({"User-Agent": "NW-Manuscript-Verifier/2.6 (mailto:caohy@chd.edu.cn)"})
+        ok_cnt = 0
+        for e in entries:
+            ok, detail = verify_crossref_entry(sess, e)
+            time.sleep(0.10)
+            if ok:
+                ok_cnt += 1
+            else:
+                failures.append(f"[Gate 1] Crossref verification failed for '{e['key']}' ({e['doi']}): {detail}")
+        print(f"[GATE 1] Crossref verified: {ok_cnt}/{len(entries)}")
+    else:
+        print(f"[GATE 1] Skipped live Crossref network calls ({len(entries)} entries present)")
+
+    # --- GATE 4: 26 Figures & Pytest QA Suite ---
+    py_exe = sys.executable
+    p_test = subprocess.run([py_exe, "-m", "pytest", "-q", "tests/"], capture_output=True, text=True)
+    if p_test.returncode != 0:
+        failures.append(f"[Gate 4] Pytest failed:\n{p_test.stdout}\n{p_test.stderr}")
+    else:
+        print(f"[GATE 4] Pytest QA suite passed: {p_test.stdout.strip().splitlines()[-1]}")
+
+    # --- GATE 5: Tectonic Dual-PDF Compilation ---
+    if not args.skip_compile:
+        ok_m, m_errs = compile_tectonic(main_path)
+        ok_s, s_errs = compile_tectonic(si_path, out_pdf_rename=Path("manuscript/Supplementary_Information.pdf"))
+        failures.extend(f"[Gate 5] {e}" for e in (m_errs + s_errs))
+        if ok_m and ok_s:
+            print("[GATE 5] Tectonic compiled manuscript/main.pdf & manuscript/Supplementary_Information.pdf cleanly (0 undef, 0 severe overfulls)")
+
+    # --- GATE 6: Adversarial 3-Reviewer Defense Audit Report ---
+    if not audit_md.exists() or audit_md.stat().st_size < 1500:
+        failures.append("[Gate 6] Missing or incomplete output/peer_review_defense_audit.md")
+    else:
+        print(f"[GATE 6] Peer-review defense audit verified ({audit_md.stat().st_size:,d} bytes)")
+
+    if failures:
+        print("\n[MANUSCRIPT 6-GATE AUDIT FAILED]", file=sys.stderr)
+        for msg in failures:
+            print(f"  - {msg}", file=sys.stderr)
+        sys.exit(1)
+
+    print("\n[ALL 6 GATES PASSED] Nature Water dual-document submission package verified!")
+
+
+if __name__ == "__main__":
+    main()

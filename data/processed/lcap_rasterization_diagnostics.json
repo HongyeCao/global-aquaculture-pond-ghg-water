@@ -1,0 +1,165 @@
+{
+  "raw_lcap_total_km2": 55337.04,
+  "gridded_lcap_total_km2": 55337.04,
+  "gridded_freshwater_km2": 24226.79,
+  "gridded_marine_brackish_km2": 31110.24,
+  "gridded_marine_15km_km2": 32901.65,
+  "freshwater_share_pct": 43.78,
+  "marine_brackish_share_pct": 56.22,
+  "area_closure_error_pct": 0.0,
+  "n_lcap_polygons_total": 255814,
+  "n_lcap_polygons_split_across_cells": 3474,
+  "n_active_0p25deg_pond_cells": 3098,
+  "natural_small_lake_raw_km2": 1098778.08,
+  "natural_all_lakes_effective_km2": 1836921.68,
+  "natural_reservoirs_km2": 296562.32,
+  "overlap_deducted_km2": 12027.38,
+  "overlap_pct_of_lcap": 21.73,
+  "overlap_pct_of_natural_small_lakes": 1.0946,
+  "salinity_distance_model": {
+    "b0": 4.390315789272144,
+    "b1": -1.6215574620743691,
+    "d50_km": 13.99,
+    "n_unique_sites": 118,
+    "in_sample_accuracy": 0.9068,
+    "cv5_accuracy": 0.9068,
+    "marine_median_dist_km": 0.74,
+    "freshwater_median_dist_km": 59.17
+  },
+  "by_ecoclimatic_zone_km2": {
+    "boreal_arctic": {
+      "total_km2": 24.18,
+      "freshwater_km2": 24.09,
+      "marine_brackish_km2": 0.08,
+      "share_of_global_pct": 0.04
+    },
+    "temperate": {
+      "total_km2": 18765.96,
+      "freshwater_km2": 11117.36,
+      "marine_brackish_km2": 7648.6,
+      "share_of_global_pct": 33.91
+    },
+    "tropical_subtropical": {
+      "total_km2": 36546.9,
+      "freshwater_km2": 13085.34,
+      "marine_brackish_km2": 23461.56,
+      "share_of_global_pct": 66.04
+    }
+  },
+  "by_continent_km2": {
+    "Africa": {
+      "total_km2": 1491.04,
+      "freshwater_km2": 259.7,
+      "marine_brackish_km2": 1231.34,
+      "marine_share_pct": 82.6
+    },
+    "Asia": {
+      "total_km2": 49337.56,
+      "freshwater_km2": 22855.54,
+      "marine_brackish_km2": 26482.02,
+      "marine_share_pct": 53.7
+    },
+    "Europe": {
+      "total_km2": 585.9,
+      "freshwater_km2": 109.99,
+      "marine_brackish_km2": 475.91,
+      "marine_share_pct": 81.2
+    },
+    "NorthAmerica": {
+      "total_km2": 1778.72,
+      "freshwater_km2": 578.51,
+      "marine_brackish_km2": 1200.21,
+      "marine_share_pct": 67.5
+    },
+    "Oceania": {
+      "total_km2": 115.31,
+      "freshwater_km2": 19.4,
+      "marine_brackish_km2": 95.91,
+      "marine_share_pct": 83.2
+    },
+    "SouthAmerica": {
+      "total_km2": 2028.49,
+      "freshwater_km2": 403.64,
+      "marine_brackish_km2": 1624.85,
+      "marine_share_pct": 80.1
+    }
+  },
+  "top15_countries_km2": {
+    "China": {
+      "total_km2": 21715.89,
+      "freshwater_km2": 11403.51,
+      "marine_brackish_km2": 10312.38
+    },
+    "Vietnam": {
+      "total_km2": 7062.9,
+      "freshwater_km2": 3661.61,
+      "marine_brackish_km2": 3401.29
+    },
+    "Indonesia": {
+      "total_km2": 6276.25,
+      "freshwater_km2": 716.94,
+      "marine_brackish_km2": 5559.31
+    },
+    "India": {
+      "total_km2": 4747.49,
+      "freshwater_km2": 2102.68,
+      "marine_brackish_km2": 2644.82
+    },
+    "Bangladesh": {
+      "total_km2": 3058.12,
+      "freshwater_km2": 2208.57,
+      "marine_brackish_km2": 849.55
+    },
+    "Thailand": {
+      "total_km2": 1769.0,
+      "freshwater_km2": 707.93,
+      "marine_brackish_km2": 1061.08
+    },
+    "Myanmar": {
+      "total_km2": 1522.18,
+      "freshwater_km2": 712.5,
+      "marine_brackish_km2": 809.68
+    },
+    "Ecuador": {
+      "total_km2": 1518.79,
+      "freshwater_km2": 282.37,
+      "marine_brackish_km2": 1236.42
+    },
+    "Philippines": {
+      "total_km2": 1337.23,
+      "freshwater_km2": 219.67,
+      "marine_brackish_km2": 1117.56
+    },
+    "Egypt": {
+      "total_km2": 1276.72,
+      "freshwater_km2": 233.46,
+      "marine_brackish_km2": 1043.27
+    },
+    "Mexico": {
+      "total_km2": 942.12,
+      "freshwater_km2": 158.61,
+      "marine_brackish_km2": 783.51
+    },
+    "Iraq": {
+      "total_km2": 506.41,
+      "freshwater_km2": 491.33,
+      "marine_brackish_km2": 15.08
+    },
+    "United States": {
+      "total_km2": 361.42,
+      "freshwater_km2": 329.6,
+      "marine_brackish_km2": 31.82
+    },
+    "Brazil": {
+      "total_km2": 356.2,
+      "freshwater_km2": 100.88,
+      "marine_brackish_km2": 255.31
+    },
+    "Iran": {
+      "total_km2": 310.46,
+      "freshwater_km2": 155.46,
+      "marine_brackish_km2": 155.0
+    }
+  },
+  "elapsed_seconds": 45.3
+}

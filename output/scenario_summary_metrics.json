@@ -1,0 +1,2170 @@
+{
+  "n_audited_records": 190,
+  "n_audited_unique_sites": 118,
+  "n_audited_ch4": 71,
+  "n_audited_co2": 69,
+  "n_audited_n2o": 50,
+  "n_excluded_records": 68,
+  "grid_shape": [
+    720,
+    1440
+  ],
+  "global_surface_area_km2": 510065624.78,
+  "n_active_pond_cells": 3098,
+  "baseline_ch4_tg_yr": 3.25,
+  "baseline_co2_tg_yr": 9.0,
+  "baseline_n2o_gg_yr": 29.5,
+  "baseline_co2eq100_tg_yr": 107.7,
+  "baseline_co2eq20_tg_yr": 280.8,
+  "ssp126_ch4_tg_yr": 4.57,
+  "ssp245_ch4_tg_yr": 6.3,
+  "ssp370_ch4_tg_yr": 8.58,
+  "ssp585_ch4_tg_yr": 9.07,
+  "pct_increase_range": "41--179",
+  "warming_only_pct_increase_range": "18--78",
+  "mitigation_pct_ssp245": 285.0,
+  "mitigation_total_offset_pct_ssp245": 106.0,
+  "converged_cv_pct": 26.1,
+  "aqua_areal_intensity_g_ch4_m2_yr": 58.7,
+  "natural_lake_areal_intensity_g_ch4_m2_yr": 15.4,
+  "aqua_to_natural_intensity_ratio": 3.8,
+  "lcap_diagnostics": {
+    "raw_lcap_total_km2": 55337.04,
+    "gridded_lcap_total_km2": 55337.04,
+    "gridded_freshwater_km2": 24226.79,
+    "gridded_marine_brackish_km2": 31110.24,
+    "gridded_marine_15km_km2": 32901.65,
+    "freshwater_share_pct": 43.78,
+    "marine_brackish_share_pct": 56.22,
+    "area_closure_error_pct": 0.0,
+    "n_lcap_polygons_total": 255814,
+    "n_lcap_polygons_split_across_cells": 3474,
+    "n_active_0p25deg_pond_cells": 3098,
+    "natural_small_lake_raw_km2": 1098778.08,
+    "natural_all_lakes_effective_km2": 1836921.68,
+    "natural_reservoirs_km2": 296562.32,
+    "overlap_deducted_km2": 12027.38,
+    "overlap_pct_of_lcap": 21.73,
+    "overlap_pct_of_natural_small_lakes": 1.0946,
+    "salinity_distance_model": {
+      "b0": 4.390315789272144,
+      "b1": -1.6215574620743691,
+      "d50_km": 13.99,
+      "n_unique_sites": 118,
+      "in_sample_accuracy": 0.9068,
+      "cv5_accuracy": 0.9068,
+      "marine_median_dist_km": 0.74,
+      "freshwater_median_dist_km": 59.17
+    },
+    "by_ecoclimatic_zone_km2": {
+      "boreal_arctic": {
+        "total_km2": 24.18,
+        "freshwater_km2": 24.09,
+        "marine_brackish_km2": 0.08,
+        "share_of_global_pct": 0.04
+      },
+      "temperate": {
+        "total_km2": 18765.96,
+        "freshwater_km2": 11117.36,
+        "marine_brackish_km2": 7648.6,
+        "share_of_global_pct": 33.91
+      },
+      "tropical_subtropical": {
+        "total_km2": 36546.9,
+        "freshwater_km2": 13085.34,
+        "marine_brackish_km2": 23461.56,
+        "share_of_global_pct": 66.04
+      }
+    },
+    "by_continent_km2": {
+      "Africa": {
+        "total_km2": 1491.04,
+        "freshwater_km2": 259.7,
+        "marine_brackish_km2": 1231.34,
+        "marine_share_pct": 82.6
+      },
+      "Asia": {
+        "total_km2": 49337.56,
+        "freshwater_km2": 22855.54,
+        "marine_brackish_km2": 26482.02,
+        "marine_share_pct": 53.7
+      },
+      "Europe": {
+        "total_km2": 585.9,
+        "freshwater_km2": 109.99,
+        "marine_brackish_km2": 475.91,
+        "marine_share_pct": 81.2
+      },
+      "NorthAmerica": {
+        "total_km2": 1778.72,
+        "freshwater_km2": 578.51,
+        "marine_brackish_km2": 1200.21,
+        "marine_share_pct": 67.5
+      },
+      "Oceania": {
+        "total_km2": 115.31,
+        "freshwater_km2": 19.4,
+        "marine_brackish_km2": 95.91,
+        "marine_share_pct": 83.2
+      },
+      "SouthAmerica": {
+        "total_km2": 2028.49,
+        "freshwater_km2": 403.64,
+        "marine_brackish_km2": 1624.85,
+        "marine_share_pct": 80.1
+      }
+    },
+    "top15_countries_km2": {
+      "China": {
+        "total_km2": 21715.89,
+        "freshwater_km2": 11403.51,
+        "marine_brackish_km2": 10312.38
+      },
+      "Vietnam": {
+        "total_km2": 7062.9,
+        "freshwater_km2": 3661.61,
+        "marine_brackish_km2": 3401.29
+      },
+      "Indonesia": {
+        "total_km2": 6276.25,
+        "freshwater_km2": 716.94,
+        "marine_brackish_km2": 5559.31
+      },
+      "India": {
+        "total_km2": 4747.49,
+        "freshwater_km2": 2102.68,
+        "marine_brackish_km2": 2644.82
+      },
+      "Bangladesh": {
+        "total_km2": 3058.12,
+        "freshwater_km2": 2208.57,
+        "marine_brackish_km2": 849.55
+      },
+      "Thailand": {
+        "total_km2": 1769.0,
+        "freshwater_km2": 707.93,
+        "marine_brackish_km2": 1061.08
+      },
+      "Myanmar": {
+        "total_km2": 1522.18,
+        "freshwater_km2": 712.5,
+        "marine_brackish_km2": 809.68
+      },
+      "Ecuador": {
+        "total_km2": 1518.79,
+        "freshwater_km2": 282.37,
+        "marine_brackish_km2": 1236.42
+      },
+      "Philippines": {
+        "total_km2": 1337.23,
+        "freshwater_km2": 219.67,
+        "marine_brackish_km2": 1117.56
+      },
+      "Egypt": {
+        "total_km2": 1276.72,
+        "freshwater_km2": 233.46,
+        "marine_brackish_km2": 1043.27
+      },
+      "Mexico": {
+        "total_km2": 942.12,
+        "freshwater_km2": 158.61,
+        "marine_brackish_km2": 783.51
+      },
+      "Iraq": {
+        "total_km2": 506.41,
+        "freshwater_km2": 491.33,
+        "marine_brackish_km2": 15.08
+      },
+      "United States": {
+        "total_km2": 361.42,
+        "freshwater_km2": 329.6,
+        "marine_brackish_km2": 31.82
+      },
+      "Brazil": {
+        "total_km2": 356.2,
+        "freshwater_km2": 100.88,
+        "marine_brackish_km2": 255.31
+      },
+      "Iran": {
+        "total_km2": 310.46,
+        "freshwater_km2": 155.46,
+        "marine_brackish_km2": 155.0
+      }
+    },
+    "elapsed_seconds": 45.3
+  },
+  "cmip6_diagnostics": {
+    "n_cmip6_models": 20,
+    "cmip6_models": [
+      "ACCESS-CM2",
+      "ACCESS-ESM1-5",
+      "BCC-CSM2-MR",
+      "CanESM5",
+      "CMCC-ESM2",
+      "CNRM-CM6-1",
+      "CNRM-CM6-1-HR",
+      "CNRM-ESM2-1",
+      "EC-Earth3-Veg",
+      "GISS-E2-1-G",
+      "GISS-E2-1-H",
+      "INM-CM4-8",
+      "INM-CM5-0",
+      "IPSL-CM6A-LR",
+      "MIROC-ES2L",
+      "MIROC6",
+      "MPI-ESM1-2-HR",
+      "MPI-ESM1-2-LR",
+      "MRI-ESM2-0",
+      "UKESM1-0-LL"
+    ],
+    "baseline_pond_weighted_mat_c": 22.624,
+    "warming_summary_pond_weighted_c": {
+      "SSP1-2.6": {
+        "near_term": {
+          "pond_weighted_dt_mean_c": 0.678,
+          "pond_weighted_dt_sd_c": 0.302,
+          "pond_weighted_dt_p05_c": 0.273,
+          "pond_weighted_dt_p95_c": 1.239
+        },
+        "mid_century": {
+          "pond_weighted_dt_mean_c": 1.131,
+          "pond_weighted_dt_sd_c": 0.386,
+          "pond_weighted_dt_p05_c": 0.615,
+          "pond_weighted_dt_p95_c": 1.764
+        },
+        "late_century": {
+          "pond_weighted_dt_mean_c": 1.27,
+          "pond_weighted_dt_sd_c": 0.448,
+          "pond_weighted_dt_p05_c": 0.667,
+          "pond_weighted_dt_p95_c": 1.917
+        },
+        "end_century": {
+          "pond_weighted_dt_mean_c": 1.26,
+          "pond_weighted_dt_sd_c": 0.499,
+          "pond_weighted_dt_p05_c": 0.553,
+          "pond_weighted_dt_p95_c": 1.912
+        }
+      },
+      "SSP2-4.5": {
+        "near_term": {
+          "pond_weighted_dt_mean_c": 0.657,
+          "pond_weighted_dt_sd_c": 0.322,
+          "pond_weighted_dt_p05_c": 0.244,
+          "pond_weighted_dt_p95_c": 1.307
+        },
+        "mid_century": {
+          "pond_weighted_dt_mean_c": 1.313,
+          "pond_weighted_dt_sd_c": 0.434,
+          "pond_weighted_dt_p05_c": 0.737,
+          "pond_weighted_dt_p95_c": 2.128
+        },
+        "late_century": {
+          "pond_weighted_dt_mean_c": 1.817,
+          "pond_weighted_dt_sd_c": 0.549,
+          "pond_weighted_dt_p05_c": 1.075,
+          "pond_weighted_dt_p95_c": 2.785
+        },
+        "end_century": {
+          "pond_weighted_dt_mean_c": 2.187,
+          "pond_weighted_dt_sd_c": 0.649,
+          "pond_weighted_dt_p05_c": 1.361,
+          "pond_weighted_dt_p95_c": 3.204
+        }
+      },
+      "SSP3-7.0": {
+        "near_term": {
+          "pond_weighted_dt_mean_c": 0.564,
+          "pond_weighted_dt_sd_c": 0.361,
+          "pond_weighted_dt_p05_c": 0.102,
+          "pond_weighted_dt_p95_c": 1.343
+        },
+        "mid_century": {
+          "pond_weighted_dt_mean_c": 1.34,
+          "pond_weighted_dt_sd_c": 0.527,
+          "pond_weighted_dt_p05_c": 0.663,
+          "pond_weighted_dt_p95_c": 2.487
+        },
+        "late_century": {
+          "pond_weighted_dt_mean_c": 2.209,
+          "pond_weighted_dt_sd_c": 0.69,
+          "pond_weighted_dt_p05_c": 1.387,
+          "pond_weighted_dt_p95_c": 3.687
+        },
+        "end_century": {
+          "pond_weighted_dt_mean_c": 3.155,
+          "pond_weighted_dt_sd_c": 0.907,
+          "pond_weighted_dt_p05_c": 2.103,
+          "pond_weighted_dt_p95_c": 5.012
+        }
+      },
+      "SSP5-8.5": {
+        "near_term": {
+          "pond_weighted_dt_mean_c": 0.754,
+          "pond_weighted_dt_sd_c": 0.339,
+          "pond_weighted_dt_p05_c": 0.312,
+          "pond_weighted_dt_p95_c": 1.471
+        },
+        "mid_century": {
+          "pond_weighted_dt_mean_c": 1.742,
+          "pond_weighted_dt_sd_c": 0.522,
+          "pond_weighted_dt_p05_c": 1.115,
+          "pond_weighted_dt_p95_c": 2.82
+        },
+        "late_century": {
+          "pond_weighted_dt_mean_c": 2.882,
+          "pond_weighted_dt_sd_c": 0.734,
+          "pond_weighted_dt_p05_c": 2.022,
+          "pond_weighted_dt_p95_c": 4.364
+        },
+        "end_century": {
+          "pond_weighted_dt_mean_c": 4.175,
+          "pond_weighted_dt_sd_c": 1.073,
+          "pond_weighted_dt_p05_c": 2.679,
+          "pond_weighted_dt_p95_c": 6.193
+        }
+      }
+    },
+    "master_temp_validation": {
+      "reported_mat_n_records": 151,
+      "reported_mat_r": 0.6568,
+      "reported_mat_rmse_c": 2.132,
+      "pending_proxy_n_records": 39,
+      "pending_proxy_n_unique_sites": 24,
+      "pending_proxy_rmse_c": 3.213,
+      "pending_proxy_mean_bias_c": 2.428
+    },
+    "elapsed_seconds": 351.6
+  },
+  "bastviken_alignment": {
+    "bastviken_replicated_natural_lake_de_ch4_tg_yr": 28.32,
+    "bastviken_published_lake_reservoir_baseline_ch4_tg_yr": 88.2,
+    "overlap_deducted_natural_ch4_tg_yr": 0.5278,
+    "zone_mean_natural_lake_de_mg_m2_d": {
+      "boreal_arctic": 24.12,
+      "temperate": 60.66,
+      "tropical_subtropical": 207.65
+    },
+    "overlap_area_km2": 12027.38,
+    "natural_small_lake_raw_km2": 1098778.08
+  },
+  "calibration": {
+    "multivariable_ch4_model": {
+      "n_obs": 70,
+      "empirical_theta_global": 1.1027,
+      "empirical_ln_theta_se": 0.08,
+      "empirical_theta_temperate": 0.8717,
+      "marine_vs_freshwater_multiplier": 0.0826,
+      "marine_vs_freshwater_reduction_pct": 91.74,
+      "marine_vs_freshwater_p_value": 3.09e-06,
+      "aerated_vs_unaerated_multiplier": 0.5887,
+      "aerated_vs_unaerated_reduction_pct": 41.13,
+      "aerated_contrast_ln_se": 0.9197
+    },
+    "theta_by_gas_zone": {
+      "CH4": {
+        "boreal_arctic": {
+          "mean": 1.15,
+          "sd": 0.03
+        },
+        "temperate": {
+          "mean": 1.1363,
+          "sd": 0.029
+        },
+        "tropical_subtropical": {
+          "mean": 1.1454,
+          "sd": 0.0284
+        }
+      },
+      "CO2": {
+        "boreal_arctic": {
+          "mean": 1.07,
+          "sd": 0.025
+        },
+        "temperate": {
+          "mean": 1.07,
+          "sd": 0.025
+        },
+        "tropical_subtropical": {
+          "mean": 1.07,
+          "sd": 0.025
+        }
+      },
+      "N2O": {
+        "boreal_arctic": {
+          "mean": 1.05,
+          "sd": 0.025
+        },
+        "temperate": {
+          "mean": 1.05,
+          "sd": 0.025
+        },
+        "tropical_subtropical": {
+          "mean": 1.05,
+          "sd": 0.025
+        }
+      }
+    },
+    "e20_table": {
+      "CH4": {
+        "freshwater": {
+          "boreal_arctic": {
+            "n_stratum_obs": 0,
+            "n_pool_obs": 46,
+            "source": "ratio_calibrated_loglinear",
+            "e20_mean_mg_m2_d": 92.3481,
+            "raw_stratum_arith_mg_m2_d": 177.8901,
+            "e20_median_mg_m2_d": 50.4,
+            "e20_sd_mg_m2_d": 195.6382,
+            "e20_se_mg_m2_d": 28.8453,
+            "resp20_mean_mg_m2_d": 177.8901,
+            "theta_mean": 1.15,
+            "theta_sd": 0.03
+          },
+          "temperate": {
+            "n_stratum_obs": 42,
+            "n_pool_obs": 42,
+            "source": "ratio_calibrated_loglinear",
+            "e20_mean_mg_m2_d": 227.7656,
+            "raw_stratum_arith_mg_m2_d": 173.9383,
+            "e20_median_mg_m2_d": 46.56,
+            "e20_sd_mg_m2_d": 508.5088,
+            "e20_se_mg_m2_d": 78.4646,
+            "resp20_mean_mg_m2_d": 173.9383,
+            "theta_mean": 1.1363,
+            "theta_sd": 0.029
+          },
+          "tropical_subtropical": {
+            "n_stratum_obs": 4,
+            "n_pool_obs": 46,
+            "source": "ratio_calibrated_loglinear",
+            "e20_mean_mg_m2_d": 453.1071,
+            "raw_stratum_arith_mg_m2_d": 177.8901,
+            "e20_median_mg_m2_d": 50.4,
+            "e20_sd_mg_m2_d": 959.9014,
+            "e20_se_mg_m2_d": 141.5297,
+            "resp20_mean_mg_m2_d": 177.8901,
+            "theta_mean": 1.1454,
+            "theta_sd": 0.0284
+          }
+        },
+        "marine_brackish": {
+          "boreal_arctic": {
+            "n_stratum_obs": 0,
+            "n_pool_obs": 25,
+            "source": "ratio_calibrated_loglinear",
+            "e20_mean_mg_m2_d": 7.38,
+            "raw_stratum_arith_mg_m2_d": 138.7404,
+            "e20_median_mg_m2_d": 1.6488,
+            "e20_sd_mg_m2_d": 22.6849,
+            "e20_se_mg_m2_d": 4.537,
+            "resp20_mean_mg_m2_d": 139.292,
+            "theta_mean": 1.15,
+            "theta_sd": 0.03
+          },
+          "temperate": {
+            "n_stratum_obs": 9,
+            "n_pool_obs": 9,
+            "source": "ratio_calibrated_loglinear",
+            "e20_mean_mg_m2_d": 18.2019,
+            "raw_stratum_arith_mg_m2_d": 1.3145,
+            "e20_median_mg_m2_d": 1.5703,
+            "e20_sd_mg_m2_d": 9.3518,
+            "e20_se_mg_m2_d": 3.1173,
+            "resp20_mean_mg_m2_d": 1.3145,
+            "theta_mean": 1.1363,
+            "theta_sd": 0.029
+          },
+          "tropical_subtropical": {
+            "n_stratum_obs": 16,
+            "n_pool_obs": 16,
+            "source": "ratio_calibrated_loglinear",
+            "e20_mean_mg_m2_d": 36.21,
+            "raw_stratum_arith_mg_m2_d": 216.0424,
+            "e20_median_mg_m2_d": 4.1346,
+            "e20_sd_mg_m2_d": 87.6197,
+            "e20_se_mg_m2_d": 21.9049,
+            "resp20_mean_mg_m2_d": 216.9043,
+            "theta_mean": 1.1454,
+            "theta_sd": 0.0284
+          }
+        }
+      },
+      "CO2": {
+        "freshwater": {
+          "boreal_arctic": {
+            "n_stratum_obs": 0,
+            "n_pool_obs": 28,
+            "source": "salinity_pooled_fallback",
+            "e20_mean_mg_m2_d": 1300.7175,
+            "raw_stratum_arith_mg_m2_d": 1300.7175,
+            "e20_median_mg_m2_d": 1221.72,
+            "e20_sd_mg_m2_d": 1517.7386,
+            "e20_se_mg_m2_d": 286.8256,
+            "resp20_mean_mg_m2_d": 1425.3468,
+            "theta_mean": 1.07,
+            "theta_sd": 0.025
+          },
+          "temperate": {
+            "n_stratum_obs": 18,
+            "n_pool_obs": 18,
+            "source": "stratum_specific",
+            "e20_mean_mg_m2_d": 1613.5194,
+            "raw_stratum_arith_mg_m2_d": 1613.5194,
+            "e20_median_mg_m2_d": 1339.92,
+            "e20_sd_mg_m2_d": 1445.6126,
+            "e20_se_mg_m2_d": 340.7342,
+            "resp20_mean_mg_m2_d": 1613.5205,
+            "theta_mean": 1.07,
+            "theta_sd": 0.025
+          },
+          "tropical_subtropical": {
+            "n_stratum_obs": 10,
+            "n_pool_obs": 10,
+            "source": "stratum_specific",
+            "e20_mean_mg_m2_d": 737.6742,
+            "raw_stratum_arith_mg_m2_d": 737.6742,
+            "e20_median_mg_m2_d": 895.488,
+            "e20_sd_mg_m2_d": 1554.1132,
+            "e20_se_mg_m2_d": 491.4537,
+            "resp20_mean_mg_m2_d": 1086.6342,
+            "theta_mean": 1.07,
+            "theta_sd": 0.025
+          }
+        },
+        "marine_brackish": {
+          "boreal_arctic": {
+            "n_stratum_obs": 0,
+            "n_pool_obs": 41,
+            "source": "salinity_pooled_fallback",
+            "e20_mean_mg_m2_d": -88.534,
+            "raw_stratum_arith_mg_m2_d": -88.534,
+            "e20_median_mg_m2_d": 15.7766,
+            "e20_sd_mg_m2_d": 610.6288,
+            "e20_se_mg_m2_d": 95.3642,
+            "resp20_mean_mg_m2_d": 167.8986,
+            "theta_mean": 1.07,
+            "theta_sd": 0.025
+          },
+          "temperate": {
+            "n_stratum_obs": 19,
+            "n_pool_obs": 19,
+            "source": "stratum_specific",
+            "e20_mean_mg_m2_d": -293.1441,
+            "raw_stratum_arith_mg_m2_d": -293.1441,
+            "e20_median_mg_m2_d": -303.84,
+            "e20_sd_mg_m2_d": 343.7687,
+            "e20_se_mg_m2_d": 78.866,
+            "resp20_mean_mg_m2_d": 23.2392,
+            "theta_mean": 1.07,
+            "theta_sd": 0.025
+          },
+          "tropical_subtropical": {
+            "n_stratum_obs": 22,
+            "n_pool_obs": 22,
+            "source": "stratum_specific",
+            "e20_mean_mg_m2_d": 88.1746,
+            "raw_stratum_arith_mg_m2_d": 88.1746,
+            "e20_median_mg_m2_d": 280.44,
+            "e20_sd_mg_m2_d": 733.7155,
+            "e20_se_mg_m2_d": 156.4287,
+            "resp20_mean_mg_m2_d": 292.8316,
+            "theta_mean": 1.07,
+            "theta_sd": 0.025
+          }
+        }
+      },
+      "N2O": {
+        "freshwater": {
+          "boreal_arctic": {
+            "n_stratum_obs": 0,
+            "n_pool_obs": 27,
+            "source": "salinity_pooled_fallback",
+            "e20_mean_mg_m2_d": 3.1652,
+            "raw_stratum_arith_mg_m2_d": 3.1652,
+            "e20_median_mg_m2_d": 0.4701,
+            "e20_sd_mg_m2_d": 7.6528,
+            "e20_se_mg_m2_d": 1.4728,
+            "resp20_mean_mg_m2_d": 3.1652,
+            "theta_mean": 1.05,
+            "theta_sd": 0.025
+          },
+          "temperate": {
+            "n_stratum_obs": 26,
+            "n_pool_obs": 26,
+            "source": "stratum_specific",
+            "e20_mean_mg_m2_d": 3.2864,
+            "raw_stratum_arith_mg_m2_d": 3.2864,
+            "e20_median_mg_m2_d": 0.4864,
+            "e20_sd_mg_m2_d": 7.7779,
+            "e20_se_mg_m2_d": 1.5254,
+            "resp20_mean_mg_m2_d": 3.2864,
+            "theta_mean": 1.05,
+            "theta_sd": 0.025
+          },
+          "tropical_subtropical": {
+            "n_stratum_obs": 1,
+            "n_pool_obs": 27,
+            "source": "salinity_pooled_fallback",
+            "e20_mean_mg_m2_d": 3.1652,
+            "raw_stratum_arith_mg_m2_d": 3.1652,
+            "e20_median_mg_m2_d": 0.4701,
+            "e20_sd_mg_m2_d": 7.6528,
+            "e20_se_mg_m2_d": 1.4728,
+            "resp20_mean_mg_m2_d": 3.1652,
+            "theta_mean": 1.05,
+            "theta_sd": 0.025
+          }
+        },
+        "marine_brackish": {
+          "boreal_arctic": {
+            "n_stratum_obs": 0,
+            "n_pool_obs": 23,
+            "source": "salinity_pooled_fallback",
+            "e20_mean_mg_m2_d": 0.3386,
+            "raw_stratum_arith_mg_m2_d": 0.3386,
+            "e20_median_mg_m2_d": 0.1771,
+            "e20_sd_mg_m2_d": 0.5407,
+            "e20_se_mg_m2_d": 0.1127,
+            "resp20_mean_mg_m2_d": 0.339,
+            "theta_mean": 1.05,
+            "theta_sd": 0.025
+          },
+          "temperate": {
+            "n_stratum_obs": 3,
+            "n_pool_obs": 23,
+            "source": "salinity_pooled_fallback",
+            "e20_mean_mg_m2_d": 0.3386,
+            "raw_stratum_arith_mg_m2_d": 0.3386,
+            "e20_median_mg_m2_d": 0.1771,
+            "e20_sd_mg_m2_d": 0.5407,
+            "e20_se_mg_m2_d": 0.1127,
+            "resp20_mean_mg_m2_d": 0.339,
+            "theta_mean": 1.05,
+            "theta_sd": 0.025
+          },
+          "tropical_subtropical": {
+            "n_stratum_obs": 20,
+            "n_pool_obs": 20,
+            "source": "stratum_specific",
+            "e20_mean_mg_m2_d": 0.3593,
+            "raw_stratum_arith_mg_m2_d": 0.3593,
+            "e20_median_mg_m2_d": 0.1681,
+            "e20_sd_mg_m2_d": 0.5776,
+            "e20_se_mg_m2_d": 0.1292,
+            "resp20_mean_mg_m2_d": 0.3597,
+            "theta_mean": 1.05,
+            "theta_sd": 0.025
+          }
+        }
+      }
+    }
+  },
+  "baseline_totals": {
+    "CH4_fresh_tg_yr": 2.907,
+    "CH4_marine_tg_yr": 0.3409,
+    "CH4_tg_yr": 3.2479,
+    "CO2_fresh_tg_yr": 8.7998,
+    "CO2_marine_tg_yr": 0.2446,
+    "CO2_tg_yr": 9.0444,
+    "N2O_fresh_gg_yr": 25.859,
+    "N2O_marine_gg_yr": 3.657,
+    "N2O_gg_yr": 29.517,
+    "N2O_tg_yr": 0.029517,
+    "CO2eq100_tg_yr": 107.72,
+    "CO2eq20_tg_yr": 280.83
+  },
+  "baseline_by_zone": {
+    "boreal_arctic": {
+      "area_km2": 24.18,
+      "CH4_tg_yr": 0.0004,
+      "CO2_tg_yr": 0.0058,
+      "N2O_gg_yr": 0.014
+    },
+    "temperate": {
+      "area_km2": 18765.96,
+      "CH4_tg_yr": 0.7761,
+      "CO2_tg_yr": 4.7655,
+      "N2O_gg_yr": 11.33
+    },
+    "tropical_subtropical": {
+      "area_km2": 36546.9,
+      "CH4_tg_yr": 2.4714,
+      "CO2_tg_yr": 4.2732,
+      "N2O_gg_yr": 18.173
+    }
+  },
+  "baseline_by_continent": {
+    "Africa": {
+      "area_km2": 1491.04,
+      "CH4_tg_yr": 0.0556,
+      "CH4_share_pct": 1.71,
+      "CO2_tg_yr": 0.0999,
+      "N2O_gg_yr": 0.447,
+      "CO2eq100_tg_yr": 1.77
+    },
+    "Asia": {
+      "area_km2": 49337.56,
+      "CH4_tg_yr": 3.0112,
+      "CH4_share_pct": 92.71,
+      "CO2_tg_yr": 8.5213,
+      "N2O_gg_yr": 27.442,
+      "CO2eq100_tg_yr": 100.03
+    },
+    "Europe": {
+      "area_km2": 585.9,
+      "CH4_tg_yr": 0.0092,
+      "CH4_share_pct": 0.28,
+      "CO2_tg_yr": 0.0027,
+      "N2O_gg_yr": 0.143,
+      "CO2eq100_tg_yr": 0.3
+    },
+    "North America": {
+      "area_km2": 1778.72,
+      "CH4_tg_yr": 0.0803,
+      "CH4_share_pct": 2.47,
+      "CO2_tg_yr": 0.2554,
+      "N2O_gg_yr": 0.77,
+      "CO2eq100_tg_yr": 2.71
+    },
+    "Oceania": {
+      "area_km2": 115.31,
+      "CH4_tg_yr": 0.0034,
+      "CH4_share_pct": 0.11,
+      "CO2_tg_yr": 0.004,
+      "N2O_gg_yr": 0.035,
+      "CO2eq100_tg_yr": 0.11
+    },
+    "South America": {
+      "area_km2": 2028.49,
+      "CH4_tg_yr": 0.0882,
+      "CH4_share_pct": 2.72,
+      "CO2_tg_yr": 0.161,
+      "N2O_gg_yr": 0.679,
+      "CO2eq100_tg_yr": 2.81
+    }
+  },
+  "end_century_decomposition": {
+    "SSP1-2.6": {
+      "coupled": {
+        "CH4_fresh_tg_yr": 4.0938,
+        "CH4_marine_tg_yr": 0.4779,
+        "CH4_tg_yr": 4.5718,
+        "CO2_fresh_tg_yr": 11.3243,
+        "CO2_marine_tg_yr": 0.5684,
+        "CO2_tg_yr": 11.8926,
+        "N2O_fresh_gg_yr": 32.683,
+        "N2O_marine_gg_yr": 4.647,
+        "N2O_gg_yr": 37.33,
+        "N2O_tg_yr": 0.03733,
+        "CO2eq100_tg_yr": 149.64,
+        "CO2eq20_tg_yr": 393.31
+      },
+      "warming_only": {
+        "CH4_fresh_tg_yr": 3.4489,
+        "CH4_marine_tg_yr": 0.3956,
+        "CH4_tg_yr": 3.8445,
+        "CO2_fresh_tg_yr": 9.8822,
+        "CO2_marine_tg_yr": 0.4147,
+        "CO2_tg_yr": 10.2968,
+        "N2O_fresh_gg_yr": 27.976,
+        "N2O_marine_gg_yr": 3.872,
+        "N2O_gg_yr": 31.848,
+        "N2O_tg_yr": 0.031848,
+        "CO2eq100_tg_yr": 126.25,
+        "CO2eq20_tg_yr": 331.16
+      },
+      "expansion_only": {
+        "CH4_fresh_tg_yr": 3.4571,
+        "CH4_marine_tg_yr": 0.4121,
+        "CH4_tg_yr": 3.8692,
+        "CO2_fresh_tg_yr": 10.1019,
+        "CO2_marine_tg_yr": 0.3594,
+        "CO2_tg_yr": 10.4613,
+        "N2O_fresh_gg_yr": 30.257,
+        "N2O_marine_gg_yr": 4.391,
+        "N2O_gg_yr": 34.648,
+        "N2O_tg_yr": 0.034648,
+        "CO2eq100_tg_yr": 127.87,
+        "CO2eq20_tg_yr": 334.1
+      },
+      "delta_ch4_climate_tg_yr": 0.5966,
+      "delta_ch4_expansion_tg_yr": 0.6213,
+      "delta_ch4_interaction_tg_yr": 0.106,
+      "delta_ch4_total_tg_yr": 1.3239,
+      "pct_increase_ch4_warming_only": 18.4,
+      "pct_increase_ch4_total": 40.8,
+      "climate_share_of_ch4_increase_pct": 45.1,
+      "expansion_share_of_ch4_increase_pct": 46.9,
+      "interaction_share_of_ch4_increase_pct": 8.0,
+      "delta_co2eq100_climate_tg_yr": 18.53,
+      "delta_co2eq100_expansion_tg_yr": 20.15,
+      "delta_co2eq100_interaction_tg_yr": 3.24,
+      "delta_co2eq100_total_tg_yr": 41.92,
+      "pct_increase_co2eq100_total": 38.9
+    },
+    "SSP2-4.5": {
+      "coupled": {
+        "CH4_fresh_tg_yr": 5.6404,
+        "CH4_marine_tg_yr": 0.6602,
+        "CH4_tg_yr": 6.3006,
+        "CO2_fresh_tg_yr": 14.5012,
+        "CO2_marine_tg_yr": 0.983,
+        "CO2_tg_yr": 15.4842,
+        "N2O_fresh_gg_yr": 41.364,
+        "N2O_marine_gg_yr": 5.923,
+        "N2O_gg_yr": 47.287,
+        "N2O_tg_yr": 0.047287,
+        "CO2eq100_tg_yr": 204.18,
+        "CO2eq20_tg_yr": 540.0
+      },
+      "warming_only": {
+        "CH4_fresh_tg_yr": 3.9299,
+        "CH4_marine_tg_yr": 0.447,
+        "CH4_tg_yr": 4.3768,
+        "CO2_fresh_tg_yr": 10.6909,
+        "CO2_marine_tg_yr": 0.5746,
+        "CO2_tg_yr": 11.2655,
+        "N2O_fresh_gg_yr": 29.561,
+        "N2O_marine_gg_yr": 4.053,
+        "N2O_gg_yr": 33.614,
+        "N2O_tg_yr": 0.033614,
+        "CO2eq100_tg_yr": 142.56,
+        "CO2eq20_tg_yr": 375.84
+      },
+      "expansion_only": {
+        "CH4_fresh_tg_yr": 4.1891,
+        "CH4_marine_tg_yr": 0.5041,
+        "CH4_tg_yr": 4.6932,
+        "CO2_fresh_tg_yr": 11.9846,
+        "CO2_marine_tg_yr": 0.4839,
+        "CO2_tg_yr": 12.4685,
+        "N2O_fresh_gg_yr": 36.313,
+        "N2O_marine_gg_yr": 5.351,
+        "N2O_gg_yr": 41.664,
+        "N2O_tg_yr": 0.041664,
+        "CO2eq100_tg_yr": 154.78,
+        "CO2eq20_tg_yr": 404.93
+      },
+      "delta_ch4_climate_tg_yr": 1.1289,
+      "delta_ch4_expansion_tg_yr": 1.4453,
+      "delta_ch4_interaction_tg_yr": 0.4785,
+      "delta_ch4_total_tg_yr": 3.0527,
+      "pct_increase_ch4_warming_only": 34.8,
+      "pct_increase_ch4_total": 94.0,
+      "climate_share_of_ch4_increase_pct": 37.0,
+      "expansion_share_of_ch4_increase_pct": 47.3,
+      "interaction_share_of_ch4_increase_pct": 15.7,
+      "delta_co2eq100_climate_tg_yr": 34.84,
+      "delta_co2eq100_expansion_tg_yr": 47.06,
+      "delta_co2eq100_interaction_tg_yr": 14.56,
+      "delta_co2eq100_total_tg_yr": 96.46,
+      "pct_increase_co2eq100_total": 89.5
+    },
+    "SSP3-7.0": {
+      "coupled": {
+        "CH4_fresh_tg_yr": 7.6731,
+        "CH4_marine_tg_yr": 0.9019,
+        "CH4_tg_yr": 8.5751,
+        "CO2_fresh_tg_yr": 18.2544,
+        "CO2_marine_tg_yr": 1.5599,
+        "CO2_tg_yr": 19.8142,
+        "N2O_fresh_gg_yr": 51.413,
+        "N2O_marine_gg_yr": 7.415,
+        "N2O_gg_yr": 58.827,
+        "N2O_tg_yr": 0.058827,
+        "CO2eq100_tg_yr": 275.12,
+        "CO2eq20_tg_yr": 732.17
+      },
+      "warming_only": {
+        "CH4_fresh_tg_yr": 4.5118,
+        "CH4_marine_tg_yr": 0.511,
+        "CH4_tg_yr": 5.0228,
+        "CO2_fresh_tg_yr": 11.5534,
+        "CO2_marine_tg_yr": 0.7631,
+        "CO2_tg_yr": 12.3165,
+        "N2O_fresh_gg_yr": 31.251,
+        "N2O_marine_gg_yr": 4.26,
+        "N2O_gg_yr": 35.511,
+        "N2O_tg_yr": 0.035511,
+        "CO2eq100_tg_yr": 162.15,
+        "CO2eq20_tg_yr": 429.86
+      },
+      "expansion_only": {
+        "CH4_fresh_tg_yr": 4.9717,
+        "CH4_marine_tg_yr": 0.6026,
+        "CH4_tg_yr": 5.5743,
+        "CO2_fresh_tg_yr": 13.9902,
+        "CO2_marine_tg_yr": 0.6183,
+        "CO2_tg_yr": 14.6085,
+        "N2O_fresh_gg_yr": 42.779,
+        "N2O_marine_gg_yr": 6.377,
+        "N2O_gg_yr": 49.156,
+        "N2O_tg_yr": 0.049156,
+        "CO2eq100_tg_yr": 183.55,
+        "CO2eq20_tg_yr": 480.66
+      },
+      "delta_ch4_climate_tg_yr": 1.7749,
+      "delta_ch4_expansion_tg_yr": 2.3264,
+      "delta_ch4_interaction_tg_yr": 1.2259,
+      "delta_ch4_total_tg_yr": 5.3272,
+      "pct_increase_ch4_warming_only": 54.6,
+      "pct_increase_ch4_total": 164.0,
+      "climate_share_of_ch4_increase_pct": 33.3,
+      "expansion_share_of_ch4_increase_pct": 43.7,
+      "interaction_share_of_ch4_increase_pct": 23.0,
+      "delta_co2eq100_climate_tg_yr": 54.43,
+      "delta_co2eq100_expansion_tg_yr": 75.83,
+      "delta_co2eq100_interaction_tg_yr": 37.14,
+      "delta_co2eq100_total_tg_yr": 167.4,
+      "pct_increase_co2eq100_total": 155.4
+    },
+    "SSP5-8.5": {
+      "coupled": {
+        "CH4_fresh_tg_yr": 8.1394,
+        "CH4_marine_tg_yr": 0.9324,
+        "CH4_tg_yr": 9.0718,
+        "CO2_fresh_tg_yr": 18.5581,
+        "CO2_marine_tg_yr": 1.696,
+        "CO2_tg_yr": 20.254,
+        "N2O_fresh_gg_yr": 50.563,
+        "N2O_marine_gg_yr": 7.143,
+        "N2O_gg_yr": 57.706,
+        "N2O_tg_yr": 0.057706,
+        "CO2eq100_tg_yr": 289.11,
+        "CO2eq20_tg_yr": 772.64
+      },
+      "warming_only": {
+        "CH4_fresh_tg_yr": 5.2038,
+        "CH4_marine_tg_yr": 0.5758,
+        "CH4_tg_yr": 5.7796,
+        "CO2_fresh_tg_yr": 12.6707,
+        "CO2_marine_tg_yr": 0.933,
+        "CO2_tg_yr": 13.6037,
+        "N2O_fresh_gg_yr": 33.289,
+        "N2O_marine_gg_yr": 4.466,
+        "N2O_gg_yr": 37.756,
+        "N2O_tg_yr": 0.037756,
+        "CO2eq100_tg_yr": 185.16,
+        "CO2eq20_tg_yr": 493.21
+      },
+      "expansion_only": {
+        "CH4_fresh_tg_yr": 4.5804,
+        "CH4_marine_tg_yr": 0.5534,
+        "CH4_tg_yr": 5.1338,
+        "CO2_fresh_tg_yr": 12.9879,
+        "CO2_marine_tg_yr": 0.5511,
+        "CO2_tg_yr": 13.539,
+        "N2O_fresh_gg_yr": 39.547,
+        "N2O_marine_gg_yr": 5.864,
+        "N2O_gg_yr": 45.411,
+        "N2O_tg_yr": 0.045411,
+        "CO2eq100_tg_yr": 169.17,
+        "CO2eq20_tg_yr": 442.8
+      },
+      "delta_ch4_climate_tg_yr": 2.5317,
+      "delta_ch4_expansion_tg_yr": 1.8859,
+      "delta_ch4_interaction_tg_yr": 1.4063,
+      "delta_ch4_total_tg_yr": 5.8239,
+      "pct_increase_ch4_warming_only": 77.9,
+      "pct_increase_ch4_total": 179.3,
+      "climate_share_of_ch4_increase_pct": 43.5,
+      "expansion_share_of_ch4_increase_pct": 32.4,
+      "interaction_share_of_ch4_increase_pct": 24.1,
+      "delta_co2eq100_climate_tg_yr": 77.44,
+      "delta_co2eq100_expansion_tg_yr": 61.45,
+      "delta_co2eq100_interaction_tg_yr": 42.5,
+      "delta_co2eq100_total_tg_yr": 181.39,
+      "pct_increase_co2eq100_total": 168.4
+    }
+  },
+  "end_century_by_continent": {
+    "SSP1-2.6": {
+      "Africa": {
+        "CH4_tg_yr": 0.0785,
+        "CO2eq100_tg_yr": 2.49
+      },
+      "Asia": {
+        "CH4_tg_yr": 4.2343,
+        "CO2eq100_tg_yr": 138.78
+      },
+      "Europe": {
+        "CH4_tg_yr": 0.0122,
+        "CO2eq100_tg_yr": 0.4
+      },
+      "North America": {
+        "CH4_tg_yr": 0.1139,
+        "CO2eq100_tg_yr": 3.78
+      },
+      "Oceania": {
+        "CH4_tg_yr": 0.0048,
+        "CO2eq100_tg_yr": 0.15
+      },
+      "South America": {
+        "CH4_tg_yr": 0.128,
+        "CO2eq100_tg_yr": 4.04
+      }
+    },
+    "SSP2-4.5": {
+      "Africa": {
+        "CH4_tg_yr": 0.112,
+        "CO2eq100_tg_yr": 3.52
+      },
+      "Asia": {
+        "CH4_tg_yr": 5.8261,
+        "CO2eq100_tg_yr": 189.04
+      },
+      "Europe": {
+        "CH4_tg_yr": 0.0166,
+        "CO2eq100_tg_yr": 0.54
+      },
+      "North America": {
+        "CH4_tg_yr": 0.1609,
+        "CO2eq100_tg_yr": 5.28
+      },
+      "Oceania": {
+        "CH4_tg_yr": 0.0067,
+        "CO2eq100_tg_yr": 0.21
+      },
+      "South America": {
+        "CH4_tg_yr": 0.1782,
+        "CO2eq100_tg_yr": 5.59
+      }
+    },
+    "SSP3-7.0": {
+      "Africa": {
+        "CH4_tg_yr": 0.1585,
+        "CO2eq100_tg_yr": 4.94
+      },
+      "Asia": {
+        "CH4_tg_yr": 7.9092,
+        "CO2eq100_tg_yr": 254.05
+      },
+      "Europe": {
+        "CH4_tg_yr": 0.0233,
+        "CO2eq100_tg_yr": 0.75
+      },
+      "North America": {
+        "CH4_tg_yr": 0.2283,
+        "CO2eq100_tg_yr": 7.4
+      },
+      "Oceania": {
+        "CH4_tg_yr": 0.0092,
+        "CO2eq100_tg_yr": 0.29
+      },
+      "South America": {
+        "CH4_tg_yr": 0.2465,
+        "CO2eq100_tg_yr": 7.68
+      }
+    },
+    "SSP5-8.5": {
+      "Africa": {
+        "CH4_tg_yr": 0.1668,
+        "CO2eq100_tg_yr": 5.17
+      },
+      "Asia": {
+        "CH4_tg_yr": 8.3797,
+        "CO2eq100_tg_yr": 267.33
+      },
+      "Europe": {
+        "CH4_tg_yr": 0.026,
+        "CO2eq100_tg_yr": 0.83
+      },
+      "North America": {
+        "CH4_tg_yr": 0.2397,
+        "CO2eq100_tg_yr": 7.72
+      },
+      "Oceania": {
+        "CH4_tg_yr": 0.0094,
+        "CO2eq100_tg_yr": 0.29
+      },
+      "South America": {
+        "CH4_tg_yr": 0.2502,
+        "CO2eq100_tg_yr": 7.76
+      }
+    }
+  },
+  "mitigation": {
+    "lever_fleet_reduction_fractions": {
+      "mechanical_aeration": {
+        "CH4": 0.2673,
+        "CO2": -0.0325,
+        "N2O": -0.052
+      },
+      "fcr_optimization": {
+        "CH4": 0.209,
+        "CO2": 0.1425,
+        "N2O": 0.266
+      },
+      "sediment_removal": {
+        "CH4": 0.255,
+        "CO2": 0.102,
+        "N2O": 0.085
+      },
+      "combined_package": {
+        "CH4": 0.5114,
+        "CO2": 0.2049,
+        "N2O": 0.2935
+      }
+    },
+    "by_ssp": {
+      "SSP1-2.6": {
+        "mechanical_aeration": {
+          "mitigated_ch4_tg_yr": 3.3496,
+          "mitigated_co2_tg_yr": 12.2791,
+          "mitigated_n2o_gg_yr": 39.271,
+          "mitigated_co2eq100_tg_yr": 116.45,
+          "mitigated_co2eq20_tg_yr": 294.98,
+          "avoided_ch4_tg_yr": 1.2222,
+          "avoided_co2eq100_tg_yr": 33.18,
+          "avoided_co2eq20_tg_yr": 98.33,
+          "ch4_reduction_pct": 26.73,
+          "co2eq100_reduction_pct": 22.18,
+          "offset_of_warming_only_ch4_increase_pct": 204.9,
+          "offset_of_total_ch4_increase_pct": 92.3,
+          "offset_of_warming_only_co2eq100_increase_pct": 179.0,
+          "offset_of_total_co2eq100_increase_pct": 79.2
+        },
+        "fcr_optimization": {
+          "mitigated_ch4_tg_yr": 3.6163,
+          "mitigated_co2_tg_yr": 10.1979,
+          "mitigated_n2o_gg_yr": 27.4,
+          "mitigated_co2eq100_tg_yr": 118.57,
+          "mitigated_co2eq20_tg_yr": 311.32,
+          "avoided_ch4_tg_yr": 0.9555,
+          "avoided_co2eq100_tg_yr": 31.06,
+          "avoided_co2eq20_tg_yr": 81.99,
+          "ch4_reduction_pct": 20.9,
+          "co2eq100_reduction_pct": 20.76,
+          "offset_of_warming_only_ch4_increase_pct": 160.2,
+          "offset_of_total_ch4_increase_pct": 72.2,
+          "offset_of_warming_only_co2eq100_increase_pct": 167.6,
+          "offset_of_total_co2eq100_increase_pct": 74.1
+        },
+        "sediment_removal": {
+          "mitigated_ch4_tg_yr": 3.406,
+          "mitigated_co2_tg_yr": 10.6796,
+          "mitigated_n2o_gg_yr": 34.157,
+          "mitigated_co2eq100_tg_yr": 115.03,
+          "mitigated_co2eq20_tg_yr": 296.57,
+          "avoided_ch4_tg_yr": 1.1658,
+          "avoided_co2eq100_tg_yr": 34.61,
+          "avoided_co2eq20_tg_yr": 96.74,
+          "ch4_reduction_pct": 25.5,
+          "co2eq100_reduction_pct": 23.13,
+          "offset_of_warming_only_ch4_increase_pct": 195.4,
+          "offset_of_total_ch4_increase_pct": 88.1,
+          "offset_of_warming_only_co2eq100_increase_pct": 186.7,
+          "offset_of_total_co2eq100_increase_pct": 82.6
+        },
+        "combined_package": {
+          "mitigated_ch4_tg_yr": 2.2337,
+          "mitigated_co2_tg_yr": 9.4553,
+          "mitigated_n2o_gg_yr": 26.375,
+          "mitigated_co2eq100_tg_yr": 78.97,
+          "mitigated_co2eq20_tg_yr": 198.03,
+          "avoided_ch4_tg_yr": 2.3381,
+          "avoided_co2eq100_tg_yr": 70.66,
+          "avoided_co2eq20_tg_yr": 195.28,
+          "ch4_reduction_pct": 51.14,
+          "co2eq100_reduction_pct": 47.22,
+          "offset_of_warming_only_ch4_increase_pct": 391.9,
+          "offset_of_total_ch4_increase_pct": 176.6,
+          "offset_of_warming_only_co2eq100_increase_pct": 381.3,
+          "offset_of_total_co2eq100_increase_pct": 168.6
+        }
+      },
+      "SSP2-4.5": {
+        "mechanical_aeration": {
+          "mitigated_ch4_tg_yr": 4.6162,
+          "mitigated_co2_tg_yr": 15.9874,
+          "mitigated_n2o_gg_yr": 49.746,
+          "mitigated_co2eq100_tg_yr": 158.36,
+          "mitigated_co2eq20_tg_yr": 404.4,
+          "avoided_ch4_tg_yr": 1.6844,
+          "avoided_co2eq100_tg_yr": 45.82,
+          "avoided_co2eq20_tg_yr": 135.6,
+          "ch4_reduction_pct": 26.73,
+          "co2eq100_reduction_pct": 22.44,
+          "offset_of_warming_only_ch4_increase_pct": 149.2,
+          "offset_of_total_ch4_increase_pct": 55.2,
+          "offset_of_warming_only_co2eq100_increase_pct": 131.5,
+          "offset_of_total_co2eq100_increase_pct": 47.5
+        },
+        "fcr_optimization": {
+          "mitigated_ch4_tg_yr": 4.9838,
+          "mitigated_co2_tg_yr": 13.2777,
+          "mitigated_n2o_gg_yr": 34.709,
+          "mitigated_co2eq100_tg_yr": 161.8,
+          "mitigated_co2eq20_tg_yr": 427.44,
+          "avoided_ch4_tg_yr": 1.3168,
+          "avoided_co2eq100_tg_yr": 42.38,
+          "avoided_co2eq20_tg_yr": 112.57,
+          "ch4_reduction_pct": 20.9,
+          "co2eq100_reduction_pct": 20.76,
+          "offset_of_warming_only_ch4_increase_pct": 116.6,
+          "offset_of_total_ch4_increase_pct": 43.1,
+          "offset_of_warming_only_co2eq100_increase_pct": 121.7,
+          "offset_of_total_co2eq100_increase_pct": 43.9
+        },
+        "sediment_removal": {
+          "mitigated_ch4_tg_yr": 4.6939,
+          "mitigated_co2_tg_yr": 13.9048,
+          "mitigated_n2o_gg_yr": 43.268,
+          "mitigated_co2eq100_tg_yr": 156.68,
+          "mitigated_co2eq20_tg_yr": 406.87,
+          "avoided_ch4_tg_yr": 1.6067,
+          "avoided_co2eq100_tg_yr": 47.5,
+          "avoided_co2eq20_tg_yr": 133.14,
+          "ch4_reduction_pct": 25.5,
+          "co2eq100_reduction_pct": 23.26,
+          "offset_of_warming_only_ch4_increase_pct": 142.3,
+          "offset_of_total_ch4_increase_pct": 52.6,
+          "offset_of_warming_only_co2eq100_increase_pct": 136.4,
+          "offset_of_total_co2eq100_increase_pct": 49.2
+        },
+        "combined_package": {
+          "mitigated_ch4_tg_yr": 3.0783,
+          "mitigated_co2_tg_yr": 12.3109,
+          "mitigated_n2o_gg_yr": 33.41,
+          "mitigated_co2eq100_tg_yr": 107.32,
+          "mitigated_co2eq20_tg_yr": 271.39,
+          "avoided_ch4_tg_yr": 3.2223,
+          "avoided_co2eq100_tg_yr": 96.86,
+          "avoided_co2eq20_tg_yr": 268.61,
+          "ch4_reduction_pct": 51.14,
+          "co2eq100_reduction_pct": 47.44,
+          "offset_of_warming_only_ch4_increase_pct": 285.4,
+          "offset_of_total_ch4_increase_pct": 105.6,
+          "offset_of_warming_only_co2eq100_increase_pct": 278.1,
+          "offset_of_total_co2eq100_increase_pct": 100.4
+        }
+      },
+      "SSP3-7.0": {
+        "mechanical_aeration": {
+          "mitigated_ch4_tg_yr": 6.2826,
+          "mitigated_co2_tg_yr": 20.4582,
+          "mitigated_n2o_gg_yr": 61.886,
+          "mitigated_co2eq100_tg_yr": 212.64,
+          "mitigated_co2eq20_tg_yr": 547.5,
+          "avoided_ch4_tg_yr": 2.2925,
+          "avoided_co2eq100_tg_yr": 62.48,
+          "avoided_co2eq20_tg_yr": 184.67,
+          "ch4_reduction_pct": 26.73,
+          "co2eq100_reduction_pct": 22.71,
+          "offset_of_warming_only_ch4_increase_pct": 129.2,
+          "offset_of_total_ch4_increase_pct": 43.0,
+          "offset_of_warming_only_co2eq100_increase_pct": 114.8,
+          "offset_of_total_co2eq100_increase_pct": 37.3
+        },
+        "fcr_optimization": {
+          "mitigated_ch4_tg_yr": 6.7829,
+          "mitigated_co2_tg_yr": 16.9907,
+          "mitigated_n2o_gg_yr": 43.179,
+          "mitigated_co2eq100_tg_yr": 218.02,
+          "mitigated_co2eq20_tg_yr": 579.55,
+          "avoided_ch4_tg_yr": 1.7922,
+          "avoided_co2eq100_tg_yr": 57.1,
+          "avoided_co2eq20_tg_yr": 152.62,
+          "ch4_reduction_pct": 20.9,
+          "co2eq100_reduction_pct": 20.75,
+          "offset_of_warming_only_ch4_increase_pct": 101.0,
+          "offset_of_total_ch4_increase_pct": 33.6,
+          "offset_of_warming_only_co2eq100_increase_pct": 104.9,
+          "offset_of_total_co2eq100_increase_pct": 34.1
+        },
+        "sediment_removal": {
+          "mitigated_ch4_tg_yr": 6.3884,
+          "mitigated_co2_tg_yr": 17.7932,
+          "mitigated_n2o_gg_yr": 53.827,
+          "mitigated_co2eq100_tg_yr": 210.73,
+          "mitigated_co2eq20_tg_yr": 551.23,
+          "avoided_ch4_tg_yr": 2.1867,
+          "avoided_co2eq100_tg_yr": 64.39,
+          "avoided_co2eq20_tg_yr": 180.94,
+          "ch4_reduction_pct": 25.5,
+          "co2eq100_reduction_pct": 23.41,
+          "offset_of_warming_only_ch4_increase_pct": 123.2,
+          "offset_of_total_ch4_increase_pct": 41.0,
+          "offset_of_warming_only_co2eq100_increase_pct": 118.3,
+          "offset_of_total_co2eq100_increase_pct": 38.5
+        },
+        "combined_package": {
+          "mitigated_ch4_tg_yr": 4.1896,
+          "mitigated_co2_tg_yr": 15.7535,
+          "mitigated_n2o_gg_yr": 41.563,
+          "mitigated_co2eq100_tg_yr": 143.99,
+          "mitigated_co2eq20_tg_yr": 367.29,
+          "avoided_ch4_tg_yr": 4.3855,
+          "avoided_co2eq100_tg_yr": 131.13,
+          "avoided_co2eq20_tg_yr": 364.88,
+          "ch4_reduction_pct": 51.14,
+          "co2eq100_reduction_pct": 47.66,
+          "offset_of_warming_only_ch4_increase_pct": 247.1,
+          "offset_of_total_ch4_increase_pct": 82.3,
+          "offset_of_warming_only_co2eq100_increase_pct": 240.9,
+          "offset_of_total_co2eq100_increase_pct": 78.3
+        }
+      },
+      "SSP5-8.5": {
+        "mechanical_aeration": {
+          "mitigated_ch4_tg_yr": 6.6465,
+          "mitigated_co2_tg_yr": 20.9123,
+          "mitigated_n2o_gg_yr": 60.707,
+          "mitigated_co2eq100_tg_yr": 222.92,
+          "mitigated_co2eq20_tg_yr": 577.18,
+          "avoided_ch4_tg_yr": 2.4253,
+          "avoided_co2eq100_tg_yr": 66.19,
+          "avoided_co2eq20_tg_yr": 195.46,
+          "ch4_reduction_pct": 26.73,
+          "co2eq100_reduction_pct": 22.89,
+          "offset_of_warming_only_ch4_increase_pct": 95.8,
+          "offset_of_total_ch4_increase_pct": 41.6,
+          "offset_of_warming_only_co2eq100_increase_pct": 85.5,
+          "offset_of_total_co2eq100_increase_pct": 36.5
+        },
+        "fcr_optimization": {
+          "mitigated_ch4_tg_yr": 7.1758,
+          "mitigated_co2_tg_yr": 17.3678,
+          "mitigated_n2o_gg_yr": 42.356,
+          "mitigated_co2eq100_tg_yr": 229.14,
+          "mitigated_co2eq20_tg_yr": 611.61,
+          "avoided_ch4_tg_yr": 1.896,
+          "avoided_co2eq100_tg_yr": 59.98,
+          "avoided_co2eq20_tg_yr": 161.03,
+          "ch4_reduction_pct": 20.9,
+          "co2eq100_reduction_pct": 20.74,
+          "offset_of_warming_only_ch4_increase_pct": 74.9,
+          "offset_of_total_ch4_increase_pct": 32.6,
+          "offset_of_warming_only_co2eq100_increase_pct": 77.4,
+          "offset_of_total_co2eq100_increase_pct": 33.1
+        },
+        "sediment_removal": {
+          "mitigated_ch4_tg_yr": 6.7585,
+          "mitigated_co2_tg_yr": 18.1881,
+          "mitigated_n2o_gg_yr": 52.801,
+          "mitigated_co2eq100_tg_yr": 221.16,
+          "mitigated_co2eq20_tg_yr": 581.39,
+          "avoided_ch4_tg_yr": 2.3133,
+          "avoided_co2eq100_tg_yr": 67.95,
+          "avoided_co2eq20_tg_yr": 191.25,
+          "ch4_reduction_pct": 25.5,
+          "co2eq100_reduction_pct": 23.5,
+          "offset_of_warming_only_ch4_increase_pct": 91.4,
+          "offset_of_total_ch4_increase_pct": 39.7,
+          "offset_of_warming_only_co2eq100_increase_pct": 87.7,
+          "offset_of_total_co2eq100_increase_pct": 37.5
+        },
+        "combined_package": {
+          "mitigated_ch4_tg_yr": 4.4323,
+          "mitigated_co2_tg_yr": 16.1032,
+          "mitigated_n2o_gg_yr": 40.771,
+          "mitigated_co2eq100_tg_yr": 150.89,
+          "mitigated_co2eq20_tg_yr": 387.13,
+          "avoided_ch4_tg_yr": 4.6395,
+          "avoided_co2eq100_tg_yr": 138.22,
+          "avoided_co2eq20_tg_yr": 385.51,
+          "ch4_reduction_pct": 51.14,
+          "co2eq100_reduction_pct": 47.81,
+          "offset_of_warming_only_ch4_increase_pct": 183.3,
+          "offset_of_total_ch4_increase_pct": 79.7,
+          "offset_of_warming_only_co2eq100_increase_pct": 178.5,
+          "offset_of_total_co2eq100_increase_pct": 76.2
+        }
+      }
+    }
+  },
+  "sensitivity": {
+    "cruts_temp_backfill": {
+      "baseline_ch4_tg_yr": 2.4611,
+      "ssp585_end_ch4_tg_yr": 6.6908,
+      "diff_ssp585_vs_primary_pct": -26.25,
+      "empirical_theta_global": 1.0446,
+      "temperate_posterior_theta": 1.1361,
+      "tropical_posterior_theta": 1.1336
+    },
+    "coastal_15km_threshold": {
+      "baseline_ch4_tg_yr": 3.0911,
+      "diff_vs_primary_pct": -4.83,
+      "baseline_co2eq100_tg_yr": 102.58
+    },
+    "winsorized_p95_outliers": {
+      "baseline_ch4_tg_yr": 2.4587,
+      "diff_vs_primary_pct": -24.3,
+      "baseline_co2eq100_tg_yr": 82.13
+    },
+    "pure_empirical_theta": {
+      "theta_ch4": 1.1027,
+      "baseline_ch4_tg_yr": 3.2479,
+      "ssp585_end_ch4_tg_yr": 7.8227,
+      "pct_increase_ssp585": 140.9
+    },
+    "high_ebullition_theta_1p20": {
+      "theta_ch4": 1.2,
+      "baseline_ch4_tg_yr": 3.2479,
+      "ssp585_end_ch4_tg_yr": 11.1369,
+      "pct_increase_ssp585": 242.9
+    },
+    "unregularized_stratum_arithmetic": {
+      "baseline_ch4_tg_yr": 3.2661,
+      "diff_vs_primary_pct": 0.56,
+      "baseline_co2eq100_tg_yr": 108.23
+    }
+  },
+  "spatial_cv": {
+    "CH4": {
+      "n_spatial_blocks_5deg": 15,
+      "n_countries": 6,
+      "spatial_block_cv": {
+        "n_eval": 71,
+        "rmse_mg_m2_d": 479.9,
+        "mae_mg_m2_d": 244.68,
+        "mean_bias_mg_m2_d": 37.67,
+        "normalized_mean_bias_pct": 22.96,
+        "log10_rmse": 1.09,
+        "spearman_rho": 0.261,
+        "spearman_p": 0.028
+      },
+      "leave_one_country_out_cv": {
+        "n_eval": 71,
+        "rmse_mg_m2_d": 692.76,
+        "mae_mg_m2_d": 530.04,
+        "mean_bias_mg_m2_d": 367.66,
+        "normalized_mean_bias_pct": 224.04,
+        "log10_rmse": 1.367,
+        "spearman_rho": 0.392,
+        "spearman_p": 0.0007
+      }
+    },
+    "CO2": {
+      "n_spatial_blocks_5deg": 14,
+      "n_countries": 8,
+      "spatial_block_cv": {
+        "n_eval": 69,
+        "rmse_mg_m2_d": 1145.91,
+        "mae_mg_m2_d": 780.69,
+        "mean_bias_mg_m2_d": 132.76,
+        "normalized_mean_bias_pct": 27.94,
+        "log10_rmse": 0.736,
+        "spearman_rho": 0.51,
+        "spearman_p": 0.0
+      },
+      "leave_one_country_out_cv": {
+        "n_eval": 69,
+        "rmse_mg_m2_d": 1122.91,
+        "mae_mg_m2_d": 772.27,
+        "mean_bias_mg_m2_d": 176.43,
+        "normalized_mean_bias_pct": 37.13,
+        "log10_rmse": 0.621,
+        "spearman_rho": 0.424,
+        "spearman_p": 0.0003
+      }
+    },
+    "N2O": {
+      "n_spatial_blocks_5deg": 11,
+      "n_countries": 4,
+      "spatial_block_cv": {
+        "n_eval": 50,
+        "rmse_mg_m2_d": 7.12,
+        "mae_mg_m2_d": 4.04,
+        "mean_bias_mg_m2_d": 0.99,
+        "normalized_mean_bias_pct": 53.27,
+        "log10_rmse": 1.072,
+        "spearman_rho": 0.276,
+        "spearman_p": 0.0525
+      },
+      "leave_one_country_out_cv": {
+        "n_eval": 50,
+        "rmse_mg_m2_d": 5.95,
+        "mae_mg_m2_d": 1.83,
+        "mean_bias_mg_m2_d": -1.61,
+        "normalized_mean_bias_pct": -86.41,
+        "log10_rmse": 0.833,
+        "spearman_rho": 0.138,
+        "spearman_p": 0.3391
+      }
+    }
+  },
+  "monte_carlo": {
+    "n_draws": 10000,
+    "classical_unstratified_ch4_cv_pct": 252.8,
+    "baseline": {
+      "CH4_tg_yr": {
+        "mean": 3.2528,
+        "median": 3.1573,
+        "sd": 0.8492,
+        "cv_pct": 26.11,
+        "ci95_low": 1.8612,
+        "ci95_high": 5.1647,
+        "iqr_low": 2.6389,
+        "iqr_high": 3.7564
+      },
+      "CO2_tg_yr": {
+        "mean": 9.0664,
+        "median": 8.9468,
+        "sd": 3.0455,
+        "cv_pct": 33.59,
+        "ci95_low": 3.3585,
+        "ci95_high": 15.3679,
+        "iqr_low": 6.9819,
+        "iqr_high": 11.0679
+      },
+      "N2O_gg_yr": {
+        "mean": 29.6522,
+        "median": 28.71,
+        "sd": 9.3682,
+        "cv_pct": 31.59,
+        "ci95_low": 14.1911,
+        "ci95_high": 50.5549,
+        "iqr_low": 22.9299,
+        "iqr_high": 35.3793
+      },
+      "CO2eq100_tg_yr": {
+        "mean": 107.9152,
+        "median": 105.1985,
+        "sd": 25.1037,
+        "cv_pct": 23.26,
+        "ci95_low": 65.9586,
+        "ci95_high": 164.2727,
+        "iqr_low": 90.1139,
+        "iqr_high": 122.9579
+      },
+      "CO2eq20_tg_yr": {
+        "mean": 281.2907,
+        "median": 273.6631,
+        "sd": 70.1445,
+        "cv_pct": 24.94,
+        "ci95_low": 165.8535,
+        "ci95_high": 440.2177,
+        "iqr_low": 230.5742,
+        "iqr_high": 323.0275
+      }
+    },
+    "end_century_by_ssp": {
+      "SSP1-2.6": {
+        "CH4_tg_yr": {
+          "mean": 4.5564,
+          "median": 4.4055,
+          "sd": 1.2542,
+          "cv_pct": 27.53,
+          "ci95_low": 2.5333,
+          "ci95_high": 7.3885,
+          "iqr_low": 3.6646,
+          "iqr_high": 5.2898
+        },
+        "CH4_warming_only_tg_yr": {
+          "mean": 3.828,
+          "median": 3.7155,
+          "sd": 1.0227,
+          "cv_pct": 26.72,
+          "ci95_low": 2.1677,
+          "ci95_high": 6.1418,
+          "iqr_low": 3.1029,
+          "iqr_high": 4.4447
+        },
+        "CH4_pct_increase": {
+          "mean": 40.126,
+          "median": 39.3765,
+          "sd": 12.5346,
+          "cv_pct": 31.24,
+          "ci95_low": 18.0388,
+          "ci95_high": 66.4799,
+          "iqr_low": 30.9767,
+          "iqr_high": 48.3787
+        },
+        "CH4_mitigated_combined_tg_yr": {
+          "mean": 2.2388,
+          "median": 2.1543,
+          "sd": 0.6611,
+          "cv_pct": 29.53,
+          "ci95_low": 1.2027,
+          "ci95_high": 3.7652,
+          "iqr_low": 1.7662,
+          "iqr_high": 2.6203
+        },
+        "CH4_mitigation_offset_warming_pct": {
+          "mean": 497.2927,
+          "median": 413.7057,
+          "sd": 248.4244,
+          "cv_pct": 49.96,
+          "ci95_low": 216.4542,
+          "ci95_high": 1110.7515,
+          "iqr_low": 314.6989,
+          "iqr_high": 619.316
+        },
+        "CO2_tg_yr": {
+          "mean": 11.6014,
+          "median": 11.3944,
+          "sd": 3.9797,
+          "cv_pct": 34.3,
+          "ci95_low": 4.2717,
+          "ci95_high": 19.8975,
+          "iqr_low": 8.9422,
+          "iqr_high": 14.158
+        },
+        "N2O_gg_yr": {
+          "mean": 37.0968,
+          "median": 35.8058,
+          "sd": 12.0065,
+          "cv_pct": 32.37,
+          "ci95_low": 17.4378,
+          "ci95_high": 63.9158,
+          "iqr_low": 28.4891,
+          "iqr_high": 44.3822
+        },
+        "CO2eq100_tg_yr": {
+          "mean": 148.8537,
+          "median": 144.629,
+          "sd": 37.0032,
+          "cv_pct": 24.86,
+          "ci95_low": 88.1708,
+          "ci95_high": 231.063,
+          "iqr_low": 122.8986,
+          "iqr_high": 170.9074
+        },
+        "CO2eq20_tg_yr": {
+          "mean": 391.7122,
+          "median": 379.2756,
+          "sd": 103.5983,
+          "cv_pct": 26.45,
+          "ci95_low": 222.8718,
+          "ci95_high": 625.4505,
+          "iqr_low": 318.3467,
+          "iqr_high": 452.7384
+        }
+      },
+      "SSP2-4.5": {
+        "CH4_tg_yr": {
+          "mean": 6.2507,
+          "median": 6.0224,
+          "sd": 1.8132,
+          "cv_pct": 29.01,
+          "ci95_low": 3.3916,
+          "ci95_high": 10.4666,
+          "iqr_low": 4.9608,
+          "iqr_high": 7.309
+        },
+        "CH4_warming_only_tg_yr": {
+          "mean": 4.3373,
+          "median": 4.194,
+          "sd": 1.1948,
+          "cv_pct": 27.55,
+          "ci95_low": 2.4118,
+          "ci95_high": 7.0696,
+          "iqr_low": 3.4914,
+          "iqr_high": 5.0412
+        },
+        "CH4_pct_increase": {
+          "mean": 92.1639,
+          "median": 89.7701,
+          "sd": 23.4468,
+          "cv_pct": 25.44,
+          "ci95_low": 53.1483,
+          "ci95_high": 143.6244,
+          "iqr_low": 75.2887,
+          "iqr_high": 106.596
+        },
+        "CH4_mitigated_combined_tg_yr": {
+          "mean": 3.0708,
+          "median": 2.9425,
+          "sd": 0.9483,
+          "cv_pct": 30.88,
+          "ci95_low": 1.6223,
+          "ci95_high": 5.2639,
+          "iqr_low": 2.3911,
+          "iqr_high": 3.6076
+        },
+        "CH4_mitigation_offset_warming_pct": {
+          "mean": 325.9664,
+          "median": 304.7046,
+          "sd": 106.6279,
+          "cv_pct": 32.71,
+          "ci95_low": 175.6711,
+          "ci95_high": 568.864,
+          "iqr_low": 243.8621,
+          "iqr_high": 391.965
+        },
+        "CO2_tg_yr": {
+          "mean": 14.7734,
+          "median": 14.5315,
+          "sd": 5.1609,
+          "cv_pct": 34.93,
+          "ci95_low": 5.3114,
+          "ci95_high": 25.5725,
+          "iqr_low": 11.275,
+          "iqr_high": 18.0583
+        },
+        "N2O_gg_yr": {
+          "mean": 46.6467,
+          "median": 44.9785,
+          "sd": 15.3373,
+          "cv_pct": 32.88,
+          "ci95_low": 21.6403,
+          "ci95_high": 81.0004,
+          "iqr_low": 35.6111,
+          "iqr_high": 55.8794
+        },
+        "CO2eq100_tg_yr": {
+          "mean": 201.903,
+          "median": 195.6068,
+          "sd": 53.2607,
+          "cv_pct": 26.38,
+          "ci95_low": 117.0002,
+          "ci95_high": 325.0098,
+          "iqr_low": 163.8619,
+          "iqr_high": 233.0012
+        },
+        "CO2eq20_tg_yr": {
+          "mean": 535.0665,
+          "median": 516.757,
+          "sd": 149.6173,
+          "cv_pct": 27.96,
+          "ci95_low": 298.6377,
+          "ci95_high": 880.0701,
+          "iqr_low": 428.1852,
+          "iqr_high": 622.6604
+        }
+      },
+      "SSP3-7.0": {
+        "CH4_tg_yr": {
+          "mean": 8.4878,
+          "median": 8.1172,
+          "sd": 2.6501,
+          "cv_pct": 31.22,
+          "ci95_low": 4.4461,
+          "ci95_high": 14.6892,
+          "iqr_low": 6.6283,
+          "iqr_high": 9.9377
+        },
+        "CH4_warming_only_tg_yr": {
+          "mean": 4.9634,
+          "median": 4.761,
+          "sd": 1.4592,
+          "cv_pct": 29.4,
+          "ci95_low": 2.6985,
+          "ci95_high": 8.2847,
+          "iqr_low": 3.9311,
+          "iqr_high": 5.7837
+        },
+        "CH4_pct_increase": {
+          "mean": 160.7618,
+          "median": 153.6912,
+          "sd": 42.1526,
+          "cv_pct": 26.22,
+          "ci95_low": 96.111,
+          "ci95_high": 260.7517,
+          "iqr_low": 130.9499,
+          "iqr_high": 184.2949
+        },
+        "CH4_mitigated_combined_tg_yr": {
+          "mean": 4.1702,
+          "median": 3.9716,
+          "sd": 1.3787,
+          "cv_pct": 33.06,
+          "ci95_low": 2.1161,
+          "ci95_high": 7.4382,
+          "iqr_low": 3.1749,
+          "iqr_high": 4.9068
+        },
+        "CH4_mitigation_offset_warming_pct": {
+          "mean": 276.2972,
+          "median": 267.5251,
+          "sd": 78.6254,
+          "cv_pct": 28.46,
+          "ci95_low": 153.8095,
+          "ci95_high": 453.6017,
+          "iqr_low": 216.6762,
+          "iqr_high": 324.4821
+        },
+        "CO2_tg_yr": {
+          "mean": 18.5477,
+          "median": 18.1594,
+          "sd": 6.7008,
+          "cv_pct": 36.13,
+          "ci95_low": 6.5292,
+          "ci95_high": 32.4924,
+          "iqr_low": 13.9174,
+          "iqr_high": 22.8116
+        },
+        "N2O_gg_yr": {
+          "mean": 57.7615,
+          "median": 55.5304,
+          "sd": 19.4527,
+          "cv_pct": 33.68,
+          "ci95_low": 26.3772,
+          "ci95_high": 101.0739,
+          "iqr_low": 43.8157,
+          "iqr_high": 69.3248
+        },
+        "CO2eq100_tg_yr": {
+          "mean": 271.1267,
+          "median": 261.0226,
+          "sd": 77.6145,
+          "cv_pct": 28.63,
+          "ci95_low": 151.0594,
+          "ci95_high": 450.6773,
+          "iqr_low": 216.5352,
+          "iqr_high": 314.5654
+        },
+        "CO2eq20_tg_yr": {
+          "mean": 723.5272,
+          "median": 694.0722,
+          "sd": 218.5426,
+          "cv_pct": 30.21,
+          "ci95_low": 388.6583,
+          "ci95_high": 1234.9048,
+          "iqr_low": 569.4047,
+          "iqr_high": 844.6508
+        }
+      },
+      "SSP5-8.5": {
+        "CH4_tg_yr": {
+          "mean": 8.9501,
+          "median": 8.5001,
+          "sd": 2.8825,
+          "cv_pct": 32.21,
+          "ci95_low": 4.5927,
+          "ci95_high": 15.6138,
+          "iqr_low": 6.8701,
+          "iqr_high": 10.5639
+        },
+        "CH4_warming_only_tg_yr": {
+          "mean": 5.6901,
+          "median": 5.4379,
+          "sd": 1.7541,
+          "cv_pct": 30.83,
+          "ci95_low": 3.011,
+          "ci95_high": 9.7407,
+          "iqr_low": 4.4522,
+          "iqr_high": 6.6668
+        },
+        "CH4_pct_increase": {
+          "mean": 175.302,
+          "median": 166.7673,
+          "sd": 51.4366,
+          "cv_pct": 29.34,
+          "ci95_low": 98.7202,
+          "ci95_high": 294.8752,
+          "iqr_low": 137.865,
+          "iqr_high": 205.024
+        },
+        "CH4_mitigated_combined_tg_yr": {
+          "mean": 4.3955,
+          "median": 4.1521,
+          "sd": 1.4904,
+          "cv_pct": 33.91,
+          "ci95_low": 2.187,
+          "ci95_high": 7.8742,
+          "iqr_low": 3.3295,
+          "iqr_high": 5.189
+        },
+        "CH4_mitigation_offset_warming_pct": {
+          "mean": 202.4127,
+          "median": 195.1718,
+          "sd": 53.7377,
+          "cv_pct": 26.55,
+          "ci95_low": 120.0844,
+          "ci95_high": 325.6238,
+          "iqr_low": 162.4814,
+          "iqr_high": 234.77
+        },
+        "CO2_tg_yr": {
+          "mean": 18.6633,
+          "median": 18.2473,
+          "sd": 6.7047,
+          "cv_pct": 35.92,
+          "ci95_low": 6.7534,
+          "ci95_high": 32.8887,
+          "iqr_low": 13.9959,
+          "iqr_high": 22.8267
+        },
+        "N2O_gg_yr": {
+          "mean": 56.2671,
+          "median": 54.1125,
+          "sd": 19.1339,
+          "cv_pct": 34.01,
+          "ci95_low": 25.2986,
+          "ci95_high": 99.5324,
+          "iqr_low": 42.6289,
+          "iqr_high": 67.5254
+        },
+        "CO2eq100_tg_yr": {
+          "mean": 283.7312,
+          "median": 271.2982,
+          "sd": 84.1284,
+          "cv_pct": 29.65,
+          "ci95_low": 154.6148,
+          "ci95_high": 477.332,
+          "iqr_low": 222.9477,
+          "iqr_high": 330.3952
+        },
+        "CO2eq20_tg_yr": {
+          "mean": 760.7698,
+          "median": 723.7731,
+          "sd": 237.4697,
+          "cv_pct": 31.21,
+          "ci95_low": 399.4992,
+          "ci95_high": 1310.6945,
+          "iqr_low": 589.2886,
+          "iqr_high": 893.7991
+        }
+      }
+    },
+    "variance_decomposition_ssp585_ch4_pct": {
+      "flux_ef": 51.9,
+      "theta_sensitivity": 5.9,
+      "cmip6_models": 19.5,
+      "lcap_mapping": 16.0,
+      "ssp_expansion": 6.7
+    },
+    "variance_decomposition_ssp245_ch4_pct": {
+      "flux_ef": 63.5,
+      "theta_sensitivity": 1.9,
+      "cmip6_models": 8.4,
+      "lcap_mapping": 19.5,
+      "ssp_expansion": 6.7
+    },
+    "converged_regional_cv_pct": 26.11
+  },
+  "trajectory_table": [
+    {
+      "scenario": "SSP1-2.6",
+      "period_key": "baseline",
+      "period": "2000-2019",
+      "ch4_tg_yr": 3.2479,
+      "ch4_warming_only_tg_yr": 3.2479,
+      "ch4_expansion_only_tg_yr": 3.2479,
+      "co2_tg_yr": 9.0444,
+      "n2o_gg_yr": 29.517,
+      "co2eq100_tg_yr": 107.72,
+      "co2eq20_tg_yr": 280.83
+    },
+    {
+      "scenario": "SSP2-4.5",
+      "period_key": "baseline",
+      "period": "2000-2019",
+      "ch4_tg_yr": 3.2479,
+      "ch4_warming_only_tg_yr": 3.2479,
+      "ch4_expansion_only_tg_yr": 3.2479,
+      "co2_tg_yr": 9.0444,
+      "n2o_gg_yr": 29.517,
+      "co2eq100_tg_yr": 107.72,
+      "co2eq20_tg_yr": 280.83
+    },
+    {
+      "scenario": "SSP3-7.0",
+      "period_key": "baseline",
+      "period": "2000-2019",
+      "ch4_tg_yr": 3.2479,
+      "ch4_warming_only_tg_yr": 3.2479,
+      "ch4_expansion_only_tg_yr": 3.2479,
+      "co2_tg_yr": 9.0444,
+      "n2o_gg_yr": 29.517,
+      "co2eq100_tg_yr": 107.72,
+      "co2eq20_tg_yr": 280.83
+    },
+    {
+      "scenario": "SSP5-8.5",
+      "period_key": "baseline",
+      "period": "2000-2019",
+      "ch4_tg_yr": 3.2479,
+      "ch4_warming_only_tg_yr": 3.2479,
+      "ch4_expansion_only_tg_yr": 3.2479,
+      "co2_tg_yr": 9.0444,
+      "n2o_gg_yr": 29.517,
+      "co2eq100_tg_yr": 107.72,
+      "co2eq20_tg_yr": 280.83
+    },
+    {
+      "scenario": "SSP1-2.6",
+      "period_key": "near_term",
+      "period": "2020-2039",
+      "ch4_tg_yr": 3.8516,
+      "ch4_warming_only_tg_yr": 3.5477,
+      "ch4_expansion_only_tg_yr": 3.5275,
+      "co2_tg_yr": 10.3152,
+      "n2o_gg_yr": 32.974,
+      "co2eq100_tg_yr": 126.78,
+      "co2eq20_tg_yr": 332.07
+    },
+    {
+      "scenario": "SSP1-2.6",
+      "period_key": "mid_century",
+      "period": "2040-2059",
+      "ch4_tg_yr": 4.3716,
+      "ch4_warming_only_tg_yr": 3.7646,
+      "ch4_expansion_only_tg_yr": 3.776,
+      "co2_tg_yr": 11.4132,
+      "n2o_gg_yr": 36.02,
+      "co2eq100_tg_yr": 143.21,
+      "co2eq20_tg_yr": 376.22
+    },
+    {
+      "scenario": "SSP1-2.6",
+      "period_key": "late_century",
+      "period": "2060-2079",
+      "ch4_tg_yr": 4.5536,
+      "ch4_warming_only_tg_yr": 3.8404,
+      "ch4_expansion_only_tg_yr": 3.8568,
+      "co2_tg_yr": 11.8083,
+      "n2o_gg_yr": 37.109,
+      "co2eq100_tg_yr": 148.98,
+      "co2eq20_tg_yr": 391.69
+    },
+    {
+      "scenario": "SSP1-2.6",
+      "period_key": "end_century",
+      "period": "2080-2099",
+      "ch4_tg_yr": 4.5718,
+      "ch4_warming_only_tg_yr": 3.8445,
+      "ch4_expansion_only_tg_yr": 3.8692,
+      "co2_tg_yr": 11.8926,
+      "n2o_gg_yr": 37.33,
+      "co2eq100_tg_yr": 149.64,
+      "co2eq20_tg_yr": 393.31
+    },
+    {
+      "scenario": "SSP2-4.5",
+      "period_key": "near_term",
+      "period": "2020-2039",
+      "ch4_tg_yr": 4.0177,
+      "ch4_warming_only_tg_yr": 3.5462,
+      "ch4_expansion_only_tg_yr": 3.6815,
+      "co2_tg_yr": 10.7368,
+      "n2o_gg_yr": 34.382,
+      "co2eq100_tg_yr": 132.22,
+      "co2eq20_tg_yr": 346.36
+    },
+    {
+      "scenario": "SSP2-4.5",
+      "period_key": "mid_century",
+      "period": "2040-2059",
+      "ch4_tg_yr": 4.9395,
+      "ch4_warming_only_tg_yr": 3.8777,
+      "ch4_expansion_only_tg_yr": 4.144,
+      "co2_tg_yr": 12.7047,
+      "n2o_gg_yr": 39.901,
+      "co2eq100_tg_yr": 161.41,
+      "co2eq20_tg_yr": 424.69
+    },
+    {
+      "scenario": "SSP2-4.5",
+      "period_key": "late_century",
+      "period": "2060-2079",
+      "ch4_tg_yr": 5.7358,
+      "ch4_warming_only_tg_yr": 4.1604,
+      "ch4_expansion_only_tg_yr": 4.4908,
+      "co2_tg_yr": 14.3516,
+      "n2o_gg_yr": 44.357,
+      "co2eq100_tg_yr": 186.49,
+      "co2eq20_tg_yr": 492.21
+    },
+    {
+      "scenario": "SSP2-4.5",
+      "period_key": "end_century",
+      "period": "2080-2099",
+      "ch4_tg_yr": 6.3006,
+      "ch4_warming_only_tg_yr": 4.3768,
+      "ch4_expansion_only_tg_yr": 4.6932,
+      "co2_tg_yr": 15.4842,
+      "n2o_gg_yr": 47.287,
+      "co2eq100_tg_yr": 204.18,
+      "co2eq20_tg_yr": 540.0
+    },
+    {
+      "scenario": "SSP3-7.0",
+      "period_key": "near_term",
+      "period": "2020-2039",
+      "ch4_tg_yr": 4.1506,
+      "ch4_warming_only_tg_yr": 3.5217,
+      "ch4_expansion_only_tg_yr": 3.8295,
+      "co2_tg_yr": 11.0619,
+      "n2o_gg_yr": 35.604,
+      "co2eq100_tg_yr": 136.58,
+      "co2eq20_tg_yr": 357.81
+    },
+    {
+      "scenario": "SSP3-7.0",
+      "period_key": "mid_century",
+      "period": "2040-2059",
+      "ch4_tg_yr": 5.421,
+      "ch4_warming_only_tg_yr": 3.9157,
+      "ch4_expansion_only_tg_yr": 4.5042,
+      "co2_tg_yr": 13.788,
+      "n2o_gg_yr": 43.4,
+      "co2eq100_tg_yr": 176.88,
+      "co2eq20_tg_yr": 465.82
+    },
+    {
+      "scenario": "SSP3-7.0",
+      "period_key": "late_century",
+      "period": "2060-2079",
+      "ch4_tg_yr": 6.9112,
+      "ch4_warming_only_tg_yr": 4.4089,
+      "ch4_expansion_only_tg_yr": 5.109,
+      "co2_tg_yr": 16.7743,
+      "n2o_gg_yr": 51.373,
+      "co2eq100_tg_yr": 223.62,
+      "co2eq20_tg_yr": 591.99
+    },
+    {
+      "scenario": "SSP3-7.0",
+      "period_key": "end_century",
+      "period": "2080-2099",
+      "ch4_tg_yr": 8.5751,
+      "ch4_warming_only_tg_yr": 5.0228,
+      "ch4_expansion_only_tg_yr": 5.5743,
+      "co2_tg_yr": 19.8142,
+      "n2o_gg_yr": 58.827,
+      "co2eq100_tg_yr": 275.12,
+      "co2eq20_tg_yr": 732.17
+    },
+    {
+      "scenario": "SSP5-8.5",
+      "period_key": "near_term",
+      "period": "2020-2039",
+      "ch4_tg_yr": 4.2602,
+      "ch4_warming_only_tg_yr": 3.596,
+      "ch4_expansion_only_tg_yr": 3.8514,
+      "co2_tg_yr": 11.3402,
+      "n2o_gg_yr": 36.193,
+      "co2eq100_tg_yr": 140.08,
+      "co2eq20_tg_yr": 367.15
+    },
+    {
+      "scenario": "SSP5-8.5",
+      "period_key": "mid_century",
+      "period": "2040-2059",
+      "ch4_tg_yr": 5.6898,
+      "ch4_warming_only_tg_yr": 4.125,
+      "ch4_expansion_only_tg_yr": 4.4926,
+      "co2_tg_yr": 14.3198,
+      "n2o_gg_yr": 44.333,
+      "co2eq100_tg_yr": 185.17,
+      "co2eq20_tg_yr": 488.43
+    },
+    {
+      "scenario": "SSP5-8.5",
+      "period_key": "late_century",
+      "period": "2060-2079",
+      "ch4_tg_yr": 7.2689,
+      "ch4_warming_only_tg_yr": 4.835,
+      "ch4_expansion_only_tg_yr": 4.9075,
+      "co2_tg_yr": 17.2853,
+      "n2o_gg_yr": 51.455,
+      "co2eq100_tg_yr": 234.13,
+      "co2eq20_tg_yr": 621.57
+    },
+    {
+      "scenario": "SSP5-8.5",
+      "period_key": "end_century",
+      "period": "2080-2099",
+      "ch4_tg_yr": 9.0718,
+      "ch4_warming_only_tg_yr": 5.7796,
+      "ch4_expansion_only_tg_yr": 5.1338,
+      "co2_tg_yr": 20.254,
+      "n2o_gg_yr": 57.706,
+      "co2eq100_tg_yr": 289.11,
+      "co2eq20_tg_yr": 772.64
+    }
+  ]
+}

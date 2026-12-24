@@ -1,0 +1,55 @@
+# Raw and interim data (large third-party downloads & pre-audit staging)
+data/raw/
+data/interim/
+
+# NetCDF gridded datasets (archived on Zenodo, excluded from Git)
+*.nc
+
+# Diagnostics, rendered figures, and compiled PDFs/logs
+output/diagnostics/
+output/figures/
+output/submission_bundle/
+manuscript/*.pdf
+manuscript/*.log
+manuscript/*.aux
+manuscript/*.bbl
+manuscript/*.blg
+manuscript/*.out
+manuscript/*.toc
+manuscript/*.fdb_latexmk
+manuscript/*.fls
+manuscript/*.synctex.gz
+
+# Local archives, third-party reference PDFs, and internal scaffold prompts
+*.zip
+*.tar.gz
+s44221-025-00532-6.pdf
+PROMPT_STAGE*.md
+GEMINI.md
+
+# Secrets and local environment files
+.env
+.env.*
+*.pem
+*.key
+
+# Python caches, test caches, and build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~

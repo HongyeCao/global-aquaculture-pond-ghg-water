@@ -1,0 +1,48 @@
+{
+  "title": "Data and code for: Grid carbon traps and water penalties reshape global aquaculture climate mitigation",
+  "upload_type": "dataset",
+  "description": "<p>Archival data and reproducible software package accompanying the manuscript <em>Grid carbon traps and water penalties reshape global aquaculture climate mitigation</em>. This archive provides: (1) the SHA-256 locked, human-audited global multi-gas aquaculture pond flux synthesis (<code>master_aquaculture_flux.csv</code>, <code>master_aquaculture_flux.sha256</code>, <code>data_exclusion_log.csv</code>, <code>supplementary_rice_aquaculture_coculture.csv</code>, <code>supplementary_offseason_drainage.csv</code>); (2) the 0.25&deg; &times; 0.25&deg; Global Hybrid Coastal&ndash;Inland Pond mask (<code>ghcip_global_pond_mask_0p25deg.nc</code>, HydroLAKES &lt;10 km&sup2; overlap-deducted); (3) gridded baseline and 20-model CMIP6 SSP1-2.6 to SSP5-8.5 full-cycle GHG, Scope 2 electricity, floating aquavoltaic (WPV), and Penman&ndash;Monteith blue-water outputs (<code>v2_flagship_gridded_outputs.nc</code> and <code>v2_flagship_diagnostics.json</code>); (4) the multi-sheet <code>Source_Data.xlsx</code> covering all 26 Main, Extended Data, and Supplementary figures; and (5) the complete <code>Supplementary_Software_v1.0.0.zip</code> Python pipeline and 23-test physics/QA suite.</p><p><strong>Licensing:</strong> Derived datasets and <code>Source_Data.xlsx</code> are released under CC-BY-4.0; source code and test suites are released under the MIT License.</p>",
+  "creators": [
+    {
+      "name": "Cao, Hongye",
+      "affiliation": "School of Geography and Environment, Xianyang Normal University",
+      "orcid": "0000-0002-3830-1461"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "version": "1.0.0",
+  "language": "eng",
+  "keywords": [
+    "aquaculture ponds",
+    "greenhouse gas emissions",
+    "methane",
+    "nitrous oxide",
+    "carbon dioxide",
+    "floating photovoltaics",
+    "aquavoltaics",
+    "grid carbon intensity",
+    "blue water footprint",
+    "Penman-Monteith",
+    "CMIP6",
+    "global hydrology"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/HongyeCao/global-aquaculture-pond-ghg-water/tree/v1.0.0",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "10.5281/zenodo.17193077",
+      "relation": "isDerivedFrom",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "10.5281/zenodo.5643036",
+      "relation": "isDerivedFrom",
+      "resource_type": "dataset"
+    }
+  ],
+  "notes": "Software code is licensed under MIT; derived datasets and Source_Data.xlsx are licensed under CC-BY-4.0. SHA-256 of master_aquaculture_flux.csv: 29ac7e5ed67e23721e4ebd6d422a6fb33f084ca0b52853657dff3fefa4a399e0."
+}

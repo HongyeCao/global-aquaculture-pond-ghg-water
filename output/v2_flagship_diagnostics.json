@@ -1,0 +1,3466 @@
+{
+  "version": "V2_Flagship_Nature_Water",
+  "master_csv_sha256_verified": true,
+  "v2_ch4_freshwater_anchored_calibration": {
+    "b0": 4.310106616097589,
+    "b1_marine": -2.5267918216004683,
+    "b2_temp": 0.0859764190412955,
+    "cal_freshwater": 3.089482323877803
+  },
+  "china_and_global_literature_benchmark": {
+    "china_steady_state_ch4_tg_yr": 1.74,
+    "china_full_cycle_ch4_tg_yr": 1.926,
+    "china_full_cycle_gwp100_tg_yr": 78.29,
+    "literature_reference": "Dong et al. (2023) ES&T (~1.8-2.4 Tg CH4/yr) & Yuan et al. (2019) NCC (global 6.04 [3.7-9.4] Tg CH4/yr)"
+  },
+  "v2_1_ghcip_mask_summary": {
+    "v1_lcap_total_km2": 55337.04,
+    "v2_ghcip_total_km2": 100122.27,
+    "v2_inland_recovered_km2": 44785.24,
+    "v2_recovery_gain_pct": 80.9,
+    "v2_freshwater_km2": 69012.03,
+    "v2_marine_brackish_km2": 31110.24,
+    "v2_freshwater_share_pct": 68.93,
+    "v2_marine_share_pct": 31.07,
+    "v2_active_0p25deg_cells": 32753,
+    "v2_overlap_deducted_km2": 24965.95,
+    "v2_overlap_pct_of_ghcip": 24.94,
+    "max_china_province_closure_err_pct": 0.0,
+    "max_global_country_closure_err_pct": 0.0,
+    "china_freshwater_total_km2": 27365.0,
+    "china_total_with_marine_km2": 34105.3,
+    "hotspot_recovery_verification": {
+      "Jianghan_Plain_Hubei": {
+        "v1_km2": 3000.9,
+        "v2_km2": 4979.5
+      },
+      "Dongting_Poyang_Hunan_Jiangxi": {
+        "v1_km2": 1027.9,
+        "v2_km2": 4236.5
+      },
+      "Sichuan_Basin": {
+        "v1_km2": 0.0,
+        "v2_km2": 1423.5
+      },
+      "Ganges_Brahmaputra_Interior": {
+        "v1_km2": 81.1,
+        "v2_km2": 1652.3
+      },
+      "Nigeria_Inland_Africa": {
+        "v1_km2": 0.0,
+        "v2_km2": 1041.8
+      }
+    }
+  },
+  "mechanism_a_full_cycle_and_heatwave_jensen": {
+    "archived_drainage_anchor_shanghai": {
+      "CO2_mg_m2_d": 1949.0,
+      "CH4_mg_m2_d": 44.54,
+      "N2O_mg_m2_d": 0.1569
+    },
+    "baseline_2000_2019": {
+      "steady_state": {
+        "CH4_tg_yr": 6.663,
+        "CO2_tg_yr": 24.97,
+        "N2O_gg_yr": 78.33,
+        "CO2eq": {
+          "gwp20": 587.41,
+          "gwp100": 232.26,
+          "gtp100": 79.2
+        }
+      },
+      "full_cycle": {
+        "CH4_fresh_tg_yr": 7.189,
+        "CH4_marine_tg_yr": 0.286,
+        "CH4_tg_yr": 7.475,
+        "CO2_tg_yr": 27.83,
+        "N2O_gg_yr": 99.33,
+        "CO2eq": {
+          "gwp20": 661.93,
+          "gwp100": 263.5,
+          "gtp100": 91.34
+        }
+      },
+      "systematic_underestimation_of_steady_state_pct": {
+        "CH4_pct": 10.86,
+        "CO2_pct": 10.26,
+        "N2O_pct": 21.15,
+        "GWP100_pct": 11.86,
+        "GWP20_pct": 11.26,
+        "GTP100_pct": 13.29
+      },
+      "amplification_vs_steady_state_pct": {
+        "CH4_pct": 12.19,
+        "N2O_pct": 26.82,
+        "GWP100_pct": 13.45,
+        "GTP100_pct": 15.33
+      },
+      "jensen_mean_factor": {
+        "CH4": 1.074,
+        "CO2": 1.0189,
+        "N2O": 1.0098
+      },
+      "components": {
+        "CH4": {
+          "steady_state_tg": 6.6632,
+          "jensen_only_increment_tg": 0.4678,
+          "drawdown_pulse_net_tg": 0.6514,
+          "dry_bed_pulse_net_tg": -0.3071,
+          "full_cycle_tg": 7.4752
+        },
+        "CO2": {
+          "steady_state_tg": 24.9738,
+          "jensen_only_increment_tg": 0.5542,
+          "drawdown_pulse_net_tg": 0.1479,
+          "dry_bed_pulse_net_tg": 2.1527,
+          "full_cycle_tg": 27.8286
+        },
+        "N2O": {
+          "steady_state_tg": 0.0783,
+          "jensen_only_increment_tg": 0.0008,
+          "drawdown_pulse_net_tg": 0.0006,
+          "dry_bed_pulse_net_tg": 0.0196,
+          "full_cycle_tg": 0.0993
+        }
+      }
+    },
+    "end_century_2080_2099": {
+      "SSP1-2.6": {
+        "steady_state": {
+          "CH4_tg_yr": 9.4,
+          "CO2_tg_yr": 32.3,
+          "N2O_gg_yr": 98.96,
+          "CO2eq": {
+            "gwp20": 822.6,
+            "gwp100": 321.57,
+            "gtp100": 106.12
+          }
+        },
+        "full_cycle": {
+          "CH4_fresh_tg_yr": 10.266,
+          "CH4_marine_tg_yr": 0.404,
+          "CH4_tg_yr": 10.67,
+          "CO2_tg_yr": 35.99,
+          "N2O_gg_yr": 125.12,
+          "CO2eq": {
+            "gwp20": 936.56,
+            "gwp100": 367.84,
+            "gtp100": 122.76
+          }
+        },
+        "systematic_underestimation_of_steady_state_pct": {
+          "CH4_pct": 11.9,
+          "CO2_pct": 10.25,
+          "N2O_pct": 20.91,
+          "GWP100_pct": 12.58,
+          "GWP20_pct": 12.17,
+          "GTP100_pct": 13.55
+        },
+        "amplification_vs_steady_state_pct": {
+          "CH4_pct": 13.51,
+          "N2O_pct": 26.44,
+          "GWP100_pct": 14.39,
+          "GTP100_pct": 15.68
+        },
+        "jensen_mean_factor": {
+          "CH4": 1.0872,
+          "CO2": 1.0221,
+          "N2O": 1.0114
+        },
+        "components": {
+          "CH4": {
+            "steady_state_tg": 9.4,
+            "jensen_only_increment_tg": 0.7789,
+            "drawdown_pulse_net_tg": 0.9238,
+            "dry_bed_pulse_net_tg": -0.4325,
+            "full_cycle_tg": 10.6701
+          },
+          "CO2": {
+            "steady_state_tg": 32.2981,
+            "jensen_only_increment_tg": 0.8549,
+            "drawdown_pulse_net_tg": 0.1872,
+            "dry_bed_pulse_net_tg": 2.6447,
+            "full_cycle_tg": 35.9851
+          },
+          "N2O": {
+            "steady_state_tg": 0.099,
+            "jensen_only_increment_tg": 0.0012,
+            "drawdown_pulse_net_tg": 0.0008,
+            "dry_bed_pulse_net_tg": 0.0242,
+            "full_cycle_tg": 0.1251
+          }
+        }
+      },
+      "SSP2-4.5": {
+        "steady_state": {
+          "CH4_tg_yr": 13.005,
+          "CO2_tg_yr": 41.64,
+          "N2O_gg_yr": 125.43,
+          "CO2eq": {
+            "gwp20": 1131.91,
+            "gwp100": 438.73,
+            "gtp100": 141.09
+          }
+        },
+        "full_cycle": {
+          "CH4_fresh_tg_yr": 14.343,
+          "CH4_marine_tg_yr": 0.563,
+          "CH4_tg_yr": 14.906,
+          "CO2_tg_yr": 46.4,
+          "N2O_gg_yr": 158.36,
+          "CO2eq": {
+            "gwp20": 1299.99,
+            "gwp100": 505.51,
+            "gtp100": 163.79
+          }
+        },
+        "systematic_underestimation_of_steady_state_pct": {
+          "CH4_pct": 12.75,
+          "CO2_pct": 10.27,
+          "N2O_pct": 20.8,
+          "GWP100_pct": 13.21,
+          "GWP20_pct": 12.93,
+          "GTP100_pct": 13.86
+        },
+        "amplification_vs_steady_state_pct": {
+          "CH4_pct": 14.61,
+          "N2O_pct": 26.26,
+          "GWP100_pct": 15.22,
+          "GTP100_pct": 16.09
+        },
+        "jensen_mean_factor": {
+          "CH4": 1.0975,
+          "CO2": 1.0246,
+          "N2O": 1.0127
+        },
+        "components": {
+          "CH4": {
+            "steady_state_tg": 13.0054,
+            "jensen_only_increment_tg": 1.2115,
+            "drawdown_pulse_net_tg": 1.2873,
+            "dry_bed_pulse_net_tg": -0.5983,
+            "full_cycle_tg": 14.9059
+          },
+          "CO2": {
+            "steady_state_tg": 41.6359,
+            "jensen_only_increment_tg": 1.2327,
+            "drawdown_pulse_net_tg": 0.2389,
+            "dry_bed_pulse_net_tg": 3.293,
+            "full_cycle_tg": 46.4004
+          },
+          "N2O": {
+            "steady_state_tg": 0.1254,
+            "jensen_only_increment_tg": 0.0016,
+            "drawdown_pulse_net_tg": 0.001,
+            "dry_bed_pulse_net_tg": 0.0303,
+            "full_cycle_tg": 0.1584
+          }
+        }
+      },
+      "SSP3-7.0": {
+        "steady_state": {
+          "CH4_tg_yr": 17.787,
+          "CO2_tg_yr": 52.88,
+          "N2O_gg_yr": 156.27,
+          "CO2eq": {
+            "gwp20": 1539.84,
+            "gwp100": 591.79,
+            "gtp100": 185.34
+          }
+        },
+        "full_cycle": {
+          "CH4_fresh_tg_yr": 19.833,
+          "CH4_marine_tg_yr": 0.777,
+          "CH4_tg_yr": 20.61,
+          "CO2_tg_yr": 58.97,
+          "N2O_gg_yr": 197.13,
+          "CO2eq": {
+            "gwp20": 1786.29,
+            "gwp100": 687.8,
+            "gtp100": 216.19
+          }
+        },
+        "systematic_underestimation_of_steady_state_pct": {
+          "CH4_pct": 13.7,
+          "CO2_pct": 10.33,
+          "N2O_pct": 20.73,
+          "GWP100_pct": 13.96,
+          "GWP20_pct": 13.8,
+          "GTP100_pct": 14.27
+        },
+        "amplification_vs_steady_state_pct": {
+          "CH4_pct": 15.87,
+          "N2O_pct": 26.15,
+          "GWP100_pct": 16.22,
+          "GTP100_pct": 16.65
+        },
+        "jensen_mean_factor": {
+          "CH4": 1.1092,
+          "CO2": 1.0274,
+          "N2O": 1.0142
+        },
+        "components": {
+          "CH4": {
+            "steady_state_tg": 17.7869,
+            "jensen_only_increment_tg": 1.8663,
+            "drawdown_pulse_net_tg": 1.7768,
+            "dry_bed_pulse_net_tg": -0.8203,
+            "full_cycle_tg": 20.6097
+          },
+          "CO2": {
+            "steady_state_tg": 52.8794,
+            "jensen_only_increment_tg": 1.745,
+            "drawdown_pulse_net_tg": 0.301,
+            "dry_bed_pulse_net_tg": 4.0459,
+            "full_cycle_tg": 58.9714
+          },
+          "N2O": {
+            "steady_state_tg": 0.1563,
+            "jensen_only_increment_tg": 0.0023,
+            "drawdown_pulse_net_tg": 0.0013,
+            "dry_bed_pulse_net_tg": 0.0373,
+            "full_cycle_tg": 0.1971
+          }
+        }
+      },
+      "SSP5-8.5": {
+        "steady_state": {
+          "CH4_tg_yr": 18.862,
+          "CO2_tg_yr": 53.63,
+          "N2O_gg_yr": 153.14,
+          "CO2eq": {
+            "gwp20": 1627.0,
+            "gwp100": 621.68,
+            "gtp100": 191.16
+          }
+        },
+        "full_cycle": {
+          "CH4_fresh_tg_yr": 21.323,
+          "CH4_marine_tg_yr": 0.811,
+          "CH4_tg_yr": 22.134,
+          "CO2_tg_yr": 59.97,
+          "N2O_gg_yr": 193.47,
+          "CO2eq": {
+            "gwp20": 1910.07,
+            "gwp100": 730.32,
+            "gtp100": 224.57
+          }
+        },
+        "systematic_underestimation_of_steady_state_pct": {
+          "CH4_pct": 14.78,
+          "CO2_pct": 10.57,
+          "N2O_pct": 20.85,
+          "GWP100_pct": 14.88,
+          "GWP20_pct": 14.82,
+          "GTP100_pct": 14.88
+        },
+        "amplification_vs_steady_state_pct": {
+          "CH4_pct": 17.35,
+          "N2O_pct": 26.34,
+          "GWP100_pct": 17.48,
+          "GTP100_pct": 17.48
+        },
+        "jensen_mean_factor": {
+          "CH4": 1.1242,
+          "CO2": 1.0311,
+          "N2O": 1.016
+        },
+        "components": {
+          "CH4": {
+            "steady_state_tg": 18.8617,
+            "jensen_only_increment_tg": 2.26,
+            "drawdown_pulse_net_tg": 1.8948,
+            "dry_bed_pulse_net_tg": -0.8824,
+            "full_cycle_tg": 22.134
+          },
+          "CO2": {
+            "steady_state_tg": 53.6292,
+            "jensen_only_increment_tg": 2.0242,
+            "drawdown_pulse_net_tg": 0.3013,
+            "dry_bed_pulse_net_tg": 4.0121,
+            "full_cycle_tg": 59.9668
+          },
+          "N2O": {
+            "steady_state_tg": 0.1531,
+            "jensen_only_increment_tg": 0.0026,
+            "drawdown_pulse_net_tg": 0.0012,
+            "dry_bed_pulse_net_tg": 0.0366,
+            "full_cycle_tg": 0.1935
+          }
+        }
+      }
+    }
+  },
+  "mechanism_b_grid_carbon_trap_and_wpv": {
+    "contemporary_2024_grid_cov20": {
+      "wpv_engineering_params": {
+        "gcr": 0.5,
+        "pr": 0.8,
+        "module_eta": 0.18,
+        "coverage_frac": 0.2
+      },
+      "wpv_coverage_frac": 0.2,
+      "wpv_mean_water_cooling_c": -1.377,
+      "wpv_cooling_additional_ch4_cut_pct": 17.39,
+      "wpv_evap_cut_pct": 18.5,
+      "wpv_inland_freshwater_blue_water_saved_km3_yr": 22.27,
+      "wpv_inland_blue_water_offset_of_net_depletion_pct": 45.8,
+      "wpv_marine_evap_salinity_stabilization_km3_yr": 10.66,
+      "aeration_electricity_demand_twh_yr": 103.72,
+      "tier1_micro_wpv_min_coverage_pct": {
+        "global_fleet_aeration_self_sufficiency_pct": 0.86,
+        "under_aerated_65pct_fleet_self_sufficiency_pct": 1.32,
+        "single_freshwater_pond_self_sufficiency_pct": 0.87,
+        "single_marine_shrimp_pond_self_sufficiency_pct": 2.32,
+        "cell_p10_to_p90_pct": [
+          0.49,
+          0.93
+        ]
+      },
+      "wpv_technical_ceiling_generation_twh_yr": 2413.2,
+      "wpv_50pct_contiguous_deployable_twh_yr": 1206.6,
+      "wpv_surplus_clean_electricity_twh_yr": 2309.5,
+      "wpv_surplus_grid_displacement_cobenefit_tg_co2_yr": 1209.8,
+      "scope3_feed_baseline_tg_co2eq_yr": 153.69,
+      "scope3_feed_fcr_opt_tg_co2eq_yr": 126.03,
+      "grid_trap_diagnostics": {
+        "total_pond_area_km2": 100122.3,
+        "trapped_gwp20_win_gwp100_backfire_km2": 23284.7,
+        "trapped_gwp20_win_gwp100_backfire_pct": 23.3,
+        "trapped_gwp20_win_gtp100_backfire_km2": 75072.6,
+        "trapped_gwp20_win_gtp100_backfire_pct": 75.0,
+        "any_gwp100_backfire_pct": 45.4,
+        "any_gtp100_backfire_pct": 97.1
+      },
+      "grid_aeration_by_metric": {
+        "gwp20": {
+          "scope1_delta_tg": -159.95,
+          "scope2_fossil_co2_tg": 53.4,
+          "net_scope12_delta_tg": -106.55,
+          "erosion_by_grid_pct": 33.4,
+          "net_scope12_reduction_pct": 16.1
+        },
+        "gwp100": {
+          "scope1_delta_tg": -53.43,
+          "scope2_fossil_co2_tg": 53.4,
+          "net_scope12_delta_tg": -0.04,
+          "erosion_by_grid_pct": 99.9,
+          "net_scope12_reduction_pct": 0.01
+        },
+        "gtp100": {
+          "scope1_delta_tg": -8.67,
+          "scope2_fossil_co2_tg": 53.4,
+          "net_scope12_delta_tg": 44.72,
+          "erosion_by_grid_pct": 615.6,
+          "net_scope12_reduction_pct": -48.96
+        }
+      },
+      "tier1_micro_wpv_aeration_by_metric": {
+        "gwp20": {
+          "scope1_total_tg": 501.98,
+          "scope2_fossil_co2_tg": 0.0,
+          "net_scope12_delta_tg": -159.95,
+          "net_scope12_reduction_pct": 24.16
+        },
+        "gwp100": {
+          "scope1_total_tg": 210.07,
+          "scope2_fossil_co2_tg": 0.0,
+          "net_scope12_delta_tg": -53.43,
+          "net_scope12_reduction_pct": 20.28
+        },
+        "gtp100": {
+          "scope1_total_tg": 82.67,
+          "scope2_fossil_co2_tg": 0.0,
+          "net_scope12_delta_tg": -8.67,
+          "net_scope12_reduction_pct": 9.49
+        }
+      },
+      "wpv_aeration_by_metric": {
+        "gwp20": {
+          "scope1_total_tg": 420.16,
+          "scope2_fossil_co2_tg": 0.0,
+          "net_scope12_delta_tg": -241.77,
+          "net_scope12_reduction_pct": 36.53,
+          "surplus_grid_cobenefit_excluded_from_ledger_tg": 1209.8
+        },
+        "gwp100": {
+          "scope1_total_tg": 179.0,
+          "scope2_fossil_co2_tg": 0.0,
+          "net_scope12_delta_tg": -84.5,
+          "net_scope12_reduction_pct": 32.07,
+          "surplus_grid_cobenefit_excluded_from_ledger_tg": 1209.8
+        },
+        "gtp100": {
+          "scope1_total_tg": 73.29,
+          "scope2_fossil_co2_tg": 0.0,
+          "net_scope12_delta_tg": -18.05,
+          "net_scope12_reduction_pct": 19.76,
+          "surplus_grid_cobenefit_excluded_from_ledger_tg": 1209.8
+        }
+      },
+      "full_integrated_package_by_metric": {
+        "gwp20": {
+          "scope1_total_tg": 282.36,
+          "scope2_total_tg": 0.0,
+          "scope3_feed_tg": 126.03,
+          "scope123_total_tg": 408.39,
+          "unmitigated_scope123_tg": 815.62,
+          "net_scope123_delta_tg": -407.23,
+          "net_scope123_reduction_pct": 49.93
+        },
+        "gwp100": {
+          "scope1_total_tg": 121.54,
+          "scope2_total_tg": 0.0,
+          "scope3_feed_tg": 126.03,
+          "scope123_total_tg": 247.57,
+          "unmitigated_scope123_tg": 417.19,
+          "net_scope123_delta_tg": -169.62,
+          "net_scope123_reduction_pct": 40.66
+        },
+        "gtp100": {
+          "scope1_total_tg": 51.02,
+          "scope2_total_tg": 0.0,
+          "scope3_feed_tg": 126.03,
+          "scope123_total_tg": 177.05,
+          "unmitigated_scope123_tg": 245.03,
+          "net_scope123_delta_tg": -67.98,
+          "net_scope123_reduction_pct": 27.75
+        }
+      },
+      "country_grid_trap_table": {
+        "China": {
+          "area_km2": 34105.4,
+          "grid_ef_g_kwh": 550.0,
+          "scope1_gwp100_tg": -13.362,
+          "scope2_fossil_co2_tg": 17.019,
+          "net_gwp20_tg": -23.793,
+          "net_gwp100_tg": 3.657,
+          "net_gtp100_tg": 15.165,
+          "gwp100_erosion_pct": 127.4,
+          "gtp100_backfire": true,
+          "gwp100_backfire": true
+        },
+        "India": {
+          "area_km2": 11923.3,
+          "grid_ef_g_kwh": 695.0,
+          "scope1_gwp100_tg": -10.091,
+          "scope2_fossil_co2_tg": 7.334,
+          "net_gwp20_tg": -22.598,
+          "net_gwp100_tg": -2.757,
+          "net_gtp100_tg": 5.59,
+          "gwp100_erosion_pct": 72.7,
+          "gtp100_backfire": true,
+          "gwp100_backfire": false
+        },
+        "Indonesia": {
+          "area_km2": 6541.4,
+          "grid_ef_g_kwh": 655.0,
+          "scope1_gwp100_tg": -3.665,
+          "scope2_fossil_co2_tg": 5.265,
+          "net_gwp20_tg": -5.615,
+          "net_gwp100_tg": 1.6,
+          "net_gtp100_tg": 4.634,
+          "gwp100_erosion_pct": 143.6,
+          "gtp100_backfire": true,
+          "gwp100_backfire": true
+        },
+        "Bangladesh": {
+          "area_km2": 5266.5,
+          "grid_ef_g_kwh": 630.0,
+          "scope1_gwp100_tg": -4.547,
+          "scope2_fossil_co2_tg": 2.85,
+          "net_gwp20_tg": -10.638,
+          "net_gwp100_tg": -1.697,
+          "net_gtp100_tg": 2.064,
+          "gwp100_erosion_pct": 62.7,
+          "gtp100_backfire": true,
+          "gwp100_backfire": false
+        },
+        "Vietnam": {
+          "area_km2": 7292.1,
+          "grid_ef_g_kwh": 420.0,
+          "scope1_gwp100_tg": -4.822,
+          "scope2_fossil_co2_tg": 3.376,
+          "net_gwp20_tg": -10.933,
+          "net_gwp100_tg": -1.445,
+          "net_gtp100_tg": 2.546,
+          "gwp100_erosion_pct": 70.0,
+          "gtp100_backfire": true,
+          "gwp100_backfire": false
+        },
+        "Egypt": {
+          "area_km2": 1802.9,
+          "grid_ef_g_kwh": 490.0,
+          "scope1_gwp100_tg": -1.257,
+          "scope2_fossil_co2_tg": 0.911,
+          "net_gwp20_tg": -2.819,
+          "net_gwp100_tg": -0.346,
+          "net_gtp100_tg": 0.695,
+          "gwp100_erosion_pct": 72.5,
+          "gtp100_backfire": true,
+          "gwp100_backfire": false
+        },
+        "Thailand": {
+          "area_km2": 2183.8,
+          "grid_ef_g_kwh": 460.0,
+          "scope1_gwp100_tg": -1.521,
+          "scope2_fossil_co2_tg": 1.07,
+          "net_gwp20_tg": -3.443,
+          "net_gwp100_tg": -0.451,
+          "net_gtp100_tg": 0.807,
+          "gwp100_erosion_pct": 70.3,
+          "gtp100_backfire": true,
+          "gwp100_backfire": false
+        },
+        "Myanmar": {
+          "area_km2": 2464.1,
+          "grid_ef_g_kwh": 350.0,
+          "scope1_gwp100_tg": -1.919,
+          "scope2_fossil_co2_tg": 0.833,
+          "net_gwp20_tg": -4.86,
+          "net_gwp100_tg": -1.086,
+          "net_gtp100_tg": 0.502,
+          "gwp100_erosion_pct": 43.4,
+          "gtp100_backfire": true,
+          "gwp100_backfire": false
+        },
+        "Brazil": {
+          "area_km2": 1547.5,
+          "grid_ef_g_kwh": 90.0,
+          "scope1_gwp100_tg": -1.341,
+          "scope2_fossil_co2_tg": 0.115,
+          "net_gwp20_tg": -3.866,
+          "net_gwp100_tg": -1.226,
+          "net_gtp100_tg": -0.115,
+          "gwp100_erosion_pct": 8.6,
+          "gtp100_backfire": false,
+          "gwp100_backfire": false
+        },
+        "USA": {
+          "area_km2": 1176.8,
+          "grid_ef_g_kwh": 380.0,
+          "scope1_gwp100_tg": -0.488,
+          "scope2_fossil_co2_tg": 0.317,
+          "net_gwp20_tg": -1.178,
+          "net_gwp100_tg": -0.171,
+          "net_gtp100_tg": 0.251,
+          "gwp100_erosion_pct": 65.0,
+          "gtp100_backfire": true,
+          "gwp100_backfire": false
+        },
+        "Nigeria": {
+          "area_km2": 1100.0,
+          "grid_ef_g_kwh": 440.0,
+          "scope1_gwp100_tg": -1.121,
+          "scope2_fossil_co2_tg": 0.33,
+          "net_gwp20_tg": -2.994,
+          "net_gwp100_tg": -0.791,
+          "net_gtp100_tg": 0.136,
+          "gwp100_erosion_pct": 29.5,
+          "gtp100_backfire": true,
+          "gwp100_backfire": false
+        }
+      }
+    },
+    "wpv_coverage_sensitivity_2024": {
+      "cov_15pct": {
+        "mean_cooling_c": -1.033,
+        "cooling_extra_ch4_cut_pct": 13.35,
+        "evap_cut_pct": 13.9,
+        "inland_freshwater_blue_water_saved_km3_yr": 16.7,
+        "inland_blue_water_offset_pct": 34.3,
+        "marine_salinity_stab_km3_yr": 7.99,
+        "wpv_technical_ceiling_twh_yr": 1809.9,
+        "wpv_50pct_contiguous_twh_yr": 905.0,
+        "net_gwp100_reduction_pct": 29.32
+      },
+      "cov_20pct": {
+        "mean_cooling_c": -1.377,
+        "cooling_extra_ch4_cut_pct": 17.39,
+        "evap_cut_pct": 18.5,
+        "inland_freshwater_blue_water_saved_km3_yr": 22.27,
+        "inland_blue_water_offset_pct": 45.8,
+        "marine_salinity_stab_km3_yr": 10.66,
+        "wpv_technical_ceiling_twh_yr": 2413.2,
+        "wpv_50pct_contiguous_twh_yr": 1206.6,
+        "net_gwp100_reduction_pct": 32.07
+      },
+      "cov_25pct": {
+        "mean_cooling_c": -1.722,
+        "cooling_extra_ch4_cut_pct": 21.23,
+        "evap_cut_pct": 23.1,
+        "inland_freshwater_blue_water_saved_km3_yr": 27.84,
+        "inland_blue_water_offset_pct": 57.2,
+        "marine_salinity_stab_km3_yr": 13.32,
+        "wpv_technical_ceiling_twh_yr": 3016.5,
+        "wpv_50pct_contiguous_twh_yr": 1508.3,
+        "net_gwp100_reduction_pct": 34.69
+      }
+    },
+    "end_century_by_ssp": {
+      "SSP1-2.6": {
+        "wpv_engineering_params": {
+          "gcr": 0.5,
+          "pr": 0.8,
+          "module_eta": 0.18,
+          "coverage_frac": 0.2
+        },
+        "wpv_coverage_frac": 0.2,
+        "wpv_mean_water_cooling_c": -1.38,
+        "wpv_cooling_additional_ch4_cut_pct": 18.33,
+        "wpv_evap_cut_pct": 18.5,
+        "wpv_inland_freshwater_blue_water_saved_km3_yr": 22.27,
+        "wpv_inland_blue_water_offset_of_net_depletion_pct": 45.8,
+        "wpv_marine_evap_salinity_stabilization_km3_yr": 10.66,
+        "aeration_electricity_demand_twh_yr": 122.48,
+        "tier1_micro_wpv_min_coverage_pct": {
+          "global_fleet_aeration_self_sufficiency_pct": 0.86,
+          "under_aerated_65pct_fleet_self_sufficiency_pct": 1.32,
+          "single_freshwater_pond_self_sufficiency_pct": 0.87,
+          "single_marine_shrimp_pond_self_sufficiency_pct": 2.31,
+          "cell_p10_to_p90_pct": [
+            0.49,
+            0.93
+          ]
+        },
+        "wpv_technical_ceiling_generation_twh_yr": 2851.1,
+        "wpv_50pct_contiguous_deployable_twh_yr": 1425.5,
+        "wpv_surplus_clean_electricity_twh_yr": 2728.6,
+        "wpv_surplus_grid_displacement_cobenefit_tg_co2_yr": 214.5,
+        "scope3_feed_baseline_tg_co2eq_yr": 180.55,
+        "scope3_feed_fcr_opt_tg_co2eq_yr": 148.05,
+        "grid_trap_diagnostics": {
+          "total_pond_area_km2": 117729.3,
+          "trapped_gwp20_win_gwp100_backfire_km2": 9175.5,
+          "trapped_gwp20_win_gwp100_backfire_pct": 7.8,
+          "trapped_gwp20_win_gtp100_backfire_km2": 41501.2,
+          "trapped_gwp20_win_gtp100_backfire_pct": 35.3,
+          "any_gwp100_backfire_pct": 8.6,
+          "any_gtp100_backfire_pct": 36.0
+        },
+        "grid_aeration_by_metric": {
+          "gwp20": {
+            "scope1_delta_tg": -228.67,
+            "scope2_fossil_co2_tg": 9.46,
+            "net_scope12_delta_tg": -219.21,
+            "erosion_by_grid_pct": 4.1,
+            "net_scope12_reduction_pct": 23.41
+          },
+          "gwp100": {
+            "scope1_delta_tg": -76.63,
+            "scope2_fossil_co2_tg": 9.46,
+            "net_scope12_delta_tg": -67.17,
+            "erosion_by_grid_pct": 12.3,
+            "net_scope12_reduction_pct": 18.26
+          },
+          "gtp100": {
+            "scope1_delta_tg": -12.71,
+            "scope2_fossil_co2_tg": 9.46,
+            "net_scope12_delta_tg": -3.25,
+            "erosion_by_grid_pct": 74.4,
+            "net_scope12_reduction_pct": 2.65
+          }
+        },
+        "tier1_micro_wpv_aeration_by_metric": {
+          "gwp20": {
+            "scope1_total_tg": 707.88,
+            "scope2_fossil_co2_tg": 0.0,
+            "net_scope12_delta_tg": -228.68,
+            "net_scope12_reduction_pct": 24.42
+          },
+          "gwp100": {
+            "scope1_total_tg": 291.21,
+            "scope2_fossil_co2_tg": 0.0,
+            "net_scope12_delta_tg": -76.63,
+            "net_scope12_reduction_pct": 20.83
+          },
+          "gtp100": {
+            "scope1_total_tg": 110.05,
+            "scope2_fossil_co2_tg": 0.0,
+            "net_scope12_delta_tg": -12.71,
+            "net_scope12_reduction_pct": 10.35
+          }
+        },
+        "wpv_aeration_by_metric": {
+          "gwp20": {
+            "scope1_total_tg": 585.56,
+            "scope2_fossil_co2_tg": 0.0,
+            "net_scope12_delta_tg": -351.0,
+            "net_scope12_reduction_pct": 37.48,
+            "surplus_grid_cobenefit_excluded_from_ledger_tg": 214.5
+          },
+          "gwp100": {
+            "scope1_total_tg": 245.24,
+            "scope2_fossil_co2_tg": 0.0,
+            "net_scope12_delta_tg": -122.6,
+            "net_scope12_reduction_pct": 33.33,
+            "surplus_grid_cobenefit_excluded_from_ledger_tg": 214.5
+          },
+          "gtp100": {
+            "scope1_total_tg": 96.67,
+            "scope2_fossil_co2_tg": 0.0,
+            "net_scope12_delta_tg": -26.09,
+            "net_scope12_reduction_pct": 21.25,
+            "surplus_grid_cobenefit_excluded_from_ledger_tg": 214.5
+          }
+        },
+        "full_integrated_package_by_metric": {
+          "gwp20": {
+            "scope1_total_tg": 393.27,
+            "scope2_total_tg": 0.0,
+            "scope3_feed_tg": 148.05,
+            "scope123_total_tg": 541.32,
+            "unmitigated_scope123_tg": 1117.11,
+            "net_scope123_delta_tg": -575.79,
+            "net_scope123_reduction_pct": 51.54
+          },
+          "gwp100": {
+            "scope1_total_tg": 166.33,
+            "scope2_total_tg": 0.0,
+            "scope3_feed_tg": 148.05,
+            "scope123_total_tg": 314.38,
+            "unmitigated_scope123_tg": 548.39,
+            "net_scope123_delta_tg": -234.01,
+            "net_scope123_reduction_pct": 42.67
+          },
+          "gtp100": {
+            "scope1_total_tg": 67.23,
+            "scope2_total_tg": 0.0,
+            "scope3_feed_tg": 148.05,
+            "scope123_total_tg": 215.28,
+            "unmitigated_scope123_tg": 303.31,
+            "net_scope123_delta_tg": -88.03,
+            "net_scope123_reduction_pct": 29.02
+          }
+        },
+        "country_grid_trap_table": {
+          "China": {
+            "area_km2": 38220.5,
+            "grid_ef_g_kwh": 82.5,
+            "scope1_gwp100_tg": -19.421,
+            "scope2_fossil_co2_tg": 2.873,
+            "net_gwp20_tg": -56.056,
+            "net_gwp100_tg": -16.549,
+            "net_gtp100_tg": 0.031,
+            "gwp100_erosion_pct": 14.8,
+            "gtp100_backfire": true,
+            "gwp100_backfire": false
+          },
+          "India": {
+            "area_km2": 14546.0,
+            "grid_ef_g_kwh": 104.2,
+            "scope1_gwp100_tg": -14.313,
+            "scope2_fossil_co2_tg": 1.342,
+            "net_gwp20_tg": -41.045,
+            "net_gwp100_tg": -12.971,
+            "net_gtp100_tg": -1.158,
+            "gwp100_erosion_pct": 9.4,
+            "gtp100_backfire": false,
+            "gwp100_backfire": false
+          },
+          "Indonesia": {
+            "area_km2": 7975.8,
+            "grid_ef_g_kwh": 98.2,
+            "scope1_gwp100_tg": -5.188,
+            "scope2_fossil_co2_tg": 0.963,
+            "net_gwp20_tg": -14.413,
+            "net_gwp100_tg": -4.226,
+            "net_gtp100_tg": 0.061,
+            "gwp100_erosion_pct": 18.6,
+            "gtp100_backfire": true,
+            "gwp100_backfire": false
+          },
+          "Bangladesh": {
+            "area_km2": 6425.1,
+            "grid_ef_g_kwh": 94.5,
+            "scope1_gwp100_tg": -6.547,
+            "scope2_fossil_co2_tg": 0.521,
+            "net_gwp20_tg": -18.866,
+            "net_gwp100_tg": -6.026,
+            "net_gtp100_tg": -0.623,
+            "gwp100_erosion_pct": 8.0,
+            "gtp100_backfire": false,
+            "gwp100_backfire": false
+          },
+          "Vietnam": {
+            "area_km2": 8895.8,
+            "grid_ef_g_kwh": 63.0,
+            "scope1_gwp100_tg": -6.785,
+            "scope2_fossil_co2_tg": 0.618,
+            "net_gwp20_tg": -19.488,
+            "net_gwp100_tg": -6.168,
+            "net_gtp100_tg": -0.563,
+            "gwp100_erosion_pct": 9.1,
+            "gtp100_backfire": false,
+            "gwp100_backfire": false
+          },
+          "Egypt": {
+            "area_km2": 2193.6,
+            "grid_ef_g_kwh": 73.5,
+            "scope1_gwp100_tg": -1.823,
+            "scope2_fossil_co2_tg": 0.166,
+            "net_gwp20_tg": -5.234,
+            "net_gwp100_tg": -1.657,
+            "net_gtp100_tg": -0.152,
+            "gwp100_erosion_pct": 9.1,
+            "gtp100_backfire": false,
+            "gwp100_backfire": false
+          },
+          "Thailand": {
+            "area_km2": 2664.3,
+            "grid_ef_g_kwh": 69.0,
+            "scope1_gwp100_tg": -2.252,
+            "scope2_fossil_co2_tg": 0.196,
+            "net_gwp20_tg": -6.474,
+            "net_gwp100_tg": -2.057,
+            "net_gtp100_tg": -0.198,
+            "gwp100_erosion_pct": 8.7,
+            "gtp100_backfire": false,
+            "gwp100_backfire": false
+          },
+          "Myanmar": {
+            "area_km2": 3005.8,
+            "grid_ef_g_kwh": 52.5,
+            "scope1_gwp100_tg": -2.783,
+            "scope2_fossil_co2_tg": 0.152,
+            "net_gwp20_tg": -8.088,
+            "net_gwp100_tg": -2.631,
+            "net_gtp100_tg": -0.334,
+            "gwp100_erosion_pct": 5.5,
+            "gtp100_backfire": false,
+            "gwp100_backfire": false
+          },
+          "Brazil": {
+            "area_km2": 1878.8,
+            "grid_ef_g_kwh": 13.5,
+            "scope1_gwp100_tg": -1.936,
+            "scope2_fossil_co2_tg": 0.021,
+            "net_gwp20_tg": -5.717,
+            "net_gwp100_tg": -1.915,
+            "net_gtp100_tg": -0.316,
+            "gwp100_erosion_pct": 1.1,
+            "gtp100_backfire": false,
+            "gwp100_backfire": false
+          },
+          "USA": {
+            "area_km2": 1308.1,
+            "grid_ef_g_kwh": 57.0,
+            "scope1_gwp100_tg": -0.716,
+            "scope2_fossil_co2_tg": 0.053,
+            "net_gwp20_tg": -2.125,
+            "net_gwp100_tg": -0.663,
+            "net_gtp100_tg": -0.049,
+            "gwp100_erosion_pct": 7.4,
+            "gtp100_backfire": false,
+            "gwp100_backfire": false
+          },
+          "Nigeria": {
+            "area_km2": 1342.0,
+            "grid_ef_g_kwh": 66.0,
+            "scope1_gwp100_tg": -1.599,
+            "scope2_fossil_co2_tg": 0.06,
+            "net_gwp20_tg": -4.673,
+            "net_gwp100_tg": -1.539,
+            "net_gtp100_tg": -0.219,
+            "gwp100_erosion_pct": 3.8,
+            "gtp100_backfire": false,
+            "gwp100_backfire": false
+          }
+        }
+      },
+      "SSP2-4.5": {
+        "wpv_engineering_params": {
+          "gcr": 0.5,
+          "pr": 0.8,
+          "module_eta": 0.18,
+          "coverage_frac": 0.2
+        },
+        "wpv_coverage_frac": 0.2,
+        "wpv_mean_water_cooling_c": -1.382,
+        "wpv_cooling_additional_ch4_cut_pct": 18.59,
+        "wpv_evap_cut_pct": 18.5,
+        "wpv_inland_freshwater_blue_water_saved_km3_yr": 22.27,
+        "wpv_inland_blue_water_offset_of_net_depletion_pct": 45.8,
+        "wpv_marine_evap_salinity_stabilization_km3_yr": 10.66,
+        "aeration_electricity_demand_twh_yr": 147.79,
+        "tier1_micro_wpv_min_coverage_pct": {
+          "global_fleet_aeration_self_sufficiency_pct": 0.86,
+          "under_aerated_65pct_fleet_self_sufficiency_pct": 1.32,
+          "single_freshwater_pond_self_sufficiency_pct": 0.86,
+          "single_marine_shrimp_pond_self_sufficiency_pct": 2.31,
+          "cell_p10_to_p90_pct": [
+            0.49,
+            0.93
+          ]
+        },
+        "wpv_technical_ceiling_generation_twh_yr": 3441.3,
+        "wpv_50pct_contiguous_deployable_twh_yr": 1720.6,
+        "wpv_surplus_clean_electricity_twh_yr": 3293.5,
+        "wpv_surplus_grid_displacement_cobenefit_tg_co2_yr": 776.9,
+        "scope3_feed_baseline_tg_co2eq_yr": 217.19,
+        "scope3_feed_fcr_opt_tg_co2eq_yr": 178.1,
+        "grid_trap_diagnostics": {
+          "total_pond_area_km2": 141700.6,
+          "trapped_gwp20_win_gwp100_backfire_km2": 20940.0,
+          "trapped_gwp20_win_gwp100_backfire_pct": 14.8,
+          "trapped_gwp20_win_gtp100_backfire_km2": 90589.7,
+          "trapped_gwp20_win_gtp100_backfire_pct": 63.9,
+          "any_gwp100_backfire_pct": 21.8,
+          "any_gtp100_backfire_pct": 71.0
+        },
+        "grid_aeration_by_metric": {
+          "gwp20": {
+            "scope1_delta_tg": -319.81,
+            "scope2_fossil_co2_tg": 34.25,
+            "net_scope12_delta_tg": -285.57,
+            "erosion_by_grid_pct": 10.7,
+            "net_scope12_reduction_pct": 21.97
+          },
+          "gwp100": {
+            "scope1_delta_tg": -107.41,
+            "scope2_fossil_co2_tg": 34.25,
+            "net_scope12_delta_tg": -73.17,
+            "erosion_by_grid_pct": 31.9,
+            "net_scope12_reduction_pct": 14.47
+          },
+          "gtp100": {
+            "scope1_delta_tg": -18.08,
+            "scope2_fossil_co2_tg": 34.25,
+            "net_scope12_delta_tg": 16.17,
+            "erosion_by_grid_pct": 189.4,
+            "net_scope12_reduction_pct": -9.87
+          }
+        },
+        "tier1_micro_wpv_aeration_by_metric": {
+          "gwp20": {
+            "scope1_total_tg": 980.18,
+            "scope2_fossil_co2_tg": 0.0,
+            "net_scope12_delta_tg": -319.81,
+            "net_scope12_reduction_pct": 24.6
+          },
+          "gwp100": {
+            "scope1_total_tg": 398.09,
+            "scope2_fossil_co2_tg": 0.0,
+            "net_scope12_delta_tg": -107.42,
+            "net_scope12_reduction_pct": 21.25
+          },
+          "gtp100": {
+            "scope1_total_tg": 145.71,
+            "scope2_fossil_co2_tg": 0.0,
+            "net_scope12_delta_tg": -18.08,
+            "net_scope12_reduction_pct": 11.04
+          }
+        },
+        "wpv_aeration_by_metric": {
+          "gwp20": {
+            "scope1_total_tg": 807.59,
+            "scope2_fossil_co2_tg": 0.0,
+            "net_scope12_delta_tg": -492.4,
+            "net_scope12_reduction_pct": 37.88,
+            "surplus_grid_cobenefit_excluded_from_ledger_tg": 776.9
+          },
+          "gwp100": {
+            "scope1_total_tg": 333.71,
+            "scope2_fossil_co2_tg": 0.0,
+            "net_scope12_delta_tg": -171.8,
+            "net_scope12_reduction_pct": 33.99,
+            "surplus_grid_cobenefit_excluded_from_ledger_tg": 776.9
+          },
+          "gtp100": {
+            "scope1_total_tg": 127.46,
+            "scope2_fossil_co2_tg": 0.0,
+            "net_scope12_delta_tg": -36.33,
+            "net_scope12_reduction_pct": 22.18,
+            "surplus_grid_cobenefit_excluded_from_ledger_tg": 776.9
+          }
+        },
+        "full_integrated_package_by_metric": {
+          "gwp20": {
+            "scope1_total_tg": 542.14,
+            "scope2_total_tg": 0.0,
+            "scope3_feed_tg": 178.1,
+            "scope123_total_tg": 720.24,
+            "unmitigated_scope123_tg": 1517.18,
+            "net_scope123_delta_tg": -796.94,
+            "net_scope123_reduction_pct": 52.53
+          },
+          "gwp100": {
+            "scope1_total_tg": 226.13,
+            "scope2_total_tg": 0.0,
+            "scope3_feed_tg": 178.1,
+            "scope123_total_tg": 404.23,
+            "unmitigated_scope123_tg": 722.7,
+            "net_scope123_delta_tg": -318.47,
+            "net_scope123_reduction_pct": 44.07
+          },
+          "gtp100": {
+            "scope1_total_tg": 88.56,
+            "scope2_total_tg": 0.0,
+            "scope3_feed_tg": 178.1,
+            "scope123_total_tg": 266.66,
+            "unmitigated_scope123_tg": 380.98,
+            "net_scope123_delta_tg": -114.32,
+            "net_scope123_reduction_pct": 30.01
+          }
+        },
+        "country_grid_trap_table": {
+          "China": {
+            "area_km2": 44654.8,
+            "grid_ef_g_kwh": 247.5,
+            "scope1_gwp100_tg": -26.847,
+            "scope2_fossil_co2_tg": 10.097,
+            "net_gwp20_tg": -71.046,
+            "net_gwp100_tg": -16.75,
+            "net_gtp100_tg": 6.049,
+            "gwp100_erosion_pct": 37.6,
+            "gtp100_backfire": true,
+            "gwp100_backfire": false
+          },
+          "India": {
+            "area_km2": 17884.1,
+            "grid_ef_g_kwh": 312.8,
+            "scope1_gwp100_tg": -19.957,
+            "scope2_fossil_co2_tg": 4.95,
+            "net_gwp20_tg": -54.075,
+            "net_gwp100_tg": -15.006,
+            "net_gtp100_tg": 1.437,
+            "gwp100_erosion_pct": 24.8,
+            "gtp100_backfire": true,
+            "gwp100_backfire": false
+          },
+          "Indonesia": {
+            "area_km2": 9803.1,
+            "grid_ef_g_kwh": 294.8,
+            "scope1_gwp100_tg": -7.261,
+            "scope2_fossil_co2_tg": 3.549,
+            "net_gwp20_tg": -17.941,
+            "net_gwp100_tg": -3.712,
+            "net_gtp100_tg": 2.277,
+            "gwp100_erosion_pct": 48.9,
+            "gtp100_backfire": true,
+            "gwp100_backfire": false
+          },
+          "Bangladesh": {
+            "area_km2": 7899.8,
+            "grid_ef_g_kwh": 283.5,
+            "scope1_gwp100_tg": -9.02,
+            "scope2_fossil_co2_tg": 1.923,
+            "net_gwp20_tg": -24.755,
+            "net_gwp100_tg": -7.096,
+            "net_gtp100_tg": 0.336,
+            "gwp100_erosion_pct": 21.3,
+            "gtp100_backfire": true,
+            "gwp100_backfire": false
+          },
+          "Vietnam": {
+            "area_km2": 10937.1,
+            "grid_ef_g_kwh": 189.0,
+            "scope1_gwp100_tg": -9.435,
+            "scope2_fossil_co2_tg": 2.279,
+            "net_gwp20_tg": -25.643,
+            "net_gwp100_tg": -7.156,
+            "net_gtp100_tg": 0.624,
+            "gwp100_erosion_pct": 24.2,
+            "gtp100_backfire": true,
+            "gwp100_backfire": false
+          },
+          "Egypt": {
+            "area_km2": 2692.9,
+            "grid_ef_g_kwh": 220.5,
+            "scope1_gwp100_tg": -2.674,
+            "scope2_fossil_co2_tg": 0.612,
+            "net_gwp20_tg": -7.295,
+            "net_gwp100_tg": -2.062,
+            "net_gtp100_tg": 0.141,
+            "gwp100_erosion_pct": 22.9,
+            "gtp100_backfire": true,
+            "gwp100_backfire": false
+          },
+          "Thailand": {
+            "area_km2": 3275.8,
+            "grid_ef_g_kwh": 207.0,
+            "scope1_gwp100_tg": -3.196,
+            "scope2_fossil_co2_tg": 0.722,
+            "net_gwp20_tg": -8.727,
+            "net_gwp100_tg": -2.474,
+            "net_gtp100_tg": 0.158,
+            "gwp100_erosion_pct": 22.6,
+            "gtp100_backfire": true,
+            "gwp100_backfire": false
+          },
+          "Myanmar": {
+            "area_km2": 3695.3,
+            "grid_ef_g_kwh": 157.5,
+            "scope1_gwp100_tg": -3.891,
+            "scope2_fossil_co2_tg": 0.562,
+            "net_gwp20_tg": -10.944,
+            "net_gwp100_tg": -3.329,
+            "net_gtp100_tg": -0.123,
+            "gwp100_erosion_pct": 14.5,
+            "gtp100_backfire": false,
+            "gwp100_backfire": false
+          },
+          "Brazil": {
+            "area_km2": 2303.7,
+            "grid_ef_g_kwh": 40.5,
+            "scope1_gwp100_tg": -2.832,
+            "scope2_fossil_co2_tg": 0.077,
+            "net_gwp20_tg": -8.298,
+            "net_gwp100_tg": -2.755,
+            "net_gtp100_tg": -0.421,
+            "gwp100_erosion_pct": 2.7,
+            "gtp100_backfire": false,
+            "gwp100_backfire": false
+          },
+          "USA": {
+            "area_km2": 1520.5,
+            "grid_ef_g_kwh": 171.0,
+            "scope1_gwp100_tg": -1.023,
+            "scope2_fossil_co2_tg": 0.185,
+            "net_gwp20_tg": -2.914,
+            "net_gwp100_tg": -0.838,
+            "net_gtp100_tg": 0.033,
+            "gwp100_erosion_pct": 18.1,
+            "gtp100_backfire": true,
+            "gwp100_backfire": false
+          },
+          "Nigeria": {
+            "area_km2": 1650.0,
+            "grid_ef_g_kwh": 198.0,
+            "scope1_gwp100_tg": -2.304,
+            "scope2_fossil_co2_tg": 0.223,
+            "net_gwp20_tg": -6.587,
+            "net_gwp100_tg": -2.081,
+            "net_gtp100_tg": -0.184,
+            "gwp100_erosion_pct": 9.7,
+            "gtp100_backfire": false,
+            "gwp100_backfire": false
+          }
+        }
+      },
+      "SSP3-7.0": {
+        "wpv_engineering_params": {
+          "gcr": 0.5,
+          "pr": 0.8,
+          "module_eta": 0.18,
+          "coverage_frac": 0.2
+        },
+        "wpv_coverage_frac": 0.2,
+        "wpv_mean_water_cooling_c": -1.383,
+        "wpv_cooling_additional_ch4_cut_pct": 18.71,
+        "wpv_evap_cut_pct": 18.5,
+        "wpv_inland_freshwater_blue_water_saved_km3_yr": 22.27,
+        "wpv_inland_blue_water_offset_of_net_depletion_pct": 45.8,
+        "wpv_marine_evap_salinity_stabilization_km3_yr": 10.66,
+        "aeration_electricity_demand_twh_yr": 174.82,
+        "tier1_micro_wpv_min_coverage_pct": {
+          "global_fleet_aeration_self_sufficiency_pct": 0.86,
+          "under_aerated_65pct_fleet_self_sufficiency_pct": 1.32,
+          "single_freshwater_pond_self_sufficiency_pct": 0.86,
+          "single_marine_shrimp_pond_self_sufficiency_pct": 2.3,
+          "cell_p10_to_p90_pct": [
+            0.49,
+            0.93
+          ]
+        },
+        "wpv_technical_ceiling_generation_twh_yr": 4071.5,
+        "wpv_50pct_contiguous_deployable_twh_yr": 2035.7,
+        "wpv_surplus_clean_electricity_twh_yr": 3896.6,
+        "wpv_surplus_grid_displacement_cobenefit_tg_co2_yr": 1736.7,
+        "scope3_feed_baseline_tg_co2eq_yr": 256.28,
+        "scope3_feed_fcr_opt_tg_co2eq_yr": 210.15,
+        "grid_trap_diagnostics": {
+          "total_pond_area_km2": 167279.9,
+          "trapped_gwp20_win_gwp100_backfire_km2": 25020.4,
+          "trapped_gwp20_win_gwp100_backfire_pct": 15.0,
+          "trapped_gwp20_win_gtp100_backfire_km2": 127189.6,
+          "trapped_gwp20_win_gtp100_backfire_pct": 76.0,
+          "any_gwp100_backfire_pct": 28.4,
+          "any_gtp100_backfire_pct": 89.5
+        },
+        "grid_aeration_by_metric": {
+          "gwp20": {
+            "scope1_delta_tg": -442.67,
+            "scope2_fossil_co2_tg": 76.53,
+            "net_scope12_delta_tg": -366.15,
+            "erosion_by_grid_pct": 17.3,
+            "net_scope12_reduction_pct": 20.5
+          },
+          "gwp100": {
+            "scope1_delta_tg": -149.0,
+            "scope2_fossil_co2_tg": 76.53,
+            "net_scope12_delta_tg": -72.47,
+            "erosion_by_grid_pct": 51.4,
+            "net_scope12_reduction_pct": 10.54
+          },
+          "gtp100": {
+            "scope1_delta_tg": -25.43,
+            "scope2_fossil_co2_tg": 76.53,
+            "net_scope12_delta_tg": 51.09,
+            "erosion_by_grid_pct": 300.9,
+            "net_scope12_reduction_pct": -23.63
+          }
+        },
+        "tier1_micro_wpv_aeration_by_metric": {
+          "gwp20": {
+            "scope1_total_tg": 1343.62,
+            "scope2_fossil_co2_tg": 0.0,
+            "net_scope12_delta_tg": -442.67,
+            "net_scope12_reduction_pct": 24.78
+          },
+          "gwp100": {
+            "scope1_total_tg": 538.8,
+            "scope2_fossil_co2_tg": 0.0,
+            "net_scope12_delta_tg": -149.0,
+            "net_scope12_reduction_pct": 21.66
+          },
+          "gtp100": {
+            "scope1_total_tg": 190.76,
+            "scope2_fossil_co2_tg": 0.0,
+            "net_scope12_delta_tg": -25.43,
+            "net_scope12_reduction_pct": 11.76
+          }
+        },
+        "wpv_aeration_by_metric": {
+          "gwp20": {
+            "scope1_total_tg": 1104.35,
+            "scope2_fossil_co2_tg": 0.0,
+            "net_scope12_delta_tg": -681.94,
+            "net_scope12_reduction_pct": 38.18,
+            "surplus_grid_cobenefit_excluded_from_ledger_tg": 1736.7
+          },
+          "gwp100": {
+            "scope1_total_tg": 450.14,
+            "scope2_fossil_co2_tg": 0.0,
+            "net_scope12_delta_tg": -237.66,
+            "net_scope12_reduction_pct": 34.55,
+            "surplus_grid_cobenefit_excluded_from_ledger_tg": 1736.7
+          },
+          "gtp100": {
+            "scope1_total_tg": 166.24,
+            "scope2_fossil_co2_tg": 0.0,
+            "net_scope12_delta_tg": -49.95,
+            "net_scope12_reduction_pct": 23.1,
+            "surplus_grid_cobenefit_excluded_from_ledger_tg": 1736.7
+          }
+        },
+        "full_integrated_package_by_metric": {
+          "gwp20": {
+            "scope1_total_tg": 741.0,
+            "scope2_total_tg": 0.0,
+            "scope3_feed_tg": 210.15,
+            "scope123_total_tg": 951.15,
+            "unmitigated_scope123_tg": 2042.57,
+            "net_scope123_delta_tg": -1091.42,
+            "net_scope123_reduction_pct": 53.43
+          },
+          "gwp100": {
+            "scope1_total_tg": 304.74,
+            "scope2_total_tg": 0.0,
+            "scope3_feed_tg": 210.15,
+            "scope123_total_tg": 514.89,
+            "unmitigated_scope123_tg": 944.08,
+            "net_scope123_delta_tg": -429.19,
+            "net_scope123_reduction_pct": 45.46
+          },
+          "gtp100": {
+            "scope1_total_tg": 115.38,
+            "scope2_total_tg": 0.0,
+            "scope3_feed_tg": 210.15,
+            "scope123_total_tg": 325.53,
+            "unmitigated_scope123_tg": 472.47,
+            "net_scope123_delta_tg": -146.94,
+            "net_scope123_reduction_pct": 31.1
+          }
+        },
+        "country_grid_trap_table": {
+          "China": {
+            "area_km2": 51467.3,
+            "grid_ef_g_kwh": 467.5,
+            "scope1_gwp100_tg": -36.359,
+            "scope2_fossil_co2_tg": 22.032,
+            "net_gwp20_tg": -87.485,
+            "net_gwp100_tg": -14.326,
+            "net_gtp100_tg": 16.409,
+            "gwp100_erosion_pct": 60.6,
+            "gtp100_backfire": true,
+            "gwp100_backfire": false
+          },
+          "India": {
+            "area_km2": 21460.7,
+            "grid_ef_g_kwh": 590.8,
+            "scope1_gwp100_tg": -27.587,
+            "scope2_fossil_co2_tg": 11.221,
+            "net_gwp20_tg": -70.263,
+            "net_gwp100_tg": -16.366,
+            "net_gtp100_tg": 6.326,
+            "gwp100_erosion_pct": 40.7,
+            "gtp100_backfire": true,
+            "gwp100_backfire": false
+          },
+          "Indonesia": {
+            "area_km2": 11760.9,
+            "grid_ef_g_kwh": 556.8,
+            "scope1_gwp100_tg": -10.062,
+            "scope2_fossil_co2_tg": 8.042,
+            "net_gwp20_tg": -21.697,
+            "net_gwp100_tg": -2.02,
+            "net_gtp100_tg": 6.264,
+            "gwp100_erosion_pct": 79.9,
+            "gtp100_backfire": true,
+            "gwp100_backfire": false
+          },
+          "Bangladesh": {
+            "area_km2": 9479.7,
+            "grid_ef_g_kwh": 535.5,
+            "scope1_gwp100_tg": -12.282,
+            "scope2_fossil_co2_tg": 4.36,
+            "net_gwp20_tg": -31.925,
+            "net_gwp100_tg": -7.922,
+            "net_gtp100_tg": 2.183,
+            "gwp100_erosion_pct": 35.5,
+            "gtp100_backfire": true,
+            "gwp100_backfire": false
+          },
+          "Vietnam": {
+            "area_km2": 13124.1,
+            "grid_ef_g_kwh": 357.0,
+            "scope1_gwp100_tg": -12.949,
+            "scope2_fossil_co2_tg": 5.166,
+            "net_gwp20_tg": -33.106,
+            "net_gwp100_tg": -7.784,
+            "net_gtp100_tg": 2.876,
+            "gwp100_erosion_pct": 39.9,
+            "gtp100_backfire": true,
+            "gwp100_backfire": false
+          },
+          "Egypt": {
+            "area_km2": 3227.8,
+            "grid_ef_g_kwh": 416.5,
+            "scope1_gwp100_tg": -3.915,
+            "scope2_fossil_co2_tg": 1.385,
+            "net_gwp20_tg": -10.168,
+            "net_gwp100_tg": -2.529,
+            "net_gtp100_tg": 0.688,
+            "gwp100_erosion_pct": 35.4,
+            "gtp100_backfire": true,
+            "gwp100_backfire": false
+          },
+          "Thailand": {
+            "area_km2": 3930.9,
+            "grid_ef_g_kwh": 391.0,
+            "scope1_gwp100_tg": -4.456,
+            "scope2_fossil_co2_tg": 1.636,
+            "net_gwp20_tg": -11.522,
+            "net_gwp100_tg": -2.82,
+            "net_gtp100_tg": 0.844,
+            "gwp100_erosion_pct": 36.7,
+            "gtp100_backfire": true,
+            "gwp100_backfire": false
+          },
+          "Myanmar": {
+            "area_km2": 4434.2,
+            "grid_ef_g_kwh": 297.5,
+            "scope1_gwp100_tg": -5.391,
+            "scope2_fossil_co2_tg": 1.274,
+            "net_gwp20_tg": -14.648,
+            "net_gwp100_tg": -4.117,
+            "net_gtp100_tg": 0.317,
+            "gwp100_erosion_pct": 23.6,
+            "gtp100_backfire": true,
+            "gwp100_backfire": false
+          },
+          "Brazil": {
+            "area_km2": 2758.7,
+            "grid_ef_g_kwh": 76.5,
+            "scope1_gwp100_tg": -4.195,
+            "scope2_fossil_co2_tg": 0.175,
+            "net_gwp20_tg": -12.208,
+            "net_gwp100_tg": -4.02,
+            "net_gtp100_tg": -0.573,
+            "gwp100_erosion_pct": 4.2,
+            "gtp100_backfire": false,
+            "gwp100_backfire": false
+          },
+          "USA": {
+            "area_km2": 1745.5,
+            "grid_ef_g_kwh": 323.0,
+            "scope1_gwp100_tg": -1.478,
+            "scope2_fossil_co2_tg": 0.401,
+            "net_gwp20_tg": -4.056,
+            "net_gwp100_tg": -1.077,
+            "net_gtp100_tg": 0.174,
+            "gwp100_erosion_pct": 27.1,
+            "gtp100_backfire": true,
+            "gwp100_backfire": false
+          },
+          "Nigeria": {
+            "area_km2": 1980.0,
+            "grid_ef_g_kwh": 374.0,
+            "scope1_gwp100_tg": -3.196,
+            "scope2_fossil_co2_tg": 0.505,
+            "net_gwp20_tg": -8.927,
+            "net_gwp100_tg": -2.69,
+            "net_gtp100_tg": -0.064,
+            "gwp100_erosion_pct": 15.8,
+            "gtp100_backfire": false,
+            "gwp100_backfire": false
+          }
+        }
+      },
+      "SSP5-8.5": {
+        "wpv_engineering_params": {
+          "gcr": 0.5,
+          "pr": 0.8,
+          "module_eta": 0.18,
+          "coverage_frac": 0.2
+        },
+        "wpv_coverage_frac": 0.2,
+        "wpv_mean_water_cooling_c": -1.382,
+        "wpv_cooling_additional_ch4_cut_pct": 18.82,
+        "wpv_evap_cut_pct": 18.5,
+        "wpv_inland_freshwater_blue_water_saved_km3_yr": 22.27,
+        "wpv_inland_blue_water_offset_of_net_depletion_pct": 45.8,
+        "wpv_marine_evap_salinity_stabilization_km3_yr": 10.66,
+        "aeration_electricity_demand_twh_yr": 161.33,
+        "tier1_micro_wpv_min_coverage_pct": {
+          "global_fleet_aeration_self_sufficiency_pct": 0.86,
+          "under_aerated_65pct_fleet_self_sufficiency_pct": 1.32,
+          "single_freshwater_pond_self_sufficiency_pct": 0.86,
+          "single_marine_shrimp_pond_self_sufficiency_pct": 2.3,
+          "cell_p10_to_p90_pct": [
+            0.49,
+            0.93
+          ]
+        },
+        "wpv_technical_ceiling_generation_twh_yr": 3757.1,
+        "wpv_50pct_contiguous_deployable_twh_yr": 1878.5,
+        "wpv_surplus_clean_electricity_twh_yr": 3595.7,
+        "wpv_surplus_grid_displacement_cobenefit_tg_co2_yr": 1413.9,
+        "scope3_feed_baseline_tg_co2eq_yr": 236.79,
+        "scope3_feed_fcr_opt_tg_co2eq_yr": 194.17,
+        "grid_trap_diagnostics": {
+          "total_pond_area_km2": 154525.4,
+          "trapped_gwp20_win_gwp100_backfire_km2": 23322.5,
+          "trapped_gwp20_win_gwp100_backfire_pct": 15.1,
+          "trapped_gwp20_win_gtp100_backfire_km2": 112041.3,
+          "trapped_gwp20_win_gtp100_backfire_pct": 72.5,
+          "any_gwp100_backfire_pct": 24.7,
+          "any_gtp100_backfire_pct": 82.2
+        },
+        "grid_aeration_by_metric": {
+          "gwp20": {
+            "scope1_delta_tg": -475.78,
+            "scope2_fossil_co2_tg": 62.31,
+            "net_scope12_delta_tg": -413.47,
+            "erosion_by_grid_pct": 13.1,
+            "net_scope12_reduction_pct": 21.65
+          },
+          "gwp100": {
+            "scope1_delta_tg": -160.39,
+            "scope2_fossil_co2_tg": 62.31,
+            "net_scope12_delta_tg": -98.08,
+            "erosion_by_grid_pct": 38.9,
+            "net_scope12_reduction_pct": 13.43
+          },
+          "gtp100": {
+            "scope1_delta_tg": -27.65,
+            "scope2_fossil_co2_tg": 62.31,
+            "net_scope12_delta_tg": 34.66,
+            "erosion_by_grid_pct": 225.4,
+            "net_scope12_reduction_pct": -15.44
+          }
+        },
+        "tier1_micro_wpv_aeration_by_metric": {
+          "gwp20": {
+            "scope1_total_tg": 1434.28,
+            "scope2_fossil_co2_tg": 0.0,
+            "net_scope12_delta_tg": -475.79,
+            "net_scope12_reduction_pct": 24.91
+          },
+          "gwp100": {
+            "scope1_total_tg": 569.94,
+            "scope2_fossil_co2_tg": 0.0,
+            "net_scope12_delta_tg": -160.38,
+            "net_scope12_reduction_pct": 21.96
+          },
+          "gtp100": {
+            "scope1_total_tg": 196.92,
+            "scope2_fossil_co2_tg": 0.0,
+            "net_scope12_delta_tg": -27.65,
+            "net_scope12_reduction_pct": 12.31
+          }
+        },
+        "wpv_aeration_by_metric": {
+          "gwp20": {
+            "scope1_total_tg": 1176.62,
+            "scope2_fossil_co2_tg": 0.0,
+            "net_scope12_delta_tg": -733.45,
+            "net_scope12_reduction_pct": 38.4,
+            "surplus_grid_cobenefit_excluded_from_ledger_tg": 1413.9
+          },
+          "gwp100": {
+            "scope1_total_tg": 474.91,
+            "scope2_fossil_co2_tg": 0.0,
+            "net_scope12_delta_tg": -255.41,
+            "net_scope12_reduction_pct": 34.97,
+            "surplus_grid_cobenefit_excluded_from_ledger_tg": 1413.9
+          },
+          "gtp100": {
+            "scope1_total_tg": 171.1,
+            "scope2_fossil_co2_tg": 0.0,
+            "net_scope12_delta_tg": -53.47,
+            "net_scope12_reduction_pct": 23.81,
+            "surplus_grid_cobenefit_excluded_from_ledger_tg": 1413.9
+          }
+        },
+        "full_integrated_package_by_metric": {
+          "gwp20": {
+            "scope1_total_tg": 789.26,
+            "scope2_total_tg": 0.0,
+            "scope3_feed_tg": 194.17,
+            "scope123_total_tg": 983.43,
+            "unmitigated_scope123_tg": 2146.86,
+            "net_scope123_delta_tg": -1163.43,
+            "net_scope123_reduction_pct": 54.19
+          },
+          "gwp100": {
+            "scope1_total_tg": 321.32,
+            "scope2_total_tg": 0.0,
+            "scope3_feed_tg": 194.17,
+            "scope123_total_tg": 515.49,
+            "unmitigated_scope123_tg": 967.11,
+            "net_scope123_delta_tg": -451.62,
+            "net_scope123_reduction_pct": 46.7
+          },
+          "gtp100": {
+            "scope1_total_tg": 118.69,
+            "scope2_total_tg": 0.0,
+            "scope3_feed_tg": 194.17,
+            "scope123_total_tg": 312.86,
+            "unmitigated_scope123_tg": 461.36,
+            "net_scope123_delta_tg": -148.5,
+            "net_scope123_reduction_pct": 32.19
+          }
+        },
+        "country_grid_trap_table": {
+          "China": {
+            "area_km2": 48090.2,
+            "grid_ef_g_kwh": 412.5,
+            "scope1_gwp100_tg": -40.912,
+            "scope2_fossil_co2_tg": 18.142,
+            "net_gwp20_tg": -104.716,
+            "net_gwp100_tg": -22.77,
+            "net_gtp100_tg": 11.673,
+            "gwp100_erosion_pct": 44.3,
+            "gtp100_backfire": true,
+            "gwp100_backfire": false
+          },
+          "India": {
+            "area_km2": 19672.4,
+            "grid_ef_g_kwh": 521.2,
+            "scope1_gwp100_tg": -29.592,
+            "scope2_fossil_co2_tg": 9.076,
+            "net_gwp20_tg": -78.217,
+            "net_gwp100_tg": -20.516,
+            "net_gtp100_tg": 3.782,
+            "gwp100_erosion_pct": 30.7,
+            "gtp100_backfire": true,
+            "gwp100_backfire": false
+          },
+          "Indonesia": {
+            "area_km2": 10782.0,
+            "grid_ef_g_kwh": 491.2,
+            "scope1_gwp100_tg": -10.285,
+            "scope2_fossil_co2_tg": 6.506,
+            "net_gwp20_tg": -23.863,
+            "net_gwp100_tg": -3.779,
+            "net_gtp100_tg": 4.677,
+            "gwp100_erosion_pct": 63.3,
+            "gtp100_backfire": true,
+            "gwp100_backfire": false
+          },
+          "Bangladesh": {
+            "area_km2": 8689.7,
+            "grid_ef_g_kwh": 472.5,
+            "scope1_gwp100_tg": -13.306,
+            "scope2_fossil_co2_tg": 3.526,
+            "net_gwp20_tg": -35.729,
+            "net_gwp100_tg": -9.78,
+            "net_gtp100_tg": 1.148,
+            "gwp100_erosion_pct": 26.5,
+            "gtp100_backfire": true,
+            "gwp100_backfire": false
+          },
+          "Vietnam": {
+            "area_km2": 12030.6,
+            "grid_ef_g_kwh": 315.0,
+            "scope1_gwp100_tg": -13.252,
+            "scope2_fossil_co2_tg": 4.178,
+            "net_gwp20_tg": -34.951,
+            "net_gwp100_tg": -9.074,
+            "net_gtp100_tg": 1.821,
+            "gwp100_erosion_pct": 31.5,
+            "gtp100_backfire": true,
+            "gwp100_backfire": false
+          },
+          "Egypt": {
+            "area_km2": 2960.4,
+            "grid_ef_g_kwh": 367.5,
+            "scope1_gwp100_tg": -4.218,
+            "scope2_fossil_co2_tg": 1.121,
+            "net_gwp20_tg": -11.311,
+            "net_gwp100_tg": -3.097,
+            "net_gtp100_tg": 0.363,
+            "gwp100_erosion_pct": 26.6,
+            "gtp100_backfire": true,
+            "gwp100_backfire": false
+          },
+          "Thailand": {
+            "area_km2": 3603.3,
+            "grid_ef_g_kwh": 345.0,
+            "scope1_gwp100_tg": -4.655,
+            "scope2_fossil_co2_tg": 1.324,
+            "net_gwp20_tg": -12.407,
+            "net_gwp100_tg": -3.332,
+            "net_gtp100_tg": 0.49,
+            "gwp100_erosion_pct": 28.4,
+            "gtp100_backfire": true,
+            "gwp100_backfire": false
+          },
+          "Myanmar": {
+            "area_km2": 4064.8,
+            "grid_ef_g_kwh": 262.5,
+            "scope1_gwp100_tg": -5.698,
+            "scope2_fossil_co2_tg": 1.031,
+            "net_gwp20_tg": -15.778,
+            "net_gwp100_tg": -4.668,
+            "net_gtp100_tg": 0.011,
+            "gwp100_erosion_pct": 18.1,
+            "gtp100_backfire": true,
+            "gwp100_backfire": false
+          },
+          "Brazil": {
+            "area_km2": 2531.2,
+            "grid_ef_g_kwh": 67.5,
+            "scope1_gwp100_tg": -4.507,
+            "scope2_fossil_co2_tg": 0.142,
+            "net_gwp20_tg": -13.144,
+            "net_gwp100_tg": -4.365,
+            "net_gtp100_tg": -0.668,
+            "gwp100_erosion_pct": 3.1,
+            "gtp100_backfire": false,
+            "gwp100_backfire": false
+          },
+          "USA": {
+            "area_km2": 1633.5,
+            "grid_ef_g_kwh": 285.0,
+            "scope1_gwp100_tg": -1.634,
+            "scope2_fossil_co2_tg": 0.331,
+            "net_gwp20_tg": -4.581,
+            "net_gwp100_tg": -1.303,
+            "net_gtp100_tg": 0.075,
+            "gwp100_erosion_pct": 20.3,
+            "gtp100_backfire": true,
+            "gwp100_backfire": false
+          },
+          "Nigeria": {
+            "area_km2": 1815.0,
+            "grid_ef_g_kwh": 330.0,
+            "scope1_gwp100_tg": -3.389,
+            "scope2_fossil_co2_tg": 0.409,
+            "net_gwp20_tg": -9.582,
+            "net_gwp100_tg": -2.98,
+            "net_gtp100_tg": -0.2,
+            "gwp100_erosion_pct": 12.1,
+            "gtp100_backfire": false,
+            "gwp100_backfire": false
+          }
+        }
+      }
+    }
+  },
+  "mechanism_c_blue_water_and_pareto": {
+    "gross_open_water_evap_fresh_km3_yr": 120.38,
+    "gross_open_water_evap_marine_km3_yr": 57.61,
+    "gross_open_water_evap_total_km3_yr": 177.99,
+    "net_blue_water_depletion_baseline_km3_yr": 48.65,
+    "net_blue_water_depletion_ssp585_km3_yr": 59.98,
+    "blue_water_warming_amplification_pct": 23.3,
+    "mean_gross_evap_fresh_mm_yr": 1744.3,
+    "mean_net_blue_evap_fresh_mm_yr": 704.9,
+    "protein_production_baseline_mt_yr": 6.06,
+    "water_footprint_fresh_gross_m3_kg_protein": 25.65,
+    "water_footprint_fresh_net_m3_kg_protein": 10.37,
+    "water_footprint_global_net_m3_kg_protein": 8.03,
+    "ch4_intensity_fresh_kg_per_kg_protein": 1.532,
+    "ch4_intensity_marine_kg_per_kg_protein": 0.209,
+    "fresh_to_marine_ch4_per_protein_ratio": 7.3,
+    "pareto_expansion_target_mt_protein_yr": 2.73,
+    "pareto_bau_new_ch4_tg_yr": 3.391,
+    "pareto_bau_new_blue_water_km3_yr": 19.73,
+    "pareto_zero_mangrove_cap_km2": 22000.0,
+    "pareto_pure_inland_wpv": {
+      "ch4_tg_yr": 1.5499,
+      "blue_water_km3_yr": 8.223
+    },
+    "pareto_knee_optimal": {
+      "step": 39,
+      "restructuring_frac": 1.0,
+      "ch4_tg_yr": 1.3097,
+      "blue_water_km3_yr": 6.373,
+      "ch4_reduction_vs_bau_pct": 61.4,
+      "water_reduction_vs_bau_pct": 67.7,
+      "coastal_imta_share_pct": 41.9,
+      "wpv_inland_share_pct": 58.1,
+      "mangrove_loss_ha": 0.0
+    },
+    "pareto_frontier_points": [
+      {
+        "step": 0,
+        "restructuring_frac": 0.0,
+        "ch4_tg_yr": 3.3907,
+        "blue_water_km3_yr": 19.728,
+        "ch4_reduction_vs_bau_pct": 0.0,
+        "water_reduction_vs_bau_pct": 0.0,
+        "coastal_imta_share_pct": 25.0,
+        "wpv_inland_share_pct": 0.0,
+        "mangrove_loss_ha": 0.0
+      },
+      {
+        "step": 1,
+        "restructuring_frac": 0.0256,
+        "ch4_tg_yr": 3.2456,
+        "blue_water_km3_yr": 19.185,
+        "ch4_reduction_vs_bau_pct": 4.3,
+        "water_reduction_vs_bau_pct": 2.8,
+        "coastal_imta_share_pct": 25.2,
+        "wpv_inland_share_pct": 6.1,
+        "mangrove_loss_ha": 0.0
+      },
+      {
+        "step": 2,
+        "restructuring_frac": 0.0513,
+        "ch4_tg_yr": 3.1429,
+        "blue_water_km3_yr": 18.688,
+        "ch4_reduction_vs_bau_pct": 7.3,
+        "water_reduction_vs_bau_pct": 5.3,
+        "coastal_imta_share_pct": 25.6,
+        "wpv_inland_share_pct": 10.0,
+        "mangrove_loss_ha": 0.0
+      },
+      {
+        "step": 3,
+        "restructuring_frac": 0.0769,
+        "ch4_tg_yr": 3.0504,
+        "blue_water_km3_yr": 18.2,
+        "ch4_reduction_vs_bau_pct": 10.0,
+        "water_reduction_vs_bau_pct": 7.7,
+        "coastal_imta_share_pct": 25.9,
+        "wpv_inland_share_pct": 13.4,
+        "mangrove_loss_ha": 0.0
+      },
+      {
+        "step": 4,
+        "restructuring_frac": 0.1026,
+        "ch4_tg_yr": 2.9638,
+        "blue_water_km3_yr": 17.719,
+        "ch4_reduction_vs_bau_pct": 12.6,
+        "water_reduction_vs_bau_pct": 10.2,
+        "coastal_imta_share_pct": 26.2,
+        "wpv_inland_share_pct": 16.5,
+        "mangrove_loss_ha": 0.0
+      },
+      {
+        "step": 5,
+        "restructuring_frac": 0.1282,
+        "ch4_tg_yr": 2.881,
+        "blue_water_km3_yr": 17.24,
+        "ch4_reduction_vs_bau_pct": 15.0,
+        "water_reduction_vs_bau_pct": 12.6,
+        "coastal_imta_share_pct": 26.6,
+        "wpv_inland_share_pct": 19.4,
+        "mangrove_loss_ha": 0.0
+      },
+      {
+        "step": 6,
+        "restructuring_frac": 0.1538,
+        "ch4_tg_yr": 2.8011,
+        "blue_water_km3_yr": 16.765,
+        "ch4_reduction_vs_bau_pct": 17.4,
+        "water_reduction_vs_bau_pct": 15.0,
+        "coastal_imta_share_pct": 27.0,
+        "wpv_inland_share_pct": 22.1,
+        "mangrove_loss_ha": 0.0
+      },
+      {
+        "step": 7,
+        "restructuring_frac": 0.1795,
+        "ch4_tg_yr": 2.7234,
+        "blue_water_km3_yr": 16.291,
+        "ch4_reduction_vs_bau_pct": 19.7,
+        "water_reduction_vs_bau_pct": 17.4,
+        "coastal_imta_share_pct": 27.3,
+        "wpv_inland_share_pct": 24.7,
+        "mangrove_loss_ha": 0.0
+      },
+      {
+        "step": 8,
+        "restructuring_frac": 0.2051,
+        "ch4_tg_yr": 2.6476,
+        "blue_water_km3_yr": 15.818,
+        "ch4_reduction_vs_bau_pct": 21.9,
+        "water_reduction_vs_bau_pct": 19.8,
+        "coastal_imta_share_pct": 27.7,
+        "wpv_inland_share_pct": 27.2,
+        "mangrove_loss_ha": 0.0
+      },
+      {
+        "step": 9,
+        "restructuring_frac": 0.2308,
+        "ch4_tg_yr": 2.5733,
+        "blue_water_km3_yr": 15.346,
+        "ch4_reduction_vs_bau_pct": 24.1,
+        "water_reduction_vs_bau_pct": 22.2,
+        "coastal_imta_share_pct": 28.1,
+        "wpv_inland_share_pct": 29.6,
+        "mangrove_loss_ha": 0.0
+      },
+      {
+        "step": 10,
+        "restructuring_frac": 0.2564,
+        "ch4_tg_yr": 2.5002,
+        "blue_water_km3_yr": 14.876,
+        "ch4_reduction_vs_bau_pct": 26.3,
+        "water_reduction_vs_bau_pct": 24.6,
+        "coastal_imta_share_pct": 28.5,
+        "wpv_inland_share_pct": 31.9,
+        "mangrove_loss_ha": 0.0
+      },
+      {
+        "step": 11,
+        "restructuring_frac": 0.2821,
+        "ch4_tg_yr": 2.4283,
+        "blue_water_km3_yr": 14.406,
+        "ch4_reduction_vs_bau_pct": 28.4,
+        "water_reduction_vs_bau_pct": 27.0,
+        "coastal_imta_share_pct": 28.9,
+        "wpv_inland_share_pct": 34.2,
+        "mangrove_loss_ha": 0.0
+      },
+      {
+        "step": 12,
+        "restructuring_frac": 0.3077,
+        "ch4_tg_yr": 2.3574,
+        "blue_water_km3_yr": 13.937,
+        "ch4_reduction_vs_bau_pct": 30.5,
+        "water_reduction_vs_bau_pct": 29.4,
+        "coastal_imta_share_pct": 29.4,
+        "wpv_inland_share_pct": 36.4,
+        "mangrove_loss_ha": 0.0
+      },
+      {
+        "step": 13,
+        "restructuring_frac": 0.3333,
+        "ch4_tg_yr": 2.2873,
+        "blue_water_km3_yr": 13.469,
+        "ch4_reduction_vs_bau_pct": 32.5,
+        "water_reduction_vs_bau_pct": 31.7,
+        "coastal_imta_share_pct": 29.8,
+        "wpv_inland_share_pct": 38.5,
+        "mangrove_loss_ha": 0.0
+      },
+      {
+        "step": 14,
+        "restructuring_frac": 0.359,
+        "ch4_tg_yr": 2.2181,
+        "blue_water_km3_yr": 13.001,
+        "ch4_reduction_vs_bau_pct": 34.6,
+        "water_reduction_vs_bau_pct": 34.1,
+        "coastal_imta_share_pct": 30.2,
+        "wpv_inland_share_pct": 40.7,
+        "mangrove_loss_ha": 0.0
+      },
+      {
+        "step": 15,
+        "restructuring_frac": 0.3846,
+        "ch4_tg_yr": 2.1495,
+        "blue_water_km3_yr": 12.533,
+        "ch4_reduction_vs_bau_pct": 36.6,
+        "water_reduction_vs_bau_pct": 36.5,
+        "coastal_imta_share_pct": 30.6,
+        "wpv_inland_share_pct": 42.7,
+        "mangrove_loss_ha": 0.0
+      },
+      {
+        "step": 16,
+        "restructuring_frac": 0.4103,
+        "ch4_tg_yr": 2.0816,
+        "blue_water_km3_yr": 12.066,
+        "ch4_reduction_vs_bau_pct": 38.6,
+        "water_reduction_vs_bau_pct": 38.8,
+        "coastal_imta_share_pct": 31.1,
+        "wpv_inland_share_pct": 44.8,
+        "mangrove_loss_ha": 0.0
+      },
+      {
+        "step": 17,
+        "restructuring_frac": 0.4359,
+        "ch4_tg_yr": 2.0142,
+        "blue_water_km3_yr": 11.599,
+        "ch4_reduction_vs_bau_pct": 40.6,
+        "water_reduction_vs_bau_pct": 41.2,
+        "coastal_imta_share_pct": 31.5,
+        "wpv_inland_share_pct": 46.7,
+        "mangrove_loss_ha": 0.0
+      },
+      {
+        "step": 18,
+        "restructuring_frac": 0.4615,
+        "ch4_tg_yr": 1.9474,
+        "blue_water_km3_yr": 11.132,
+        "ch4_reduction_vs_bau_pct": 42.6,
+        "water_reduction_vs_bau_pct": 43.6,
+        "coastal_imta_share_pct": 31.9,
+        "wpv_inland_share_pct": 48.7,
+        "mangrove_loss_ha": 0.0
+      },
+      {
+        "step": 19,
+        "restructuring_frac": 0.4872,
+        "ch4_tg_yr": 1.8811,
+        "blue_water_km3_yr": 10.666,
+        "ch4_reduction_vs_bau_pct": 44.5,
+        "water_reduction_vs_bau_pct": 45.9,
+        "coastal_imta_share_pct": 32.4,
+        "wpv_inland_share_pct": 50.6,
+        "mangrove_loss_ha": 0.0
+      },
+      {
+        "step": 20,
+        "restructuring_frac": 0.5128,
+        "ch4_tg_yr": 1.8152,
+        "blue_water_km3_yr": 10.2,
+        "ch4_reduction_vs_bau_pct": 46.5,
+        "water_reduction_vs_bau_pct": 48.3,
+        "coastal_imta_share_pct": 32.8,
+        "wpv_inland_share_pct": 52.6,
+        "mangrove_loss_ha": 0.0
+      },
+      {
+        "step": 21,
+        "restructuring_frac": 0.5385,
+        "ch4_tg_yr": 1.7498,
+        "blue_water_km3_yr": 9.734,
+        "ch4_reduction_vs_bau_pct": 48.4,
+        "water_reduction_vs_bau_pct": 50.7,
+        "coastal_imta_share_pct": 33.3,
+        "wpv_inland_share_pct": 54.4,
+        "mangrove_loss_ha": 0.0
+      },
+      {
+        "step": 22,
+        "restructuring_frac": 0.5641,
+        "ch4_tg_yr": 1.6848,
+        "blue_water_km3_yr": 9.268,
+        "ch4_reduction_vs_bau_pct": 50.3,
+        "water_reduction_vs_bau_pct": 53.0,
+        "coastal_imta_share_pct": 33.7,
+        "wpv_inland_share_pct": 56.3,
+        "mangrove_loss_ha": 0.0
+      },
+      {
+        "step": 23,
+        "restructuring_frac": 0.5897,
+        "ch4_tg_yr": 1.6202,
+        "blue_water_km3_yr": 8.803,
+        "ch4_reduction_vs_bau_pct": 52.2,
+        "water_reduction_vs_bau_pct": 55.4,
+        "coastal_imta_share_pct": 34.2,
+        "wpv_inland_share_pct": 58.1,
+        "mangrove_loss_ha": 0.0
+      },
+      {
+        "step": 24,
+        "restructuring_frac": 0.6154,
+        "ch4_tg_yr": 1.5559,
+        "blue_water_km3_yr": 8.337,
+        "ch4_reduction_vs_bau_pct": 54.1,
+        "water_reduction_vs_bau_pct": 57.7,
+        "coastal_imta_share_pct": 34.7,
+        "wpv_inland_share_pct": 59.9,
+        "mangrove_loss_ha": 0.0
+      },
+      {
+        "step": 25,
+        "restructuring_frac": 0.641,
+        "ch4_tg_yr": 1.4919,
+        "blue_water_km3_yr": 7.872,
+        "ch4_reduction_vs_bau_pct": 56.0,
+        "water_reduction_vs_bau_pct": 60.1,
+        "coastal_imta_share_pct": 35.1,
+        "wpv_inland_share_pct": 61.7,
+        "mangrove_loss_ha": 0.0
+      },
+      {
+        "step": 26,
+        "restructuring_frac": 0.6667,
+        "ch4_tg_yr": 1.4331,
+        "blue_water_km3_yr": 7.413,
+        "ch4_reduction_vs_bau_pct": 57.7,
+        "water_reduction_vs_bau_pct": 62.4,
+        "coastal_imta_share_pct": 35.6,
+        "wpv_inland_share_pct": 63.2,
+        "mangrove_loss_ha": 0.0
+      },
+      {
+        "step": 27,
+        "restructuring_frac": 0.6923,
+        "ch4_tg_yr": 1.3925,
+        "blue_water_km3_yr": 7.011,
+        "ch4_reduction_vs_bau_pct": 58.9,
+        "water_reduction_vs_bau_pct": 64.5,
+        "coastal_imta_share_pct": 36.1,
+        "wpv_inland_share_pct": 63.9,
+        "mangrove_loss_ha": 0.0
+      },
+      {
+        "step": 28,
+        "restructuring_frac": 0.7179,
+        "ch4_tg_yr": 1.3858,
+        "blue_water_km3_yr": 6.959,
+        "ch4_reduction_vs_bau_pct": 59.1,
+        "water_reduction_vs_bau_pct": 64.7,
+        "coastal_imta_share_pct": 36.5,
+        "wpv_inland_share_pct": 63.5,
+        "mangrove_loss_ha": 0.0
+      },
+      {
+        "step": 29,
+        "restructuring_frac": 0.7436,
+        "ch4_tg_yr": 1.3791,
+        "blue_water_km3_yr": 6.907,
+        "ch4_reduction_vs_bau_pct": 59.3,
+        "water_reduction_vs_bau_pct": 65.0,
+        "coastal_imta_share_pct": 37.0,
+        "wpv_inland_share_pct": 63.0,
+        "mangrove_loss_ha": 0.0
+      },
+      {
+        "step": 30,
+        "restructuring_frac": 0.7692,
+        "ch4_tg_yr": 1.3723,
+        "blue_water_km3_yr": 6.855,
+        "ch4_reduction_vs_bau_pct": 59.5,
+        "water_reduction_vs_bau_pct": 65.3,
+        "coastal_imta_share_pct": 37.5,
+        "wpv_inland_share_pct": 62.5,
+        "mangrove_loss_ha": 0.0
+      },
+      {
+        "step": 31,
+        "restructuring_frac": 0.7949,
+        "ch4_tg_yr": 1.3655,
+        "blue_water_km3_yr": 6.802,
+        "ch4_reduction_vs_bau_pct": 59.7,
+        "water_reduction_vs_bau_pct": 65.5,
+        "coastal_imta_share_pct": 38.0,
+        "wpv_inland_share_pct": 62.0,
+        "mangrove_loss_ha": 0.0
+      },
+      {
+        "step": 32,
+        "restructuring_frac": 0.8205,
+        "ch4_tg_yr": 1.3586,
+        "blue_water_km3_yr": 6.749,
+        "ch4_reduction_vs_bau_pct": 59.9,
+        "water_reduction_vs_bau_pct": 65.8,
+        "coastal_imta_share_pct": 38.4,
+        "wpv_inland_share_pct": 61.6,
+        "mangrove_loss_ha": 0.0
+      },
+      {
+        "step": 33,
+        "restructuring_frac": 0.8462,
+        "ch4_tg_yr": 1.3517,
+        "blue_water_km3_yr": 6.696,
+        "ch4_reduction_vs_bau_pct": 60.1,
+        "water_reduction_vs_bau_pct": 66.1,
+        "coastal_imta_share_pct": 38.9,
+        "wpv_inland_share_pct": 61.1,
+        "mangrove_loss_ha": 0.0
+      },
+      {
+        "step": 34,
+        "restructuring_frac": 0.8718,
+        "ch4_tg_yr": 1.3448,
+        "blue_water_km3_yr": 6.643,
+        "ch4_reduction_vs_bau_pct": 60.3,
+        "water_reduction_vs_bau_pct": 66.3,
+        "coastal_imta_share_pct": 39.4,
+        "wpv_inland_share_pct": 60.6,
+        "mangrove_loss_ha": 0.0
+      },
+      {
+        "step": 35,
+        "restructuring_frac": 0.8974,
+        "ch4_tg_yr": 1.3378,
+        "blue_water_km3_yr": 6.589,
+        "ch4_reduction_vs_bau_pct": 60.5,
+        "water_reduction_vs_bau_pct": 66.6,
+        "coastal_imta_share_pct": 39.9,
+        "wpv_inland_share_pct": 60.1,
+        "mangrove_loss_ha": 0.0
+      },
+      {
+        "step": 36,
+        "restructuring_frac": 0.9231,
+        "ch4_tg_yr": 1.3309,
+        "blue_water_km3_yr": 6.536,
+        "ch4_reduction_vs_bau_pct": 60.7,
+        "water_reduction_vs_bau_pct": 66.9,
+        "coastal_imta_share_pct": 40.4,
+        "wpv_inland_share_pct": 59.6,
+        "mangrove_loss_ha": 0.0
+      },
+      {
+        "step": 37,
+        "restructuring_frac": 0.9487,
+        "ch4_tg_yr": 1.3238,
+        "blue_water_km3_yr": 6.482,
+        "ch4_reduction_vs_bau_pct": 61.0,
+        "water_reduction_vs_bau_pct": 67.1,
+        "coastal_imta_share_pct": 40.9,
+        "wpv_inland_share_pct": 59.1,
+        "mangrove_loss_ha": 0.0
+      },
+      {
+        "step": 38,
+        "restructuring_frac": 0.9744,
+        "ch4_tg_yr": 1.3168,
+        "blue_water_km3_yr": 6.427,
+        "ch4_reduction_vs_bau_pct": 61.2,
+        "water_reduction_vs_bau_pct": 67.4,
+        "coastal_imta_share_pct": 41.4,
+        "wpv_inland_share_pct": 58.6,
+        "mangrove_loss_ha": 0.0
+      },
+      {
+        "step": 39,
+        "restructuring_frac": 1.0,
+        "ch4_tg_yr": 1.3097,
+        "blue_water_km3_yr": 6.373,
+        "ch4_reduction_vs_bau_pct": 61.4,
+        "water_reduction_vs_bau_pct": 67.7,
+        "coastal_imta_share_pct": 41.9,
+        "wpv_inland_share_pct": 58.1,
+        "mangrove_loss_ha": 0.0
+      }
+    ],
+    "pareto_suboptimal_cloud": [
+      {
+        "ch4_tg_yr": 2.5263,
+        "blue_water_km3_yr": 13.444
+      },
+      {
+        "ch4_tg_yr": 3.4673,
+        "blue_water_km3_yr": 12.124
+      },
+      {
+        "ch4_tg_yr": 3.3419,
+        "blue_water_km3_yr": 19.254
+      },
+      {
+        "ch4_tg_yr": 3.4999,
+        "blue_water_km3_yr": 14.089
+      },
+      {
+        "ch4_tg_yr": 3.6824,
+        "blue_water_km3_yr": 13.491
+      },
+      {
+        "ch4_tg_yr": 2.9741,
+        "blue_water_km3_yr": 12.869
+      },
+      {
+        "ch4_tg_yr": 2.3629,
+        "blue_water_km3_yr": 10.57
+      },
+      {
+        "ch4_tg_yr": 3.6543,
+        "blue_water_km3_yr": 15.43
+      },
+      {
+        "ch4_tg_yr": 3.2425,
+        "blue_water_km3_yr": 16.745
+      },
+      {
+        "ch4_tg_yr": 2.7288,
+        "blue_water_km3_yr": 14.184
+      },
+      {
+        "ch4_tg_yr": 2.9091,
+        "blue_water_km3_yr": 10.381
+      },
+      {
+        "ch4_tg_yr": 3.5444,
+        "blue_water_km3_yr": 17.265
+      },
+      {
+        "ch4_tg_yr": 2.8016,
+        "blue_water_km3_yr": 15.118
+      },
+      {
+        "ch4_tg_yr": 3.4805,
+        "blue_water_km3_yr": 15.361
+      },
+      {
+        "ch4_tg_yr": 3.3703,
+        "blue_water_km3_yr": 18.374
+      },
+      {
+        "ch4_tg_yr": 2.3053,
+        "blue_water_km3_yr": 10.42
+      },
+      {
+        "ch4_tg_yr": 2.2033,
+        "blue_water_km3_yr": 10.55
+      },
+      {
+        "ch4_tg_yr": 2.1624,
+        "blue_water_km3_yr": 10.896
+      },
+      {
+        "ch4_tg_yr": 3.5694,
+        "blue_water_km3_yr": 19.238
+      },
+      {
+        "ch4_tg_yr": 2.6776,
+        "blue_water_km3_yr": 9.935
+      },
+      {
+        "ch4_tg_yr": 3.0736,
+        "blue_water_km3_yr": 13.331
+      },
+      {
+        "ch4_tg_yr": 3.3042,
+        "blue_water_km3_yr": 18.847
+      },
+      {
+        "ch4_tg_yr": 3.0359,
+        "blue_water_km3_yr": 17.663
+      },
+      {
+        "ch4_tg_yr": 4.0341,
+        "blue_water_km3_yr": 17.831
+      },
+      {
+        "ch4_tg_yr": 3.5106,
+        "blue_water_km3_yr": 17.881
+      },
+      {
+        "ch4_tg_yr": 2.5337,
+        "blue_water_km3_yr": 11.443
+      },
+      {
+        "ch4_tg_yr": 2.947,
+        "blue_water_km3_yr": 12.583
+      },
+      {
+        "ch4_tg_yr": 3.0524,
+        "blue_water_km3_yr": 16.464
+      },
+      {
+        "ch4_tg_yr": 3.2787,
+        "blue_water_km3_yr": 17.516
+      },
+      {
+        "ch4_tg_yr": 3.419,
+        "blue_water_km3_yr": 17.03
+      },
+      {
+        "ch4_tg_yr": 2.6653,
+        "blue_water_km3_yr": 14.394
+      },
+      {
+        "ch4_tg_yr": 2.485,
+        "blue_water_km3_yr": 11.383
+      },
+      {
+        "ch4_tg_yr": 2.9475,
+        "blue_water_km3_yr": 14.613
+      },
+      {
+        "ch4_tg_yr": 3.7559,
+        "blue_water_km3_yr": 18.487
+      },
+      {
+        "ch4_tg_yr": 3.4671,
+        "blue_water_km3_yr": 20.159
+      },
+      {
+        "ch4_tg_yr": 3.3354,
+        "blue_water_km3_yr": 18.413
+      },
+      {
+        "ch4_tg_yr": 3.2606,
+        "blue_water_km3_yr": 14.718
+      },
+      {
+        "ch4_tg_yr": 2.9834,
+        "blue_water_km3_yr": 17.236
+      },
+      {
+        "ch4_tg_yr": 2.6918,
+        "blue_water_km3_yr": 13.582
+      },
+      {
+        "ch4_tg_yr": 3.5849,
+        "blue_water_km3_yr": 15.605
+      },
+      {
+        "ch4_tg_yr": 3.319,
+        "blue_water_km3_yr": 14.28
+      },
+      {
+        "ch4_tg_yr": 3.6458,
+        "blue_water_km3_yr": 16.925
+      },
+      {
+        "ch4_tg_yr": 2.5874,
+        "blue_water_km3_yr": 12.048
+      },
+      {
+        "ch4_tg_yr": 3.4281,
+        "blue_water_km3_yr": 16.964
+      },
+      {
+        "ch4_tg_yr": 2.3556,
+        "blue_water_km3_yr": 12.151
+      },
+      {
+        "ch4_tg_yr": 3.8166,
+        "blue_water_km3_yr": 14.747
+      },
+      {
+        "ch4_tg_yr": 3.6838,
+        "blue_water_km3_yr": 15.272
+      },
+      {
+        "ch4_tg_yr": 3.4695,
+        "blue_water_km3_yr": 20.421
+      },
+      {
+        "ch4_tg_yr": 3.7444,
+        "blue_water_km3_yr": 16.656
+      },
+      {
+        "ch4_tg_yr": 3.2984,
+        "blue_water_km3_yr": 14.448
+      },
+      {
+        "ch4_tg_yr": 3.4672,
+        "blue_water_km3_yr": 20.381
+      },
+      {
+        "ch4_tg_yr": 3.4544,
+        "blue_water_km3_yr": 20.056
+      },
+      {
+        "ch4_tg_yr": 3.7569,
+        "blue_water_km3_yr": 18.335
+      },
+      {
+        "ch4_tg_yr": 2.2376,
+        "blue_water_km3_yr": 11.11
+      },
+      {
+        "ch4_tg_yr": 2.9002,
+        "blue_water_km3_yr": 16.634
+      },
+      {
+        "ch4_tg_yr": 2.7785,
+        "blue_water_km3_yr": 15.665
+      },
+      {
+        "ch4_tg_yr": 2.4375,
+        "blue_water_km3_yr": 11.462
+      },
+      {
+        "ch4_tg_yr": 3.5905,
+        "blue_water_km3_yr": 19.279
+      },
+      {
+        "ch4_tg_yr": 3.0621,
+        "blue_water_km3_yr": 11.857
+      },
+      {
+        "ch4_tg_yr": 2.769,
+        "blue_water_km3_yr": 10.798
+      },
+      {
+        "ch4_tg_yr": 2.9246,
+        "blue_water_km3_yr": 13.16
+      },
+      {
+        "ch4_tg_yr": 2.6936,
+        "blue_water_km3_yr": 12.729
+      },
+      {
+        "ch4_tg_yr": 2.9015,
+        "blue_water_km3_yr": 15.274
+      },
+      {
+        "ch4_tg_yr": 3.0202,
+        "blue_water_km3_yr": 17.4
+      },
+      {
+        "ch4_tg_yr": 3.1715,
+        "blue_water_km3_yr": 16.193
+      },
+      {
+        "ch4_tg_yr": 3.1084,
+        "blue_water_km3_yr": 13.314
+      },
+      {
+        "ch4_tg_yr": 2.2992,
+        "blue_water_km3_yr": 12.512
+      },
+      {
+        "ch4_tg_yr": 3.6315,
+        "blue_water_km3_yr": 19.983
+      },
+      {
+        "ch4_tg_yr": 2.466,
+        "blue_water_km3_yr": 10.717
+      },
+      {
+        "ch4_tg_yr": 2.2391,
+        "blue_water_km3_yr": 11.758
+      },
+      {
+        "ch4_tg_yr": 2.7897,
+        "blue_water_km3_yr": 15.89
+      },
+      {
+        "ch4_tg_yr": 2.4419,
+        "blue_water_km3_yr": 9.175
+      },
+      {
+        "ch4_tg_yr": 3.8006,
+        "blue_water_km3_yr": 16.265
+      },
+      {
+        "ch4_tg_yr": 3.2586,
+        "blue_water_km3_yr": 17.574
+      },
+      {
+        "ch4_tg_yr": 3.738,
+        "blue_water_km3_yr": 14.396
+      },
+      {
+        "ch4_tg_yr": 3.2185,
+        "blue_water_km3_yr": 18.019
+      },
+      {
+        "ch4_tg_yr": 3.54,
+        "blue_water_km3_yr": 13.421
+      },
+      {
+        "ch4_tg_yr": 3.3066,
+        "blue_water_km3_yr": 19.121
+      },
+      {
+        "ch4_tg_yr": 3.0638,
+        "blue_water_km3_yr": 16.282
+      },
+      {
+        "ch4_tg_yr": 3.1713,
+        "blue_water_km3_yr": 18.567
+      },
+      {
+        "ch4_tg_yr": 2.708,
+        "blue_water_km3_yr": 11.554
+      },
+      {
+        "ch4_tg_yr": 3.2354,
+        "blue_water_km3_yr": 11.299
+      },
+      {
+        "ch4_tg_yr": 2.4715,
+        "blue_water_km3_yr": 9.271
+      },
+      {
+        "ch4_tg_yr": 3.554,
+        "blue_water_km3_yr": 15.378
+      },
+      {
+        "ch4_tg_yr": 3.0286,
+        "blue_water_km3_yr": 13.572
+      },
+      {
+        "ch4_tg_yr": 3.1174,
+        "blue_water_km3_yr": 16.497
+      },
+      {
+        "ch4_tg_yr": 2.6282,
+        "blue_water_km3_yr": 15.323
+      },
+      {
+        "ch4_tg_yr": 3.3465,
+        "blue_water_km3_yr": 19.185
+      },
+      {
+        "ch4_tg_yr": 3.4719,
+        "blue_water_km3_yr": 20.28
+      },
+      {
+        "ch4_tg_yr": 2.9075,
+        "blue_water_km3_yr": 11.696
+      },
+      {
+        "ch4_tg_yr": 3.9641,
+        "blue_water_km3_yr": 15.996
+      },
+      {
+        "ch4_tg_yr": 2.6961,
+        "blue_water_km3_yr": 12.929
+      },
+      {
+        "ch4_tg_yr": 3.1407,
+        "blue_water_km3_yr": 12.478
+      },
+      {
+        "ch4_tg_yr": 2.5961,
+        "blue_water_km3_yr": 12.084
+      },
+      {
+        "ch4_tg_yr": 2.455,
+        "blue_water_km3_yr": 10.358
+      },
+      {
+        "ch4_tg_yr": 3.702,
+        "blue_water_km3_yr": 18.885
+      },
+      {
+        "ch4_tg_yr": 3.2281,
+        "blue_water_km3_yr": 11.118
+      },
+      {
+        "ch4_tg_yr": 3.3956,
+        "blue_water_km3_yr": 17.04
+      },
+      {
+        "ch4_tg_yr": 2.8429,
+        "blue_water_km3_yr": 14.382
+      },
+      {
+        "ch4_tg_yr": 3.8788,
+        "blue_water_km3_yr": 15.847
+      },
+      {
+        "ch4_tg_yr": 3.5763,
+        "blue_water_km3_yr": 14.562
+      },
+      {
+        "ch4_tg_yr": 3.278,
+        "blue_water_km3_yr": 18.75
+      },
+      {
+        "ch4_tg_yr": 2.5173,
+        "blue_water_km3_yr": 12.653
+      },
+      {
+        "ch4_tg_yr": 3.4683,
+        "blue_water_km3_yr": 12.374
+      },
+      {
+        "ch4_tg_yr": 3.0107,
+        "blue_water_km3_yr": 17.289
+      },
+      {
+        "ch4_tg_yr": 3.1019,
+        "blue_water_km3_yr": 13.182
+      },
+      {
+        "ch4_tg_yr": 2.9936,
+        "blue_water_km3_yr": 12.888
+      },
+      {
+        "ch4_tg_yr": 3.4533,
+        "blue_water_km3_yr": 19.937
+      },
+      {
+        "ch4_tg_yr": 2.5684,
+        "blue_water_km3_yr": 10.729
+      },
+      {
+        "ch4_tg_yr": 3.6839,
+        "blue_water_km3_yr": 17.844
+      },
+      {
+        "ch4_tg_yr": 2.1149,
+        "blue_water_km3_yr": 10.316
+      },
+      {
+        "ch4_tg_yr": 3.0498,
+        "blue_water_km3_yr": 14.991
+      },
+      {
+        "ch4_tg_yr": 3.7562,
+        "blue_water_km3_yr": 15.43
+      },
+      {
+        "ch4_tg_yr": 3.0963,
+        "blue_water_km3_yr": 13.304
+      },
+      {
+        "ch4_tg_yr": 2.7085,
+        "blue_water_km3_yr": 11.38
+      },
+      {
+        "ch4_tg_yr": 2.9832,
+        "blue_water_km3_yr": 15.036
+      },
+      {
+        "ch4_tg_yr": 4.0387,
+        "blue_water_km3_yr": 20.368
+      },
+      {
+        "ch4_tg_yr": 3.0514,
+        "blue_water_km3_yr": 15.92
+      },
+      {
+        "ch4_tg_yr": 3.0171,
+        "blue_water_km3_yr": 10.706
+      },
+      {
+        "ch4_tg_yr": 2.6859,
+        "blue_water_km3_yr": 11.084
+      },
+      {
+        "ch4_tg_yr": 2.707,
+        "blue_water_km3_yr": 12.227
+      },
+      {
+        "ch4_tg_yr": 3.2094,
+        "blue_water_km3_yr": 17.3
+      },
+      {
+        "ch4_tg_yr": 3.5602,
+        "blue_water_km3_yr": 17.381
+      },
+      {
+        "ch4_tg_yr": 3.0318,
+        "blue_water_km3_yr": 17.304
+      },
+      {
+        "ch4_tg_yr": 3.1523,
+        "blue_water_km3_yr": 15.219
+      },
+      {
+        "ch4_tg_yr": 3.0765,
+        "blue_water_km3_yr": 16.716
+      },
+      {
+        "ch4_tg_yr": 3.8365,
+        "blue_water_km3_yr": 17.731
+      },
+      {
+        "ch4_tg_yr": 2.4044,
+        "blue_water_km3_yr": 13.049
+      },
+      {
+        "ch4_tg_yr": 2.3071,
+        "blue_water_km3_yr": 12.884
+      },
+      {
+        "ch4_tg_yr": 3.4518,
+        "blue_water_km3_yr": 20.051
+      },
+      {
+        "ch4_tg_yr": 3.9576,
+        "blue_water_km3_yr": 17.358
+      },
+      {
+        "ch4_tg_yr": 3.679,
+        "blue_water_km3_yr": 17.163
+      },
+      {
+        "ch4_tg_yr": 3.0974,
+        "blue_water_km3_yr": 13.419
+      },
+      {
+        "ch4_tg_yr": 3.6676,
+        "blue_water_km3_yr": 14.983
+      },
+      {
+        "ch4_tg_yr": 3.0542,
+        "blue_water_km3_yr": 13.738
+      },
+      {
+        "ch4_tg_yr": 2.233,
+        "blue_water_km3_yr": 12.014
+      },
+      {
+        "ch4_tg_yr": 2.9964,
+        "blue_water_km3_yr": 16.66
+      },
+      {
+        "ch4_tg_yr": 3.7796,
+        "blue_water_km3_yr": 18.702
+      },
+      {
+        "ch4_tg_yr": 2.7718,
+        "blue_water_km3_yr": 12.425
+      },
+      {
+        "ch4_tg_yr": 2.6728,
+        "blue_water_km3_yr": 10.223
+      },
+      {
+        "ch4_tg_yr": 2.5554,
+        "blue_water_km3_yr": 11.058
+      },
+      {
+        "ch4_tg_yr": 3.8592,
+        "blue_water_km3_yr": 19.801
+      },
+      {
+        "ch4_tg_yr": 2.4613,
+        "blue_water_km3_yr": 12.257
+      },
+      {
+        "ch4_tg_yr": 2.9827,
+        "blue_water_km3_yr": 12.484
+      },
+      {
+        "ch4_tg_yr": 3.0365,
+        "blue_water_km3_yr": 16.71
+      },
+      {
+        "ch4_tg_yr": 3.0617,
+        "blue_water_km3_yr": 14.532
+      },
+      {
+        "ch4_tg_yr": 2.5955,
+        "blue_water_km3_yr": 8.776
+      },
+      {
+        "ch4_tg_yr": 3.1119,
+        "blue_water_km3_yr": 13.861
+      },
+      {
+        "ch4_tg_yr": 3.3443,
+        "blue_water_km3_yr": 16.095
+      },
+      {
+        "ch4_tg_yr": 2.659,
+        "blue_water_km3_yr": 10.012
+      },
+      {
+        "ch4_tg_yr": 3.7043,
+        "blue_water_km3_yr": 14.126
+      },
+      {
+        "ch4_tg_yr": 3.4354,
+        "blue_water_km3_yr": 20.611
+      },
+      {
+        "ch4_tg_yr": 2.5218,
+        "blue_water_km3_yr": 8.911
+      },
+      {
+        "ch4_tg_yr": 2.1864,
+        "blue_water_km3_yr": 8.381
+      },
+      {
+        "ch4_tg_yr": 3.0822,
+        "blue_water_km3_yr": 13.578
+      },
+      {
+        "ch4_tg_yr": 2.8443,
+        "blue_water_km3_yr": 12.772
+      },
+      {
+        "ch4_tg_yr": 2.3752,
+        "blue_water_km3_yr": 13.098
+      },
+      {
+        "ch4_tg_yr": 2.2559,
+        "blue_water_km3_yr": 11.903
+      },
+      {
+        "ch4_tg_yr": 2.1736,
+        "blue_water_km3_yr": 12.401
+      },
+      {
+        "ch4_tg_yr": 3.0193,
+        "blue_water_km3_yr": 14.976
+      },
+      {
+        "ch4_tg_yr": 3.5188,
+        "blue_water_km3_yr": 18.426
+      },
+      {
+        "ch4_tg_yr": 3.1519,
+        "blue_water_km3_yr": 17.589
+      },
+      {
+        "ch4_tg_yr": 3.2314,
+        "blue_water_km3_yr": 16.936
+      },
+      {
+        "ch4_tg_yr": 2.6556,
+        "blue_water_km3_yr": 13.956
+      },
+      {
+        "ch4_tg_yr": 3.5566,
+        "blue_water_km3_yr": 19.1
+      },
+      {
+        "ch4_tg_yr": 2.253,
+        "blue_water_km3_yr": 11.657
+      },
+      {
+        "ch4_tg_yr": 2.7334,
+        "blue_water_km3_yr": 13.459
+      },
+      {
+        "ch4_tg_yr": 3.7677,
+        "blue_water_km3_yr": 19.978
+      },
+      {
+        "ch4_tg_yr": 3.7495,
+        "blue_water_km3_yr": 18.336
+      },
+      {
+        "ch4_tg_yr": 2.903,
+        "blue_water_km3_yr": 15.282
+      },
+      {
+        "ch4_tg_yr": 3.0887,
+        "blue_water_km3_yr": 17.939
+      },
+      {
+        "ch4_tg_yr": 2.0627,
+        "blue_water_km3_yr": 10.861
+      },
+      {
+        "ch4_tg_yr": 2.8529,
+        "blue_water_km3_yr": 13.044
+      },
+      {
+        "ch4_tg_yr": 3.4727,
+        "blue_water_km3_yr": 16.221
+      },
+      {
+        "ch4_tg_yr": 3.7221,
+        "blue_water_km3_yr": 16.162
+      },
+      {
+        "ch4_tg_yr": 3.0544,
+        "blue_water_km3_yr": 10.826
+      },
+      {
+        "ch4_tg_yr": 3.4834,
+        "blue_water_km3_yr": 16.901
+      },
+      {
+        "ch4_tg_yr": 3.9162,
+        "blue_water_km3_yr": 13.844
+      },
+      {
+        "ch4_tg_yr": 2.2009,
+        "blue_water_km3_yr": 11.661
+      },
+      {
+        "ch4_tg_yr": 2.7741,
+        "blue_water_km3_yr": 11.94
+      }
+    ]
+  },
+  "spatial_block_cv_v2_multicovariate": {
+    "CH4": {
+      "n_spatial_blocks_5deg": 15,
+      "nested_aicc_sparse_cv": {
+        "n_eval": 71,
+        "spearman_rho": 0.207,
+        "spearman_p": 0.08251,
+        "log10_rmse": 1.204,
+        "log10_r2": 0.078,
+        "linear_r2": 0.006,
+        "rmse_mg_m2_d": 431.87
+      },
+      "parsimonious_salinity_stratified_cv": {
+        "n_eval": 71,
+        "spearman_rho": 0.117,
+        "spearman_p": 0.33094,
+        "log10_rmse": 1.339,
+        "log10_r2": 0.007,
+        "linear_r2": 0.083,
+        "rmse_mg_m2_d": 419.65
+      },
+      "full_covariate_ridge_cv": {
+        "n_eval": 71,
+        "spearman_rho": 0.339,
+        "spearman_p": 0.00378,
+        "log10_rmse": 1.147,
+        "log10_r2": 0.076,
+        "linear_r2": 0.001,
+        "rmse_mg_m2_d": 419.12
+      },
+      "aicc_selected_models_across_folds": {
+        "marine_brackish+tropical_zone": 13,
+        "marine_brackish+fed": 2
+      }
+    },
+    "CO2": {
+      "n_spatial_blocks_5deg": 14,
+      "nested_aicc_sparse_cv": {
+        "n_eval": 69,
+        "spearman_rho": 0.414,
+        "spearman_p": 0.00041,
+        "log10_rmse": 0.626,
+        "log10_r2": 0.001,
+        "linear_r2": 0.329,
+        "rmse_mg_m2_d": 1033.06
+      },
+      "parsimonious_salinity_stratified_cv": {
+        "n_eval": 69,
+        "spearman_rho": 0.221,
+        "spearman_p": 0.06741,
+        "log10_rmse": 0.559,
+        "log10_r2": 0.178,
+        "linear_r2": 0.217,
+        "rmse_mg_m2_d": 1119.98
+      },
+      "full_covariate_ridge_cv": {
+        "n_eval": 69,
+        "spearman_rho": 0.427,
+        "spearman_p": 0.00026,
+        "log10_rmse": 0.594,
+        "log10_r2": 0.294,
+        "linear_r2": 0.271,
+        "rmse_mg_m2_d": 1076.73
+      },
+      "aicc_selected_models_across_folds": {
+        "marine_brackish+finfish": 14
+      }
+    },
+    "N2O": {
+      "n_spatial_blocks_5deg": 11,
+      "nested_aicc_sparse_cv": {
+        "n_eval": 50,
+        "spearman_rho": 0.254,
+        "spearman_p": 0.07453,
+        "log10_rmse": 1.094,
+        "log10_r2": 0.003,
+        "linear_r2": 0.032,
+        "rmse_mg_m2_d": 6.95
+      },
+      "parsimonious_salinity_stratified_cv": {
+        "n_eval": 50,
+        "spearman_rho": 0.283,
+        "spearman_p": 0.04633,
+        "log10_rmse": 1.051,
+        "log10_r2": 0.009,
+        "linear_r2": 0.026,
+        "rmse_mg_m2_d": 6.91
+      },
+      "full_covariate_ridge_cv": {
+        "n_eval": 50,
+        "spearman_rho": 0.062,
+        "spearman_p": 0.66822,
+        "log10_rmse": 1.165,
+        "log10_r2": 0.001,
+        "linear_r2": 0.039,
+        "rmse_mg_m2_d": 7.41
+      },
+      "aicc_selected_models_across_folds": {
+        "marine_brackish": 10,
+        "marine_brackish+tropical_zone": 1
+      }
+    }
+  },
+  "monte_carlo_20k_and_sobol": {
+    "n_draws": 20000,
+    "baseline_full_cycle": {
+      "CH4_tg_yr": {
+        "mean": 7.5155,
+        "median": 7.1564,
+        "sd": 2.5971,
+        "cv_pct": 34.56,
+        "ci95_low": 3.6304,
+        "ci95_high": 13.6017
+      },
+      "CO2_tg_yr": {
+        "mean": 28.0748,
+        "median": 27.7571,
+        "sd": 12.7392,
+        "cv_pct": 45.38,
+        "ci95_low": 3.6539,
+        "ci95_high": 54.0209
+      },
+      "N2O_gg_yr": {
+        "mean": 100.0502,
+        "median": 94.1876,
+        "sd": 46.761,
+        "cv_pct": 46.74,
+        "ci95_low": 27.7472,
+        "ci95_high": 208.3842
+      },
+      "CO2eq_gwp100_tg_yr": {
+        "mean": 265.0698,
+        "median": 253.0828,
+        "sd": 97.7155,
+        "cv_pct": 36.86,
+        "ci95_low": 112.5286,
+        "ci95_high": 490.3133
+      },
+      "CO2eq_gwp20_tg_yr": {
+        "mean": 665.6439,
+        "median": 634.2456,
+        "sd": 236.1057,
+        "cv_pct": 35.47,
+        "ci95_low": 306.4454,
+        "ci95_high": 1215.1938
+      },
+      "CO2eq_gtp100_tg_yr": {
+        "mean": 91.97,
+        "median": 88.3714,
+        "sd": 37.4992,
+        "cv_pct": 40.77,
+        "ci95_low": 30.0653,
+        "ci95_high": 175.9781
+      }
+    },
+    "end_century_ch4_by_ssp": {
+      "SSP1-2.6": {
+        "mean": 10.7063,
+        "median": 10.1172,
+        "sd": 3.9183,
+        "cv_pct": 36.6,
+        "ci95_low": 4.9729,
+        "ci95_high": 19.922
+      },
+      "SSP2-4.5": {
+        "mean": 14.882,
+        "median": 13.9567,
+        "sd": 5.6756,
+        "cv_pct": 38.14,
+        "ci95_low": 6.7159,
+        "ci95_high": 28.4012
+      },
+      "SSP3-7.0": {
+        "mean": 20.5188,
+        "median": 19.0316,
+        "sd": 8.3606,
+        "cv_pct": 40.75,
+        "ci95_low": 8.8979,
+        "ci95_high": 40.5695
+      },
+      "SSP5-8.5": {
+        "mean": 21.9523,
+        "median": 20.182,
+        "sd": 9.4249,
+        "cv_pct": 42.93,
+        "ci95_low": 9.1914,
+        "ci95_high": 44.8959
+      }
+    },
+    "sobol_global_sensitivity": {
+      "SSP2-4.5": {
+        "first_order_S1_pct": {
+          "flux_ef": 65.32,
+          "theta_sensitivity": 3.45,
+          "cmip6_models": 6.26,
+          "ghcip_area_mapping": 6.89,
+          "pulse_3phase": 1.14,
+          "heatwave_jensen": 0.75,
+          "ssp_expansion": 5.02
+        },
+        "total_order_ST_pct": {
+          "flux_ef": 73.77,
+          "theta_sensitivity": 3.72,
+          "cmip6_models": 7.25,
+          "ghcip_area_mapping": 7.81,
+          "pulse_3phase": 1.57,
+          "heatwave_jensen": 0.72,
+          "ssp_expansion": 6.19
+        },
+        "interaction_index_sum_ST_minus_S1_pct": 12.2
+      },
+      "SSP5-8.5": {
+        "first_order_S1_pct": {
+          "flux_ef": 51.34,
+          "theta_sensitivity": 9.5,
+          "cmip6_models": 14.65,
+          "ghcip_area_mapping": 5.3,
+          "pulse_3phase": 0.87,
+          "heatwave_jensen": 1.03,
+          "ssp_expansion": 5.06
+        },
+        "total_order_ST_pct": {
+          "flux_ef": 60.12,
+          "theta_sensitivity": 11.64,
+          "cmip6_models": 17.72,
+          "ghcip_area_mapping": 6.37,
+          "pulse_3phase": 1.27,
+          "heatwave_jensen": 1.16,
+          "ssp_expansion": 6.33
+        },
+        "interaction_index_sum_ST_minus_S1_pct": 16.86
+      }
+    }
+  },
+  "v2_trajectories_table": [
+    {
+      "scenario": "SSP1-2.6",
+      "period": "2000-2019",
+      "ch4_fc_coupled_tg": 7.475,
+      "ch4_fc_climate_only_tg": 7.475,
+      "gwp100_fc_coupled_tg": 263.5
+    },
+    {
+      "scenario": "SSP2-4.5",
+      "period": "2000-2019",
+      "ch4_fc_coupled_tg": 7.475,
+      "ch4_fc_climate_only_tg": 7.475,
+      "gwp100_fc_coupled_tg": 263.5
+    },
+    {
+      "scenario": "SSP3-7.0",
+      "period": "2000-2019",
+      "ch4_fc_coupled_tg": 7.475,
+      "ch4_fc_climate_only_tg": 7.475,
+      "gwp100_fc_coupled_tg": 263.5
+    },
+    {
+      "scenario": "SSP5-8.5",
+      "period": "2000-2019",
+      "ch4_fc_coupled_tg": 7.475,
+      "ch4_fc_climate_only_tg": 7.475,
+      "gwp100_fc_coupled_tg": 263.5
+    },
+    {
+      "scenario": "SSP1-2.6",
+      "period": "2020-2039",
+      "ch4_fc_coupled_tg": 8.93,
+      "ch4_fc_climate_only_tg": 8.218,
+      "gwp100_fc_coupled_tg": 310.94
+    },
+    {
+      "scenario": "SSP1-2.6",
+      "period": "2040-2059",
+      "ch4_fc_coupled_tg": 10.192,
+      "ch4_fc_climate_only_tg": 8.762,
+      "gwp100_fc_coupled_tg": 352.05
+    },
+    {
+      "scenario": "SSP1-2.6",
+      "period": "2060-2079",
+      "ch4_fc_coupled_tg": 10.639,
+      "ch4_fc_climate_only_tg": 8.955,
+      "gwp100_fc_coupled_tg": 366.59
+    },
+    {
+      "scenario": "SSP1-2.6",
+      "period": "2080-2099",
+      "ch4_fc_coupled_tg": 10.67,
+      "ch4_fc_climate_only_tg": 8.955,
+      "gwp100_fc_coupled_tg": 367.84
+    },
+    {
+      "scenario": "SSP2-4.5",
+      "period": "2020-2039",
+      "ch4_fc_coupled_tg": 9.305,
+      "ch4_fc_climate_only_tg": 8.204,
+      "gwp100_fc_coupled_tg": 323.91
+    },
+    {
+      "scenario": "SSP2-4.5",
+      "period": "2040-2059",
+      "ch4_fc_coupled_tg": 11.541,
+      "ch4_fc_climate_only_tg": 9.041,
+      "gwp100_fc_coupled_tg": 396.98
+    },
+    {
+      "scenario": "SSP2-4.5",
+      "period": "2060-2079",
+      "ch4_fc_coupled_tg": 13.497,
+      "ch4_fc_climate_only_tg": 9.762,
+      "gwp100_fc_coupled_tg": 460.31
+    },
+    {
+      "scenario": "SSP2-4.5",
+      "period": "2080-2099",
+      "ch4_fc_coupled_tg": 14.906,
+      "ch4_fc_climate_only_tg": 10.321,
+      "gwp100_fc_coupled_tg": 505.51
+    },
+    {
+      "scenario": "SSP3-7.0",
+      "period": "2020-2039",
+      "ch4_fc_coupled_tg": 9.617,
+      "ch4_fc_climate_only_tg": 8.15,
+      "gwp100_fc_coupled_tg": 334.74
+    },
+    {
+      "scenario": "SSP3-7.0",
+      "period": "2040-2059",
+      "ch4_fc_coupled_tg": 12.69,
+      "ch4_fc_climate_only_tg": 9.144,
+      "gwp100_fc_coupled_tg": 435.46
+    },
+    {
+      "scenario": "SSP3-7.0",
+      "period": "2060-2079",
+      "ch4_fc_coupled_tg": 16.37,
+      "ch4_fc_climate_only_tg": 10.409,
+      "gwp100_fc_coupled_tg": 553.96
+    },
+    {
+      "scenario": "SSP3-7.0",
+      "period": "2080-2099",
+      "ch4_fc_coupled_tg": 20.61,
+      "ch4_fc_climate_only_tg": 12.026,
+      "gwp100_fc_coupled_tg": 687.8
+    },
+    {
+      "scenario": "SSP5-8.5",
+      "period": "2020-2039",
+      "ch4_fc_coupled_tg": 9.879,
+      "ch4_fc_climate_only_tg": 8.327,
+      "gwp100_fc_coupled_tg": 343.31
+    },
+    {
+      "scenario": "SSP5-8.5",
+      "period": "2040-2059",
+      "ch4_fc_coupled_tg": 13.365,
+      "ch4_fc_climate_only_tg": 9.663,
+      "gwp100_fc_coupled_tg": 456.53
+    },
+    {
+      "scenario": "SSP5-8.5",
+      "period": "2060-2079",
+      "ch4_fc_coupled_tg": 17.357,
+      "ch4_fc_climate_only_tg": 11.506,
+      "gwp100_fc_coupled_tg": 582.83
+    },
+    {
+      "scenario": "SSP5-8.5",
+      "period": "2080-2099",
+      "ch4_fc_coupled_tg": 22.134,
+      "ch4_fc_climate_only_tg": 14.05,
+      "gwp100_fc_coupled_tg": 730.32
+    }
+  ],
+  "v2_driver_decomp_5comp": {
+    "SSP1-2.6": {
+      "total_delta_ch4_tg": 3.195,
+      "mean_warming_tg": 1.227,
+      "heatwave_jensen_tg": 0.311,
+      "pond_expansion_tg": 1.287,
+      "three_phase_pulse_tg": 0.147,
+      "synergy_interaction_tg": 0.223
+    },
+    "SSP2-4.5": {
+      "total_delta_ch4_tg": 7.431,
+      "mean_warming_tg": 2.343,
+      "heatwave_jensen_tg": 0.744,
+      "pond_expansion_tg": 2.988,
+      "three_phase_pulse_tg": 0.345,
+      "synergy_interaction_tg": 1.011
+    },
+    "SSP3-7.0": {
+      "total_delta_ch4_tg": 13.135,
+      "mean_warming_tg": 3.715,
+      "heatwave_jensen_tg": 1.399,
+      "pond_expansion_tg": 4.807,
+      "three_phase_pulse_tg": 0.612,
+      "synergy_interaction_tg": 2.602
+    },
+    "SSP5-8.5": {
+      "total_delta_ch4_tg": 14.659,
+      "mean_warming_tg": 5.304,
+      "heatwave_jensen_tg": 1.792,
+      "pond_expansion_tg": 3.898,
+      "three_phase_pulse_tg": 0.668,
+      "synergy_interaction_tg": 2.997
+    }
+  },
+  "v2_top10_countries_ch4": [
+    {
+      "country": "China",
+      "baseline_ch4_tg": 1.926,
+      "ssp245_ch4_tg": 3.81,
+      "ssp585_ch4_tg": 5.751,
+      "delta_ssp585_tg": 3.824
+    },
+    {
+      "country": "India",
+      "baseline_ch4_tg": 1.392,
+      "ssp245_ch4_tg": 2.742,
+      "ssp585_ch4_tg": 4.049,
+      "delta_ssp585_tg": 2.657
+    },
+    {
+      "country": "Bangladesh",
+      "baseline_ch4_tg": 0.627,
+      "ssp245_ch4_tg": 1.239,
+      "ssp585_ch4_tg": 1.821,
+      "delta_ssp585_tg": 1.194
+    },
+    {
+      "country": "Vietnam",
+      "baseline_ch4_tg": 0.666,
+      "ssp245_ch4_tg": 1.297,
+      "ssp585_ch4_tg": 1.816,
+      "delta_ssp585_tg": 1.15
+    },
+    {
+      "country": "Indonesia",
+      "baseline_ch4_tg": 0.506,
+      "ssp245_ch4_tg": 0.999,
+      "ssp585_ch4_tg": 1.409,
+      "delta_ssp585_tg": 0.903
+    },
+    {
+      "country": "Myanmar",
+      "baseline_ch4_tg": 0.265,
+      "ssp245_ch4_tg": 0.534,
+      "ssp585_ch4_tg": 0.78,
+      "delta_ssp585_tg": 0.515
+    },
+    {
+      "country": "Brazil",
+      "baseline_ch4_tg": 0.185,
+      "ssp245_ch4_tg": 0.389,
+      "ssp585_ch4_tg": 0.616,
+      "delta_ssp585_tg": 0.431
+    },
+    {
+      "country": "Thailand",
+      "baseline_ch4_tg": 0.21,
+      "ssp245_ch4_tg": 0.439,
+      "ssp585_ch4_tg": 0.637,
+      "delta_ssp585_tg": 0.427
+    },
+    {
+      "country": "Egypt",
+      "baseline_ch4_tg": 0.174,
+      "ssp245_ch4_tg": 0.367,
+      "ssp585_ch4_tg": 0.576,
+      "delta_ssp585_tg": 0.403
+    },
+    {
+      "country": "Nigeria",
+      "baseline_ch4_tg": 0.155,
+      "ssp245_ch4_tg": 0.316,
+      "ssp585_ch4_tg": 0.463,
+      "delta_ssp585_tg": 0.309
+    }
+  ],
+  "elapsed_seconds": 7.7
+}

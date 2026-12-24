@@ -1,0 +1,142 @@
+{
+  "n_cmip6_models": 20,
+  "cmip6_models": [
+    "ACCESS-CM2",
+    "ACCESS-ESM1-5",
+    "BCC-CSM2-MR",
+    "CanESM5",
+    "CMCC-ESM2",
+    "CNRM-CM6-1",
+    "CNRM-CM6-1-HR",
+    "CNRM-ESM2-1",
+    "EC-Earth3-Veg",
+    "GISS-E2-1-G",
+    "GISS-E2-1-H",
+    "INM-CM4-8",
+    "INM-CM5-0",
+    "IPSL-CM6A-LR",
+    "MIROC-ES2L",
+    "MIROC6",
+    "MPI-ESM1-2-HR",
+    "MPI-ESM1-2-LR",
+    "MRI-ESM2-0",
+    "UKESM1-0-LL"
+  ],
+  "baseline_pond_weighted_mat_c": 22.624,
+  "warming_summary_pond_weighted_c": {
+    "SSP1-2.6": {
+      "near_term": {
+        "pond_weighted_dt_mean_c": 0.678,
+        "pond_weighted_dt_sd_c": 0.302,
+        "pond_weighted_dt_p05_c": 0.273,
+        "pond_weighted_dt_p95_c": 1.239
+      },
+      "mid_century": {
+        "pond_weighted_dt_mean_c": 1.131,
+        "pond_weighted_dt_sd_c": 0.386,
+        "pond_weighted_dt_p05_c": 0.615,
+        "pond_weighted_dt_p95_c": 1.764
+      },
+      "late_century": {
+        "pond_weighted_dt_mean_c": 1.27,
+        "pond_weighted_dt_sd_c": 0.448,
+        "pond_weighted_dt_p05_c": 0.667,
+        "pond_weighted_dt_p95_c": 1.917
+      },
+      "end_century": {
+        "pond_weighted_dt_mean_c": 1.26,
+        "pond_weighted_dt_sd_c": 0.499,
+        "pond_weighted_dt_p05_c": 0.553,
+        "pond_weighted_dt_p95_c": 1.912
+      }
+    },
+    "SSP2-4.5": {
+      "near_term": {
+        "pond_weighted_dt_mean_c": 0.657,
+        "pond_weighted_dt_sd_c": 0.322,
+        "pond_weighted_dt_p05_c": 0.244,
+        "pond_weighted_dt_p95_c": 1.307
+      },
+      "mid_century": {
+        "pond_weighted_dt_mean_c": 1.313,
+        "pond_weighted_dt_sd_c": 0.434,
+        "pond_weighted_dt_p05_c": 0.737,
+        "pond_weighted_dt_p95_c": 2.128
+      },
+      "late_century": {
+        "pond_weighted_dt_mean_c": 1.817,
+        "pond_weighted_dt_sd_c": 0.549,
+        "pond_weighted_dt_p05_c": 1.075,
+        "pond_weighted_dt_p95_c": 2.785
+      },
+      "end_century": {
+        "pond_weighted_dt_mean_c": 2.187,
+        "pond_weighted_dt_sd_c": 0.649,
+        "pond_weighted_dt_p05_c": 1.361,
+        "pond_weighted_dt_p95_c": 3.204
+      }
+    },
+    "SSP3-7.0": {
+      "near_term": {
+        "pond_weighted_dt_mean_c": 0.564,
+        "pond_weighted_dt_sd_c": 0.361,
+        "pond_weighted_dt_p05_c": 0.102,
+        "pond_weighted_dt_p95_c": 1.343
+      },
+      "mid_century": {
+        "pond_weighted_dt_mean_c": 1.34,
+        "pond_weighted_dt_sd_c": 0.527,
+        "pond_weighted_dt_p05_c": 0.663,
+        "pond_weighted_dt_p95_c": 2.487
+      },
+      "late_century": {
+        "pond_weighted_dt_mean_c": 2.209,
+        "pond_weighted_dt_sd_c": 0.69,
+        "pond_weighted_dt_p05_c": 1.387,
+        "pond_weighted_dt_p95_c": 3.687
+      },
+      "end_century": {
+        "pond_weighted_dt_mean_c": 3.155,
+        "pond_weighted_dt_sd_c": 0.907,
+        "pond_weighted_dt_p05_c": 2.103,
+        "pond_weighted_dt_p95_c": 5.012
+      }
+    },
+    "SSP5-8.5": {
+      "near_term": {
+        "pond_weighted_dt_mean_c": 0.754,
+        "pond_weighted_dt_sd_c": 0.339,
+        "pond_weighted_dt_p05_c": 0.312,
+        "pond_weighted_dt_p95_c": 1.471
+      },
+      "mid_century": {
+        "pond_weighted_dt_mean_c": 1.742,
+        "pond_weighted_dt_sd_c": 0.522,
+        "pond_weighted_dt_p05_c": 1.115,
+        "pond_weighted_dt_p95_c": 2.82
+      },
+      "late_century": {
+        "pond_weighted_dt_mean_c": 2.882,
+        "pond_weighted_dt_sd_c": 0.734,
+        "pond_weighted_dt_p05_c": 2.022,
+        "pond_weighted_dt_p95_c": 4.364
+      },
+      "end_century": {
+        "pond_weighted_dt_mean_c": 4.175,
+        "pond_weighted_dt_sd_c": 1.073,
+        "pond_weighted_dt_p05_c": 2.679,
+        "pond_weighted_dt_p95_c": 6.193
+      }
+    }
+  },
+  "master_temp_validation": {
+    "reported_mat_n_records": 151,
+    "reported_mat_r": 0.6568,
+    "reported_mat_rmse_c": 2.132,
+    "pending_proxy_n_records": 39,
+    "pending_proxy_n_unique_sites": 24,
+    "pending_proxy_rmse_c": 3.213,
+    "pending_proxy_mean_bias_c": 2.428
+  },
+  "elapsed_seconds": 351.6
+}
