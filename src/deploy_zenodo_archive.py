@@ -16,6 +16,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import zipfile
 
 import netCDF4 as nc
@@ -193,6 +194,42 @@ def run_full_pytest() -> None:
     print(f"[QA] Pytest passed: {summary}")
 
 
+def _request_with_retry(
+    session: requests.Session,
+    method: str,
+    url: str,
+    max_attempts: int = 5,
+    **kwargs,
+) -> requests.Response:
+    last_exc: Exception | None = None
+    for attempt in range(1, max_attempts + 1):
+        try:
+            resp = session.request(method, url, **kwargs)
+            if resp.status_code in (429, 500, 502, 503, 504) and attempt < max_attempts:
+                wait_s = min(30, 3 * attempt)
+                print(
+                    f"[RETRY] HTTP {resp.status_code} from {method} {url} "
+                    f"(attempt {attempt}/{max_attempts}); sleeping {wait_s}s..."
+                )
+                time.sleep(wait_s)
+                continue
+            return resp
+        except requests.RequestException as exc:
+            last_exc = exc
+            if attempt < max_attempts:
+                wait_s = min(30, 3 * attempt)
+                print(
+                    f"[RETRY] Network error on {method} {url}: {exc} "
+                    f"(attempt {attempt}/{max_attempts}); sleeping {wait_s}s..."
+                )
+                time.sleep(wait_s)
+                continue
+            raise
+    if last_exc is not None:
+        raise last_exc
+    raise RuntimeError(f"Exhausted retries for {method} {url}")
+
+
 def upload_and_verify_zenodo(
     token: str,
     api_base: str,
@@ -201,28 +238,43 @@ def upload_and_verify_zenodo(
     publish: bool,
     skip_pytest: bool,
     receipt_path: Path,
+    deposition_id: int | None = None,
 ) -> dict:
     session = requests.Session()
     session.headers.update({"Authorization": f"Bearer {token}"})
 
-    # 1. Create draft deposition
-    print(f"[ZENODO] Creating new draft deposition at {api_base}...")
-    r_create = session.post(api_base, json={}, timeout=60)
-    if r_create.status_code not in (200, 201):
-        raise RuntimeError(f"Failed to create Zenodo deposition (HTTP {r_create.status_code}): {r_create.text[:500]}")
-    dep = r_create.json()
+    # 1. Create or resume draft deposition
+    if deposition_id is not None:
+        print(f"[ZENODO] Resuming existing draft deposition ID={deposition_id}...")
+        r_get = _request_with_retry(session, "GET", f"{api_base}/{deposition_id}", timeout=60)
+        if r_get.status_code != 200:
+            raise RuntimeError(
+                f"Failed to fetch existing deposition {deposition_id} (HTTP {r_get.status_code}): {r_get.text[:500]}"
+            )
+        dep = r_get.json()
+    else:
+        print(f"[ZENODO] Creating new draft deposition at {api_base}...")
+        r_create = _request_with_retry(session, "POST", api_base, json={}, timeout=60)
+        if r_create.status_code not in (200, 201):
+            raise RuntimeError(f"Failed to create Zenodo deposition (HTTP {r_create.status_code}): {r_create.text[:500]}")
+        dep = r_create.json()
+
     dep_id = dep["id"]
     bucket_url = dep["links"]["bucket"]
     prereserved_doi = dep.get("metadata", {}).get("prereserve_doi", {}).get("doi", "")
-    print(f"[ZENODO] Created draft deposition ID={dep_id} (pre-reserved DOI: {prereserved_doi})")
+    print(f"[ZENODO] Active draft deposition ID={dep_id} (pre-reserved DOI: {prereserved_doi})")
 
     # 2. Update deposition metadata from .zenodo.json
     meta_payload = dict(metadata)
     meta_payload["prereserve_doi"] = True
-    r_meta = session.put(f"{api_base}/{dep_id}", json={"metadata": meta_payload}, timeout=60)
+    r_meta = _request_with_retry(session, "PUT", f"{api_base}/{dep_id}", json={"metadata": meta_payload}, timeout=60)
     if r_meta.status_code != 200:
         raise RuntimeError(f"Failed to update deposition metadata (HTTP {r_meta.status_code}): {r_meta.text[:600]}")
     print(f"[ZENODO] Applied .zenodo.json metadata (title='{meta_payload.get('title', '')}')")
+
+    existing_files = {
+        f.get("filename", ""): f.get("checksum", "") for f in (r_meta.json().get("files") or [])
+    }
 
     # 3. Stream upload every asset to Bucket URL and verify MD5 checksum 100%
     uploaded_files: list[dict] = []
@@ -233,18 +285,55 @@ def upload_and_verify_zenodo(
         local_sha256 = compute_digest(local_path, "sha256")
         size_bytes = local_path.stat().st_size
 
+        existing_md5 = existing_files.get(remote_name, "")
+        if existing_md5.lower() == local_md5.lower():
+            print(f"[SKIP/VERIFIED] {remote_name}: already present on draft with matching MD5 ({local_md5})")
+            uploaded_files.append(
+                {
+                    "filename": remote_name,
+                    "size_bytes": size_bytes,
+                    "md5": local_md5,
+                    "remote_checksum": f"md5:{existing_md5}",
+                    "sha256": local_sha256,
+                }
+            )
+            continue
+
         print(f"[UPLOAD] Streaming {remote_name} ({size_bytes / 1024:.1f} KiB, MD5={local_md5})...")
-        with local_path.open("rb") as fh:
-            r_up = session.put(
-                f"{bucket_url}/{remote_name}",
-                data=fh,
-                headers={"Content-Type": "application/octet-stream"},
-                timeout=600,
-            )
-        if r_up.status_code not in (200, 201):
-            raise RuntimeError(
-                f"Bucket upload failed for {remote_name} (HTTP {r_up.status_code}): {r_up.text[:500]}"
-            )
+        r_up: requests.Response | None = None
+        for attempt in range(1, 6):
+            try:
+                with local_path.open("rb") as fh:
+                    r_up = session.put(
+                        f"{bucket_url}/{remote_name}",
+                        data=fh,
+                        headers={"Content-Type": "application/octet-stream"},
+                        timeout=600,
+                    )
+                if r_up.status_code in (429, 500, 502, 503, 504) and attempt < 5:
+                    wait_s = min(30, 4 * attempt)
+                    print(
+                        f"[RETRY] Bucket PUT {remote_name} returned HTTP {r_up.status_code} "
+                        f"(attempt {attempt}/5); sleeping {wait_s}s..."
+                    )
+                    time.sleep(wait_s)
+                    continue
+                break
+            except requests.RequestException as exc:
+                if attempt < 5:
+                    wait_s = min(30, 4 * attempt)
+                    print(
+                        f"[RETRY] Bucket PUT {remote_name} network error: {exc} "
+                        f"(attempt {attempt}/5); sleeping {wait_s}s..."
+                    )
+                    time.sleep(wait_s)
+                    continue
+                raise
+
+        if r_up is None or r_up.status_code not in (200, 201):
+            code = r_up.status_code if r_up is not None else "NONE"
+            body = r_up.text[:500] if r_up is not None else ""
+            raise RuntimeError(f"Bucket upload failed for {remote_name} (HTTP {code}): {body}")
         resp_json = r_up.json()
         remote_checksum = resp_json.get("checksum", "")
         remote_md5 = remote_checksum.split(":", 1)[1] if ":" in remote_checksum else remote_checksum
@@ -274,7 +363,9 @@ def upload_and_verify_zenodo(
         if not skip_pytest:
             run_full_pytest()
         print(f"[ZENODO] Publishing deposition ID={dep_id} (version {metadata.get('version', '1.0.0')})...")
-        r_pub = session.post(f"{api_base}/{dep_id}/actions/publish", timeout=120)
+        r_pub = _request_with_retry(
+            session, "POST", f"{api_base}/{dep_id}/actions/publish", max_attempts=4, timeout=180
+        )
         if r_pub.status_code not in (200, 201, 202):
             raise RuntimeError(f"Zenodo publish failed (HTTP {r_pub.status_code}): {r_pub.text[:600]}")
         pub_json = r_pub.json()
@@ -316,6 +407,12 @@ def main() -> None:
         "--software-zip-only",
         action="store_true",
         help="Only build Supplementary_Software_v1.0.0.zip locally without calling Zenodo API.",
+    )
+    parser.add_argument(
+        "--deposition-id",
+        type=int,
+        default=None,
+        help="Resume uploading into an existing draft deposition ID instead of creating a new draft.",
     )
     parser.add_argument(
         "--receipt",
@@ -379,6 +476,7 @@ def main() -> None:
             publish=args.publish,
             skip_pytest=args.skip_pytest,
             receipt_path=args.receipt,
+            deposition_id=args.deposition_id,
         )
 
 

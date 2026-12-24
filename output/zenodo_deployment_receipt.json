@@ -1,0 +1,82 @@
+{
+  "deposition_id": 25604221,
+  "state": "published",
+  "doi": "10.5281/zenodo.25604221",
+  "doi_url": "https://doi.org/10.5281/zenodo.25604221",
+  "concept_doi": "10.5281/zenodo.25604220",
+  "record_url": "https://zenodo.org/record/25604221",
+  "version": "1.0.0",
+  "title": "Data and code for: Grid carbon traps and water penalties reshape global aquaculture climate mitigation",
+  "files": [
+    {
+      "filename": "master_aquaculture_flux.csv",
+      "size_bytes": 80831,
+      "md5": "a3484f1a5ef6941842f38f896b06d944",
+      "remote_checksum": "md5:a3484f1a5ef6941842f38f896b06d944",
+      "sha256": "29ac7e5ed67e23721e4ebd6d422a6fb33f084ca0b52853657dff3fefa4a399e0"
+    },
+    {
+      "filename": "master_aquaculture_flux.sha256",
+      "size_bytes": 94,
+      "md5": "74f907444510354d00335ae83d89db47",
+      "remote_checksum": "md5:74f907444510354d00335ae83d89db47",
+      "sha256": "de899536fd7a250df93e411b2001e35b5fdbd0541e54adc088cfedd97689716a"
+    },
+    {
+      "filename": "data_exclusion_log.csv",
+      "size_bytes": 32650,
+      "md5": "d479e436fdd069454da6e9faffd85a2f",
+      "remote_checksum": "md5:d479e436fdd069454da6e9faffd85a2f",
+      "sha256": "5064be225790ac40a62067ee3481f413e4eabbbcfccdcd8b019452a1346b85f3"
+    },
+    {
+      "filename": "supplementary_rice_aquaculture_coculture.csv",
+      "size_bytes": 5212,
+      "md5": "6e5e519c52d9ee5c9a968e906c19b70e",
+      "remote_checksum": "md5:6e5e519c52d9ee5c9a968e906c19b70e",
+      "sha256": "9045fa9344bf10e63957b2e11705e6cfed3ba8e50788215f7ffe25e1ffef11b7"
+    },
+    {
+      "filename": "supplementary_offseason_drainage.csv",
+      "size_bytes": 350,
+      "md5": "bfa42fc7959a133334e979f5e8504d6b",
+      "remote_checksum": "md5:bfa42fc7959a133334e979f5e8504d6b",
+      "sha256": "cfed616b230345515b7ae0387286b1f396c55c3abb3771552f7fc8d000fbcd42"
+    },
+    {
+      "filename": "ghcip_global_pond_mask_0p25deg.nc",
+      "size_bytes": 4320645,
+      "md5": "8fb2614db0eb1f250dadee6938285be0",
+      "remote_checksum": "md5:8fb2614db0eb1f250dadee6938285be0",
+      "sha256": "732a9e4c0989d83cc3a6512c1ccc3ffbb712a508bc696d2e8ffb7eb3bf95a5f1"
+    },
+    {
+      "filename": "v2_flagship_gridded_outputs.nc",
+      "size_bytes": 4352975,
+      "md5": "0248aabf4a2d77464e16fd03941a1bf7",
+      "remote_checksum": "md5:0248aabf4a2d77464e16fd03941a1bf7",
+      "sha256": "9c9bebdfd995dfad6490d9360c843ad5e4d3d894ba07e89ca2aaf892fbe43c4e"
+    },
+    {
+      "filename": "v2_flagship_diagnostics.json",
+      "size_bytes": 102779,
+      "md5": "d84cea282c98c088af5c4f7cc5b9eebe",
+      "remote_checksum": "md5:d84cea282c98c088af5c4f7cc5b9eebe",
+      "sha256": "fff666fad15f28f4ff5c85eeb1aae78273818daffdc331020ebb55e445ad99c7"
+    },
+    {
+      "filename": "Source_Data.xlsx",
+      "size_bytes": 67842,
+      "md5": "d56ff797a8b1c342e542022e28dfd36f",
+      "remote_checksum": "md5:d56ff797a8b1c342e542022e28dfd36f",
+      "sha256": "bae51a91c2a4f4a63584f486cf8fd02a70056b9ed5508d627188a8fff5701628"
+    },
+    {
+      "filename": "Supplementary_Software_v1.0.0.zip",
+      "size_bytes": 273713,
+      "md5": "f461af539304dfc6e99efdd998c3af98",
+      "remote_checksum": "md5:f461af539304dfc6e99efdd998c3af98",
+      "sha256": "3c15201959de18ac2153810cde37d06f8c5483143f293d2afbe7e2fc2788ef26"
+    }
+  ]
+}

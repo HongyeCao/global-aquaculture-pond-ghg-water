@@ -3,7 +3,8 @@
 **Author:** Hongye Cao ([ORCID: 0000-0002-3830-1461](https://orcid.org/0000-0002-3830-1461))  
 **Affiliation:** School of Geography and Environment, Xianyang Normal University, Xianyang, China  
 **Contact:** `caohy@chd.edu.cn`  
-**Repository:** `https://github.com/HongyeCao/global-aquaculture-pond-ghg-water`
+**Repository:** [https://github.com/HongyeCao/global-aquaculture-pond-ghg-water](https://github.com/HongyeCao/global-aquaculture-pond-ghg-water)  
+**Zenodo Archive (v1.0.0):** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25604221.svg)](https://doi.org/10.5281/zenodo.25604221) (`10.5281/zenodo.25604221`; Concept DOI `10.5281/zenodo.25604220`)
 
 ---
 
