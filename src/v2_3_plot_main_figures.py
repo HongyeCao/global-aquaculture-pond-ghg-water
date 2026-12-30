@@ -203,7 +203,7 @@ def build_fig1(ds: xr.Dataset, diag: dict) -> plt.Figure:
     # Panel g: 3-Layer Smooth Bezier Alluvial / Sankey Diagram (Geography -> Phase Components -> Full-Cycle Forcing)
     ax_g = fig.add_subplot(gs_bot[1])
     ax_g.set_xlim(-0.22, 1.34)
-    ax_g.set_ylim(-14, 305)
+    ax_g.set_ylim(-14, 345)
     ax_g.axis("off")
 
     comps = ma0["components"]
@@ -264,8 +264,8 @@ def build_fig1(ds: xr.Dataset, diag: dict) -> plt.Figure:
     _bezier_ribbon(ax_g, xM + bw, y_m2, y_m3, xR, g_ch4 - jen_eq - draw_eq + dry_eq, g_ch4 - draw_eq + dry_eq, NPG["salmon"], 0.45)
     _bezier_ribbon(ax_g, xM + bw, y_m4, y_m5, xR, g_ch4 - draw_eq + dry_eq, g_ch4, NPG["red"], 0.45)
 
-    # Top column labels & steady-state bias callout (well separated from Full cycle label on right!)
-    ax_g.text(0.32, 294, f"Steady-state bias: −{ma0['systematic_underestimation_of_steady_state_pct']['GWP100_pct']:.1f}% ($\\mathrm{{GWP_{{100}}}}$)", ha="center", va="bottom", fontsize=5.0, color=NPG["red"], fontweight="bold")
+    # Top column labels & steady-state bias callout (well separated above drain ribbon!)
+    ax_g.text(0.32, max(y_m5 + 22.0, fc_eq + 30.0), f"Steady-state bias: −{ma0['systematic_underestimation_of_steady_state_pct']['GWP100_pct']:.1f}% ($\\mathrm{{GWP_{{100}}}}$)", ha="center", va="bottom", fontsize=5.0, color=NPG["red"], fontweight="bold")
     ax_g.text(0.50, -8, "Full-cycle multi-gas radiative forcing flow ($\\mathrm{Tg\\ CO_2\\text{-}eq\\ yr^{-1}}$)", ha="center", va="top", fontsize=5.6, color="#222222")
     add_panel_label(ax_g, "g", dx=-0.06, dy=1.07)
     return fig
@@ -320,7 +320,7 @@ def build_fig2(df_master: pd.DataFrame, ds: xr.Dataset, diag: dict) -> plt.Figur
     ax.set_xlim(0.25, 5.35)
     pad_y = 0.14 * (ymax_obs - ymin_obs)
     ax.set_ylim(ymin_obs - pad_y * 0.65, ymax_obs + pad_y * 1.15)
-    ax.annotate("Sulfate barrier\n−96.7% med. ($p<10^{-5}$)", xy=(1.36, symlog_t(np.array([1.7]))[0] + 0.14), xytext=(1.22, ymax_obs + pad_y * 0.30),
+    ax.annotate("Sulfate barrier\n−96.7% med. ($P<10^{-5}$)", xy=(1.36, symlog_t(np.array([1.7]))[0] + 0.14), xytext=(1.22, ymax_obs + pad_y * 0.30),
                 fontsize=5.1, color=NPG["teal"], fontweight="bold", ha="center",
                 arrowprops={"arrowstyle": "->", "color": NPG["teal"], "lw": 0.65, "connectionstyle": "arc3,rad=-0.15"})
     ax.legend(handles=[mpatches.Patch(facecolor=NPG["navy"], alpha=0.65, label="Freshwater"),
@@ -416,13 +416,24 @@ def build_fig2(df_master: pd.DataFrame, ds: xr.Dataset, diag: dict) -> plt.Figur
     ax_e.plot(t, co2_m, color=NPG["teal"], lw=1.2, ls="--", label="$\\mathrm{CO_2}$ ($2.1\\times$ dry-bed)")
     ax_e.scatter([351.0], [1.60], color=NPG["dark"], marker="D", s=24, zorder=6, label="Shanghai sun-dried $\\mathrm{CO_2}$ ($1.6\\times$)")
 
+    ax_e.axvline(336.0, color="#999999", lw=0.45, ls=":", gid="bg_grid", zorder=1)
+    ax_e.axvline(344.0, color="#999999", lw=0.45, ls=":", gid="bg_grid", zorder=1)
     ax_e.text(327.0, 14.3, "Phase 1: Flooded baseline", ha="center", va="top", fontsize=5.3, color=NPG["navy"], fontweight="bold")
     ax_e.text(340.0, 14.3, "Ph. 2: Drain", ha="center", va="top", fontsize=5.2, color=NPG["red"], fontweight="bold")
     ax_e.text(354.5, 14.3, "Phase 3: Dry-bed sun-drying", ha="center", va="top", fontsize=5.3, color="#9A7D0A", fontweight="bold")
 
     ax_e.set_xlim(318, 365)
     ax_e.set_ylim(0, 15.2)
-    ax_e.set_xlabel("Day of annual culture cycle (widened late-season harvest & dry-bed transition)")
+    ax_e.set_xticks([320, 328, 336, 344, 355, 365])
+    ax_e.set_xticklabels(["320", "328", "336", "344", "355", "365"])
+    ax_e.set_xlabel("Day of annual culture cycle")
+    # Refined axis-break / transition micro-mark on the bottom spine at day 335
+    x_brk = (334.7 - 318.0) / (365.0 - 318.0)
+    d_x, d_y = 0.0045, 0.028
+    ax_e.plot([x_brk - 0.005, x_brk + 0.005], [0.0, 0.0], transform=ax_e.transAxes, color="white", lw=2.2, clip_on=False, zorder=8, gid="pointer")
+    for dx_m in (-0.0035, 0.0035):
+        ax_e.plot([x_brk + dx_m - d_x, x_brk + dx_m + d_x], [-d_y, d_y], transform=ax_e.transAxes,
+                  color="#222222", lw=0.65, clip_on=False, zorder=9, gid="pointer")
     ax_e.set_ylabel("Flux multiplier ($\\times$ base)")
     # Frameless horizontal legend strictly OUTSIDE ABOVE Panel e!
     ax_e.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.52, 1.02), ncol=4, fontsize=5.0, columnspacing=1.0, handlelength=1.2)
@@ -608,13 +619,19 @@ def build_fig4(ds: xr.Dataset, diag: dict) -> plt.Figure:
     valid = pa >= MIN_POND_KM2
     b24 = diag["mechanism_b_grid_carbon_trap_and_wpv"]["contemporary_2024_grid_cov20"]
 
-    # --- Row 1: Panels a, b, c (Enlarged 1x3 Pan-Asia-Africa Core Belt + Mini Brazil Low-Carbon Contrast Inset!) ---
+    # --- Row 1: Panels a, b, c (Subnational 31-Province China / CEA India / eGRID USA + Nighttime Diurnal f_night=0.65!) ---
     gs_m = gridspec.GridSpecFromSubplotSpec(1, 3, subplot_spec=gs_root[0], wspace=0.045)
     norm_t = TwoSlopeNorm(vmin=-1.8, vcenter=0.0, vmax=1.8)
+    u24 = diag.get("unified_v4_aeration_2024", {})
+    g20_net = u24.get("gwp20", {}).get("net_subnational_diurnal_f65_tg", b24["grid_aeration_by_metric"]["gwp20"]["net_scope12_delta_tg"])
+    g100_net = u24.get("gwp100", {}).get("net_subnational_diurnal_f65_tg", b24["grid_aeration_by_metric"]["gwp100"]["net_scope12_delta_tg"])
+    g100_er = 100.0 * u24["gwp100"]["scope2_subnational_diurnal_f65_tg"] / abs(u24["gwp100"]["scope1_v4_tg"]) if "gwp100" in u24 else 99.1
+    gtp_net = u24.get("gtp100", {}).get("net_subnational_diurnal_f65_tg", b24["grid_aeration_by_metric"]["gtp100"]["net_scope12_delta_tg"])
+    gtp_bf = u24.get("gtp100", {}).get("backfire_area_pct_subnational_diurnal_f65", 97.2)
     m_specs = [
-        ("a", f"$\\mathrm{{GWP_{{20}}}}$ ({b24['grid_aeration_by_metric']['gwp20']['net_scope12_delta_tg']:.1f} Tg)", ds["grid_aer_net_gwp20_gg_yr"].values),
-        ("b", f"$\\mathrm{{GWP_{{100}}}}$ ({b24['grid_aeration_by_metric']['gwp100']['net_scope12_delta_tg']:.2f} Tg; 99.9% eroded)", ds["grid_aer_net_gwp100_gg_yr"].values),
-        ("c", f"$\\mathrm{{GTP_{{100}}}}$ (+{b24['grid_aeration_by_metric']['gtp100']['net_scope12_delta_tg']:.1f} Tg; 97.1% backfire)", ds["grid_aer_net_gtp100_gg_yr"].values),
+        ("a", f"$\\mathrm{{GWP_{{20}}}}$ ({g20_net:.1f} Tg; subnat. diurnal)", ds["grid_aer_net_gwp20_gg_yr"].values),
+        ("b", f"$\\mathrm{{GWP_{{100}}}}$ ({g100_net:.2f} Tg; {g100_er:.1f}% eroded)", ds["grid_aer_net_gwp100_gg_yr"].values),
+        ("c", f"$\\mathrm{{GTP_{{100}}}}$ (+{gtp_net:.1f} Tg; {gtp_bf:.1f}% backfire)", ds["grid_aer_net_gtp100_gg_yr"].values),
     ]
     br_ext = [-56.0, -34.0, -28.0, 2.0]
     im_t = None
@@ -642,7 +659,7 @@ def build_fig4(ds: xr.Dataset, diag: dict) -> plt.Figure:
 
     cax_4 = ax_m_mid.inset_axes([-0.42, -0.135, 1.84, 0.062])
     cb_4 = fig.colorbar(im_t, cax=cax_4, orientation="horizontal", ticks=[-1.8, -0.9, 0.0, 0.9, 1.8], extend="both")
-    cb_4.set_label("2024 grid aeration net Scope 1+2 ($\\mathrm{Gg\\ CO_2\\text{-}eq\\ yr^{-1}}$ cell$^{-1}$; blue = cooling, red = coal backfire)", fontsize=5.0, labelpad=1.6)
+    cb_4.set_label("2024 subnational diurnal ($f_{\\mathrm{night}}=0.65$) aeration net Scope 1+2 ($\\mathrm{Gg\\ CO_2\\text{-}eq\\ yr^{-1}}$ cell$^{-1}$; blue = cooling, red = backfire)", fontsize=4.8, labelpad=1.6)
     cb_4.ax.tick_params(labelsize=4.7, width=0.4, length=2.0)
     cb_4.outline.set_linewidth(0.4)
 
@@ -666,30 +683,28 @@ def build_fig4(ds: xr.Dataset, diag: dict) -> plt.Figure:
     ax_d.plot(ef_g, np.where(e20 <= y_top, e20, np.nan), color="#67001F", lw=1.05, ls=":")
 
     ctry_pts = [
-        ("Norway", 22, 10.5, (44, -6.2)),
-        ("Brazil", 90, 12.2, (98, -0.2)),
-        ("USA", 380, 11.2, (-35, -3.5)),
-        ("Vietnam", 420, 16.5, (-95, 1.0)),
-        ("Egypt", 490, 19.2, (-30, 4.6)),
-        ("China", 550, 14.8, (12, 4.5)),
-        ("Bangladesh", 630, 12.8, (-60, -4.8)),
-        ("Indonesia", 655, 21.5, (-22, 3.8)),
-        ("India", 695, 13.5, (50, 3.8)),
+        ("Norway", 22, 10.5, (52, -6.0)),
+        ("CN-Yunnan", 107, 13.8, (88, 2.2)),
+        ("US-SRMV", 336, 11.0, (-35, -4.5)),
+        ("CN-Hubei", 436, 14.5, (-92, 4.2)),
+        ("IN-South", 575, 13.2, (-55, -5.0)),
+        ("CN-Anhui", 655, 15.8, (-28, 5.2)),
+        ("Indonesia", 655, 22.8, (-38, 4.2)),
+        ("IN-East", 855, 13.8, (-48, 5.5)),
     ]
     for cname, ef_v, e_v, (dx_t, dy_t) in ctry_pts:
-        ax_d.scatter([ef_v], [e_v], color="#2166AC" if ef_v < 150 else "#B2182B", edgecolor="white", s=22, lw=0.45, zorder=6)
-        ax_d.annotate(cname, xy=(ef_v, e_v), xytext=(ef_v + dx_t, e_v + dy_t), fontsize=4.9,
-                      fontweight="bold" if cname in ("China", "India", "Brazil", "Indonesia") else "normal",
+        ax_d.scatter([ef_v], [e_v], color="#2166AC" if ef_v < 200 else "#B2182B", edgecolor="white", s=22, lw=0.45, zorder=6)
+        ax_d.annotate(cname, xy=(ef_v, e_v), xytext=(ef_v + dx_t, e_v + dy_t), fontsize=4.6,
+                      fontweight="bold" if cname in ("CN-Anhui", "CN-Yunnan", "IN-East", "US-SRMV") else "normal",
                       ha="center", va="center", arrowprops={"arrowstyle": "-", "color": "#555555", "lw": 0.4}, zorder=7)
 
     halo = [pe.withStroke(linewidth=2.8, foreground="white")]
-    # GWP20 = 0 placed cleanly hugging the upper-right dotted curve without touching it
-    ax_d.text(742, 30.8, "$\\mathrm{GWP_{20}=0}$", fontsize=4.9, color="#67001F", ha="right", va="top", path_effects=halo, zorder=8)
-    ax_d.text(808, 8.0, "$\\mathrm{GWP_{100}=0}$", fontsize=4.9, color="#B2182B", ha="right", va="top", path_effects=halo, zorder=8)
-    ax_d.text(320, 3.5, "$\\mathrm{GTP_{100}=0}$", fontsize=4.9, color="#2166AC", ha="left", va="bottom", path_effects=halo, zorder=8)
-    ax_d.set_xlim(0, 820)
+    ax_d.text(850, 30.8, "$\\mathrm{GWP_{20}=0}$", fontsize=4.9, color="#67001F", ha="right", va="top", path_effects=halo, zorder=8)
+    ax_d.text(895, 7.2, "$\\mathrm{GWP_{100}=0}$", fontsize=4.9, color="#B2182B", ha="right", va="top", path_effects=halo, zorder=8)
+    ax_d.text(320, 3.3, "$\\mathrm{GTP_{100}=0}$", fontsize=4.9, color="#2166AC", ha="left", va="bottom", path_effects=halo, zorder=8)
+    ax_d.set_xlim(0, 910)
     ax_d.set_ylim(0, y_top)
-    ax_d.set_xlabel("National grid carbon intensity ($\\mathrm{g\\ CO_2\\ kWh^{-1}}$)")
+    ax_d.set_xlabel("Subnational grid carbon intensity ($\\mathrm{g\\ CO_2\\ kWh^{-1}}$)")
     ax_d.set_ylabel("Aeration energy ($\\mathrm{MWh\\ ha^{-1}\\ yr^{-1}}$)")
     # Frameless 2-column legend cleanly OUTSIDE ABOVE Panel d (ZERO curves can ever slice it!)
     ax_d.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.52, 1.01), fontsize=4.5, ncol=2, columnspacing=0.7, handlelength=1.0)
@@ -709,7 +724,7 @@ def build_fig4(ds: xr.Dataset, diag: dict) -> plt.Figure:
     t1_all = b24["tier1_micro_wpv_min_coverage_pct"]["global_fleet_aeration_self_sufficiency_pct"]
     t1_sub = b24["tier1_micro_wpv_min_coverage_pct"]["under_aerated_65pct_fleet_self_sufficiency_pct"]
 
-    cats_e = ["Unmitigated\nfull-cycle", "Grid-power\naeration", f"Tier-1 WPV\n({t1_all:.1f}%/{t1_sub:.1f}%)", "Tier-2 20%\nWPV+aer.", "Full WPV+\nFCR+desl."]
+    cats_e = ["Unmitigated\nfull-cycle", "Grid-power\naeration", "Off-grid solar\n(~1%)", "20% floating\nsolar + aer.", "Full solar +\nFCR + desl."]
     s1_v = [s1_un, s1_ga, s1_t1, s1_t2, s1_pk]
     s2_v = [0.0, s2_ga, 0.0, 0.0, 0.0]
     s3_v = [s3_un, s3_un, s3_un, s3_un, s3_pk]
@@ -736,106 +751,110 @@ def build_fig4(ds: xr.Dataset, diag: dict) -> plt.Figure:
     despine(ax_e)
     add_panel_label(ax_e, "e", dx=-0.20, dy=1.04)
 
-    # --- Row 3: Balanced Bottom Row — Panel f (WPV Synergy Curves 62%) + Engineering & LFP Self-Sufficiency Summary (38%) ---
-    gs_r3 = gridspec.GridSpecFromSubplotSpec(1, 2, subplot_spec=gs_root[2], width_ratios=[1.58, 1.0], wspace=0.48)
+    # --- Row 3: Panel f (Nighttime Coal Lock-In Trap Extension, +10 to +31 yr) + Panel g (20-GCM Heatwave DO Hypoxia & 20% Solar Relief) ---
+    gs_r3 = gridspec.GridSpecFromSubplotSpec(1, 2, subplot_spec=gs_root[2], width_ratios=[1.05, 1.05], wspace=0.38)
+    v42_grid = json.loads(Path("output/v4_2_subnational_diurnal_grid_diagnostics.json").read_text(encoding="utf-8"))
+    v42_hyp = json.loads(Path("output/v4_2_hypoxia_aeration_feedback_diagnostics.json").read_text(encoding="utf-8"))
+
+    # Panel f: Nighttime Coal Lock-In — GWP100 Trap Exit Delay (yr) & Peak Nighttime EF Penalty (%)
     ax_f = fig.add_subplot(gs_r3[0])
-    ws = diag["mechanism_b_grid_carbon_trap_and_wpv"]["wpv_coverage_sensitivity_2024"]
-    covs = np.array([t1_all, 15.0, 20.0, 25.0])
-    gwp_cut = np.array([
-        b24["tier1_micro_wpv_aeration_by_metric"]["gwp100"]["net_scope12_reduction_pct"],
-        ws["cov_15pct"]["net_gwp100_reduction_pct"],
-        ws["cov_20pct"]["net_gwp100_reduction_pct"],
-        ws["cov_25pct"]["net_gwp100_reduction_pct"],
-    ])
-    fw_saved = np.array([0.9, ws["cov_15pct"]["inland_freshwater_blue_water_saved_km3_yr"],
-                         ws["cov_20pct"]["inland_freshwater_blue_water_saved_km3_yr"],
-                         ws["cov_25pct"]["inland_freshwater_blue_water_saved_km3_yr"]])
-    cool_c = np.array([0.07, abs(ws["cov_15pct"]["mean_cooling_c"]), abs(ws["cov_20pct"]["mean_cooling_c"]), abs(ws["cov_25pct"]["mean_cooling_c"])])
-
-    ax_f.axvspan(0.5, 1.8, color="#E8F8F5", alpha=0.85, zorder=0)
-    ax_f.axvspan(18.5, 21.5, color="#EBF5FB", alpha=0.75, zorder=0)
-    l1, = ax_f.plot(covs, gwp_cut, color=NPG["navy"], lw=1.45, marker="o", ms=3.4, label="Scope 1+2 $\\mathrm{GWP_{100}}$ cut (%)")
-    l2, = ax_f.plot(covs, fw_saved, color=NPG["teal"], lw=1.45, marker="s", ms=3.4, label="Inland blue $\\mathrm{H_2O}$ ($\\mathrm{km^3\\ yr^{-1}}$)")
-    ax_f.set_xlabel("Floating aquavoltaics (WPV) coverage (%)")
-    ax_f.set_ylabel("Abatement (%) / Blue $\\mathrm{H_2O}$ ($\\mathrm{km^3\\ yr^{-1}}$)")
-    ax_f.set_xlim(0, 26.5)
-    ax_f.set_ylim(0, 42)
+    ssps_4 = ["SSP1-2.6", "SSP2-4.5", "SSP3-7.0", "SSP5-8.5"]
+    xf = np.arange(4)
+    ex_ann = [v42_grid["diurnal_coal_lockin_2024_2090_by_ssp"][s]["global_gwp100_trap_exit_year"]["annual_avg_f50"] for s in ssps_4]
+    ex_f65 = [v42_grid["diurnal_coal_lockin_2024_2090_by_ssp"][s]["global_gwp100_trap_exit_year"]["diurnal_f65"] for s in ssps_4]
+    ext_yr = [v42_grid["diurnal_coal_lockin_2024_2090_by_ssp"][s]["global_gwp100_trap_exit_year"]["extension_years_f65_vs_f50"] for s in ssps_4]
+    pen_65 = [v42_grid["diurnal_coal_lockin_2024_2090_by_ssp"][s]["peak_nighttime_penalty_pct_f65"] for s in ssps_4]
+    for xi, (ya, yn, dy, pn) in enumerate(zip(ex_ann, ex_f65, ext_yr, pen_65)):
+        ax_f.plot([ya, yn], [xi, xi], color=NPG["red"], lw=2.2, alpha=0.80, zorder=2, gid="pointer")
+        ax_f.text(yn + 1.2, xi, f"+{dy} yr (+{pn:.0f}%)", va="center", ha="left", fontsize=4.5, color="#8B0000", fontweight="bold")
+    ax_f.scatter(ex_ann, xf, color=NPG["navy"], s=24, zorder=4, edgecolor="white", lw=0.35, label="Annual-avg. grid ($f_{\\mathrm{night}}=0.50$)")
+    ax_f.scatter(ex_f65, xf, color=NPG["red"], marker="D", s=24, zorder=5, edgecolor="white", lw=0.35, label="Nocturnal coal lock-in ($f_{\\mathrm{night}}=0.65$)")
+    ax_f.set_yticks(xf)
+    ax_f.set_yticklabels([s.replace("SSP", "") for s in ssps_4], fontsize=5.0)
+    ax_f.invert_yaxis()
+    ax_f.set_xlim(2022, 2079)
+    ax_f.set_xlabel("Global $\\mathrm{GWP_{100}}$ trap exit year (peak EF penalty)")
+    ax_f.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.48, 1.02), ncol=1, fontsize=4.4, handletextpad=0.3)
     despine(ax_f)
+    add_panel_label(ax_f, "f", dx=-0.22, dy=1.18)
 
-    ax_f2 = ax_f.twinx()
-    l3, = ax_f2.plot(covs, cool_c, color=NPG["red"], lw=1.2, ls="--", marker="^", ms=3.4, label="Cooling $|\\Delta T|$ ($^{\\circ}\\mathrm{C}$)")
-    ax_f2.set_ylabel("Cooling $|\\Delta T|$ ($^{\\circ}\\mathrm{C}$)", color=NPG["red"])
-    ax_f2.tick_params(axis="y", colors=NPG["red"])
-    ax_f2.set_ylim(0, 2.2)
-    ax_f2.spines["top"].set_visible(False)
-
-    fw20 = b24["wpv_inland_freshwater_blue_water_saved_km3_yr"]
-    off20 = b24["wpv_inland_blue_water_offset_of_net_depletion_pct"]
-    ax_f.text(2.2, 39.2, f"Tier-1 ({t1_all:.2f}%/{t1_sub:.2f}%)", fontsize=4.6, color="#006644", fontweight="bold", va="top", ha="left")
-    ax_f.annotate(f"20% WPV: {fw20:.1f} $\\mathrm{{km^3}}$\n({off20:.1f}% offset; −{abs(ws['cov_20pct']['mean_cooling_c']):.2f} $^{{\\circ}}\\mathrm{{C}}$)",
-                  xy=(20.0, fw20), xytext=(8.8, 4.5), fontsize=4.6, color=NPG["teal"], fontweight="bold",
-                  arrowprops={"arrowstyle": "->", "color": NPG["teal"], "lw": 0.65})
-    ax_f.legend([l1, l2, l3], [l.get_label() for l in (l1, l2, l3)], frameon=False, loc="lower center", bbox_to_anchor=(0.50, 1.02), ncol=3, fontsize=4.4, columnspacing=0.6, handlelength=1.1)
-    add_panel_label(ax_f, "f", dx=-0.18, dy=1.15)
-
-    # Companion right sub-panel of f: National Grid-Erosion vs Off-Grid Micro-WPV Rescue Lollipop (eliminates empty wide space!)
+    # Panel g: 20-GCM Heatwave DO Hypoxia Emergency Aeration Surge vs 20% Floating Solar Cooling Relief
     ax_fr = fig.add_subplot(gs_r3[1])
-    c24 = b24["country_grid_trap_table"]
-    c_foc = ["China", "India", "Indonesia", "Vietnam", "Bangladesh", "Brazil"]
-    g_net = [c24[c]["net_gwp100_tg"] for c in c_foc]
-    w_net = [c24[c]["scope1_gwp100_tg"] for c in c_foc]
-    yr = np.arange(len(c_foc))
-    ax_fr.axvline(0, color="#444444", lw=0.6, ls="--", gid="bg_grid")
-    for yi, (gn, wn) in enumerate(zip(g_net, w_net)):
-        ax_fr.plot([wn, gn], [yi, yi], color="#AAAAAA", lw=1.0, zorder=2, gid="pointer")
-    ax_fr.scatter(g_net, yr, color=NPG["red"], s=20, zorder=4, edgecolor="white", lw=0.3, label="Grid aer.")
-    ax_fr.scatter(w_net, yr, color=NPG["teal"], marker="D", s=18, zorder=5, edgecolor="white", lw=0.3, label="Micro-WPV")
-    ax_fr.set_yticks(yr)
-    ax_fr.set_yticklabels(c_foc, fontsize=4.9)
-    ax_fr.invert_yaxis()
-    ax_fr.set_xlim(-17.0, 6.0)
-    ax_fr.set_xlabel("Net $\\Delta\\mathrm{GWP_{100}}$ ($\\mathrm{Tg\\ yr^{-1}}$)", fontsize=5.3)
-    ax_fr.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.54, 1.02), ncol=2, fontsize=4.5, handletextpad=0.2)
+    xg = np.arange(4)
+    wg = 0.32
+    hyp_twh = [v42_hyp["scenarios"][s]["end_century"]["ensemble_mean_field"]["extra_aeration_twh_yr"] for s in ssps_4]
+    hyp_p10 = [v42_hyp["scenarios"][s]["end_century"]["cmip6_20model_spread"]["extra_aeration_twh_yr"]["p10"] for s in ssps_4]
+    hyp_p90 = [v42_hyp["scenarios"][s]["end_century"]["cmip6_20model_spread"]["extra_aeration_twh_yr"]["p90"] for s in ssps_4]
+    hyp_pct = [v42_hyp["scenarios"][s]["end_century"]["ensemble_mean_field"]["extra_aeration_pct"] for s in ssps_4]
+    wpv_net = [max(0.0, v42_hyp["scenarios"][s]["end_century"]["wpv20_cooling_relief"]["net_extra_aeration_wpv20_twh_yr"]) for s in ssps_4]
+    wpv_off = [v42_hyp["scenarios"][s]["end_century"]["wpv20_cooling_relief"]["warming_surge_offset_pct"] for s in ssps_4]
+    yerr_lo = [max(0.0, m - lo) for m, lo in zip(hyp_twh, hyp_p10)]
+    yerr_hi = [max(0.0, hi - m) for m, hi in zip(hyp_twh, hyp_p90)]
+
+    ax_fr.bar(xg - wg / 2, hyp_twh, width=wg, color=NPG["red"], alpha=0.88, label="Heatwave hypoxia surge (20 GCMs)")
+    ax_fr.errorbar(xg - wg / 2, hyp_twh, yerr=[yerr_lo, yerr_hi], fmt="none", ecolor="#333333", elinewidth=0.65, capsize=1.3, zorder=5)
+    ax_fr.bar(xg + wg / 2, wpv_net, width=wg, color=NPG["teal"], alpha=0.90, label="Residual w/ 20% floating solar")
+    for xi, (ht, hp, hi, wo) in enumerate(zip(hyp_twh, hyp_pct, hyp_p90, wpv_off)):
+        ax_fr.text(xi - wg / 2, hi + 1.6, f"+{hp:.0f}%", ha="center", va="bottom", fontsize=4.2, color="#8B0000", fontweight="bold")
+        ax_fr.text(xi + wg / 2 + 0.08, wpv_net[xi] + 0.9, f"−{min(wo, 100):.0f}%", ha="center", va="bottom", fontsize=4.1, color="#006644", fontweight="bold")
+    ax_fr.set_xticks(xg)
+    ax_fr.set_xticklabels([s.replace("SSP", "") for s in ssps_4], fontsize=5.0)
+    ax_fr.set_xlim(-0.55, 3.65)
+    ax_fr.set_ylim(0, 32.0)
+    ax_fr.set_xlabel("2080–2099 CMIP6 scenario")
+    ax_fr.set_ylabel("Emergency aeration ($\\mathrm{TWh\\ yr^{-1}}$)")
+    ax_fr.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.48, 1.02), ncol=1, fontsize=4.4, handletextpad=0.3)
     despine(ax_fr)
-    add_panel_label(ax_fr, "g", dx=-0.28, dy=1.15)
+    add_panel_label(ax_fr, "g", dx=-0.24, dy=1.18)
     return fig
 
 
 def build_fig5(ds: xr.Dataset, diag: dict) -> plt.Figure:
-    """Fig. 5 (a-e): Polar-Cropped 1+2 Water-Carbon Maps (Ocean-Inset Bivariate Legend) + Bubble Quadrant + Pareto."""
-    fig = plt.figure(figsize=(FULL_WIDTH_IN, 6.85))
-    gs_root = gridspec.GridSpec(3, 1, height_ratios=[1.38, 1.02, 1.12], hspace=0.37)
+    """Fig. 5 (a-e): GRACE Aquifer Coupling + 34,461-Pixel HiGHS Restructuring Map + 41-Pt Convex Pareto Frontier."""
+    fig = plt.figure(figsize=(FULL_WIDTH_IN, 6.75))
+    gs_root = gridspec.GridSpec(3, 1, height_ratios=[1.38, 1.02, 1.14], hspace=0.33)
 
     lats = ds["lat"].values
     lons = ds["lon"].values
     pa = ds["pond_area_km2"].values
     valid = pa >= MIN_POND_KM2
     ch4_int = ds["baseline_ch4_intensity_g_m2_yr"].values
-    enet = ds["evap_net_fresh_mm_yr"].values
-    enet5 = ds["evap_net_fresh_ssp585_mm_yr"].values
-    mar_f = ds["pond_fraction_marine_brackish"].values
 
-    # --- Top Panel a: Full-Width Polar-Cropped 3x3 Bivariate Map (3x3 Legend embedded in empty SW Pacific ocean!) ---
+    ds_con = xr.open_dataset("data/processed/v4_hydro_land_constraints_0p25deg.nc")
+    ds_bw = xr.open_dataset("data/processed/v4_3_grace_bluewater_0p25deg.nc")
+    ds_al = xr.open_dataset("data/processed/v4_3_pixel_pareto_allocation_0p25deg.nc")
+    v43 = json.loads(Path("output/v4_3_grace_and_pareto_diagnostics.json").read_text(encoding="utf-8"))
+    dtws = ds_con["grace_dtws_theilsen_cm_yr"].values
+    enet_mo = ds_bw["enet_monthly_deficit_mm_yr"].values
+    alloc_imta = ds_al["pareto_knee_new_coastal_imta_strict_km2"].values
+    alloc_inland = ds_al["pareto_knee_new_inland_fpv_km2"].values
+    alloc_ret = ds_al["pareto_knee_retrofit_stressed_fpv_km2"].values
+    ds_con.close()
+    ds_bw.close()
+    ds_al.close()
+
+    # --- Top Panel a: Full-Width Polar-Cropped 3x3 Bivariate Map + GRACE Depletion Contours (dTWS/dt < -0.5 cm/yr) ---
     ax_m = fig.add_subplot(gs_root[0], projection=ccrs.PlateCarree())
     style_nsc_map(ax_m, is_global=False, extent=EXTENT_OVERVIEW_NO_POLES, detail="110m", fit_box=True)
 
-    v_biv = valid & np.isfinite(ch4_int) & np.isfinite(enet)
+    v_biv = valid & np.isfinite(ch4_int) & np.isfinite(enet_mo)
     c_q1, c_q2 = np.percentile(ch4_int[v_biv], [33.3, 66.7])
-    w_q1, w_q2 = np.percentile(enet[v_biv], [33.3, 66.7])
+    w_q1, w_q2 = np.percentile(enet_mo[v_biv], [33.3, 66.7])
     c_bin = np.digitize(ch4_int, [c_q1, c_q2])
-    w_bin = np.digitize(enet, [w_q1, w_q2])
+    w_bin = np.digitize(enet_mo, [w_q1, w_q2])
     rgba = np.zeros((len(lats), len(lons), 4), dtype=np.float32)
     hex_to_rgb = {h: mpl.colors.to_rgb(h) for h in BIVARIATE_3X3.ravel()}
     for ci in range(3):
         for wi in range(3):
             m = v_biv & (c_bin == ci) & (w_bin == wi)
-            rgb = hex_to_rgb[BIVARIATE_3X3[ci, wi]]
-            rgba[m, :3] = rgb
+            rgba[m, :3] = hex_to_rgb[BIVARIATE_3X3[ci, wi]]
             rgba[m, 3] = 0.96
     ax_m.pcolormesh(lons, lats, rgba, transform=ccrs.PlateCarree(), shading="auto", rasterized=True, zorder=2)
+    # Overlay crisp GRACE groundwater depletion funnel contours (dTWS/dt = -0.5 cm yr-1)
+    ax_m.contour(lons, lats, np.where(np.isfinite(dtws), dtws, 0.0), levels=[-0.5],
+                 colors=["#4A148C"], linewidths=0.45, linestyles="-", transform=ccrs.PlateCarree(), zorder=3)
     add_panel_label(ax_m, "a", dx=-0.02, dy=1.02)
 
-    # Embedded 3x3 Bivariate Legend inside pure South Pacific ocean corner (zero land overlap, zero wasted column!)
     ax_leg = ax_m.inset_axes([0.055, 0.14, 0.115, 0.34])
     ax_leg.set_facecolor((1, 1, 1, 0.92))
     for ci in range(3):
@@ -853,106 +872,112 @@ def build_fig5(ds: xr.Dataset, diag: dict) -> plt.Figure:
     for sp in ax_leg.spines.values():
         sp.set_linewidth(0.4)
 
-    # --- Middle Row: Panels b & c (1x2 Polar-Cropped Active Water Belt Maps — 1.8x Larger Land!) ---
+    # --- Middle Row: Panel b (Seasonal Blue-Water + GRACE Contours) & Panel c (34,461-Pixel HiGHS Allocation Map!) ---
     gs_mid = gridspec.GridSpecFromSubplotSpec(1, 2, subplot_spec=gs_root[1], wspace=0.05)
 
     ax_mb = fig.add_subplot(gs_mid[0], projection=ccrs.PlateCarree())
     style_nsc_map(ax_mb, is_global=False, extent=EXTENT_WATER_ACTIVE, detail="110m", fit_box=True)
-    im_w = ax_mb.pcolormesh(lons, lats, np.where(valid & (enet > 10.0), enet, np.nan), cmap=CMAP_WATER, vmin=0, vmax=2000,
+    im_w = ax_mb.pcolormesh(lons, lats, np.where(valid & (enet_mo > 10.0), enet_mo, np.nan), cmap=CMAP_WATER, vmin=0, vmax=2000,
                             transform=ccrs.PlateCarree(), shading="auto", rasterized=True, zorder=2)
+    ax_mb.contour(lons, lats, np.where(np.isfinite(dtws), dtws, 0.0), levels=[-0.5],
+                  colors=["#4A148C"], linewidths=0.45, transform=ccrs.PlateCarree(), zorder=3)
+    grace_line = mpl.lines.Line2D([], [], color="#4A148C", lw=0.75, label="GRACE < −0.5 cm yr⁻¹")
+    ax_mb.legend(handles=[grace_line], frameon=True, facecolor=(1, 1, 1, 0.93), edgecolor="#CCCCCC",
+                 loc="lower left", bbox_to_anchor=(0.015, 0.03), fontsize=4.1, handlelength=1.0, borderpad=0.22)
     cax_wb = ax_mb.inset_axes([0.11, -0.145, 0.78, 0.068])
     cb_w = fig.colorbar(im_w, cax=cax_wb, orientation="horizontal")
-    cb_w.set_label("Baseline net blue-water loss ($\\mathrm{mm\\ yr^{-1}}$)", fontsize=4.9, labelpad=1.5)
+    cb_w.set_label("Seasonal net blue-water deficit ($\\mathrm{mm\\ yr^{-1}}$; 56.2% in unsafe aquifers)", fontsize=4.6, labelpad=1.5)
     cb_w.ax.tick_params(labelsize=4.6, width=0.4, length=2.0)
     cb_w.outline.set_linewidth(0.4)
     ax_mb.text(0.0, 1.03, "b", transform=ax_mb.transAxes, fontsize=8.5, fontweight="bold", va="bottom", ha="left")
-    ax_mb.text(0.06, 1.04, "Inland net blue-water depletion (48.65 $\\mathrm{km^3\\ yr^{-1}}$)", transform=ax_mb.transAxes, fontsize=4.9, va="bottom", ha="left", color="#333333")
+    ax_mb.text(0.06, 1.04, "Seasonal blue-water (59.8 $\\mathrm{km^3}$; IGP/NCP 57–60% dry 4 mo)", transform=ax_mb.transAxes, fontsize=4.5, va="bottom", ha="left", color="#333333")
 
     ax_mc = fig.add_subplot(gs_mid[1], projection=ccrs.PlateCarree())
     style_nsc_map(ax_mc, is_global=False, extent=EXTENT_WATER_ACTIVE, detail="110m", fit_box=True)
-    d_evap = np.maximum(0.0, enet5 - enet)
-    im_dw = ax_mc.pcolormesh(lons, lats, np.where(valid & (d_evap > 5.0), d_evap, np.nan), cmap=CMAP_CH4, vmin=0, vmax=450,
-                             transform=ccrs.PlateCarree(), shading="auto", rasterized=True, zorder=2)
-    # Double-layer crisp halo (white outline under vivid #008B8B teal corridor) for unmistakable zero-mangrove IMTA visibility!
     from scipy.ndimage import binary_dilation
-    imta_core = binary_dilation(valid & (mar_f > 0.0005), iterations=1)
-    imta_halo = binary_dilation(imta_core, iterations=1) & (~imta_core)
-    ax_mc.pcolormesh(lons, lats, np.where(imta_halo, 1.0, np.nan), cmap=mpl.colors.ListedColormap(["#FFFFFF"]),
-                     transform=ccrs.PlateCarree(), shading="auto", rasterized=True, zorder=3)
-    ax_mc.pcolormesh(lons, lats, np.where(imta_core, 1.0, np.nan), cmap=mpl.colors.ListedColormap(["#008B8B"]),
-                     transform=ccrs.PlateCarree(), shading="auto", rasterized=True, zorder=3.5)
-    imta_patch = mpatches.Patch(facecolor="#008B8B", edgecolor="#FFFFFF", lw=0.6, label="Zero-mangrove coastal IMTA")
-    ax_mc.legend(handles=[imta_patch], frameon=True, facecolor=(1, 1, 1, 0.94), edgecolor="#CCCCCC",
-                 loc="lower left", bbox_to_anchor=(0.015, 0.03), fontsize=4.3, handlelength=1.0, borderpad=0.25)
-    cax_wc = ax_mc.inset_axes([0.11, -0.145, 0.78, 0.068])
-    cb_dw = fig.colorbar(im_dw, cax=cax_wc, orientation="horizontal")
-    cb_dw.set_label("SSP5-8.5 $\\Delta$blue-water ($\\mathrm{mm\\ yr^{-1}}$; teal = IMTA)", fontsize=4.9, labelpad=1.5)
-    cb_dw.ax.tick_params(labelsize=4.6, width=0.4, length=2.0)
-    cb_dw.outline.set_linewidth(0.4)
+    m_imta = binary_dilation(alloc_imta > 0.05, iterations=1)
+    m_ret = binary_dilation(alloc_ret > 0.05, iterations=1) & (~m_imta)
+    m_inl = binary_dilation(alloc_inland > 0.05, iterations=1) & (~m_imta) & (~m_ret)
+    # 1 = Aquifer-safe inland expansion (navy), 2 = Stressed-pond 20% solar retrofit (vermilion), 3 = Zero-mangrove/zero-crop coastal IMTA (teal)
+    cat_map = np.full(alloc_imta.shape, np.nan, dtype=np.float32)
+    cat_map[m_inl] = 1.0
+    cat_map[m_ret] = 2.0
+    cat_map[m_imta] = 3.0
+    cmap_alloc = mpl.colors.ListedColormap([NPG["navy"], NPG["red"], "#008B8B"])
+    ax_mc.pcolormesh(lons, lats, cat_map, cmap=cmap_alloc, vmin=0.5, vmax=3.5,
+                     transform=ccrs.PlateCarree(), shading="auto", rasterized=True, zorder=2.5)
+    h_a1 = mpatches.Patch(facecolor="#008B8B", label="Zero-crop saline IMTA")
+    h_a2 = mpatches.Patch(facecolor=NPG["red"], label="GRACE/BWS solar retrofit")
+    h_a3 = mpatches.Patch(facecolor=NPG["navy"], label="Safe inland expansion")
+    ax_mc.legend(handles=[h_a1, h_a2, h_a3], frameon=True, facecolor=(1, 1, 1, 0.94), edgecolor="#CCCCCC",
+                 loc="lower left", bbox_to_anchor=(0.015, 0.03), fontsize=3.9, handlelength=0.9, borderpad=0.22, labelspacing=0.18)
     ax_mc.text(0.0, 1.03, "c", transform=ax_mc.transAxes, fontsize=8.5, fontweight="bold", va="bottom", ha="left")
-    ax_mc.text(0.06, 1.04, "Warming water stress (+23.3%) & non-mangrove IMTA", transform=ax_mc.transAxes, fontsize=4.9, va="bottom", ha="left", color="#333333")
+    ax_mc.text(0.06, 1.04, "34,461-pixel optimal allocation (0 ha mangrove & cropland)", transform=ax_mc.transAxes, fontsize=4.5, va="bottom", ha="left", color="#333333")
 
-    # --- Bottom Row: Panel d (Bubble Quadrant) + Panel e (Zero-Occlusion 40-Pt Convex Pareto Frontier) ---
+    # --- Bottom Row: Panel d (Bubble Quadrant) + Panel e (41-Pt Pixel HiGHS Convex Pareto + 200 MC Cloud + 4 Milestones) ---
     gs_bot = gridspec.GridSpecFromSubplotSpec(1, 2, subplot_spec=gs_root[2], wspace=0.28)
 
     ax_d = fig.add_subplot(gs_bot[0])
     mc = diag["mechanism_c_blue_water_and_pareto"]
     systems = [
-        ("Arid/semi-arid\ninland finfish", 17.6, mc["ch4_intensity_fresh_kg_per_kg_protein"] * 1.15, 1.9, NPG["red"], (17.6, 1.38)),
-        ("Humid inland\nfinfish", 6.5, mc["ch4_intensity_fresh_kg_per_kg_protein"] * 0.95, 2.5, NPG["salmon"], (10.5, 1.88)),
-        ("Inland WPV+\naeration finfish", 5.3, mc["ch4_intensity_fresh_kg_per_kg_protein"] * 0.48, 1.7, NPG["navy"], (13.8, 0.92)),
-        ("Coastal brackish\nshrimp", 0.3, mc["ch4_intensity_marine_kg_per_kg_protein"] * 1.15, 1.4, NPG["cyan"], (14.2, 0.50)),
-        ("Coastal non-mangrove\nbrackish IMTA", 0.15, mc["ch4_intensity_marine_kg_per_kg_protein"] / 1.18, 1.6, NPG["teal"], (14.2, 0.10)),
+        ("Arid/GRACE\ninland finfish", 17.6, mc["ch4_intensity_fresh_kg_per_kg_protein"] * 1.15, 1.9, NPG["red"], (17.6, 1.48)),
+        ("Humid inland\nfinfish", 6.5, mc["ch4_intensity_fresh_kg_per_kg_protein"] * 0.95, 2.5, NPG["salmon"], (10.5, 2.02)),
+        ("Inland solar-aerated\nfinfish", 5.3, mc["ch4_intensity_fresh_kg_per_kg_protein"] * 0.48, 1.7, NPG["navy"], (14.2, 0.98)),
+        ("Coastal brackish\nshrimp", 0.3, mc["ch4_intensity_marine_kg_per_kg_protein"] * 1.15, 1.4, NPG["cyan"], (14.2, 0.52)),
+        ("Zero-crop saline\ncoastal IMTA", 0.15, mc["ch4_intensity_marine_kg_per_kg_protein"] / 1.18, 1.6, NPG["teal"], (14.2, 0.10)),
     ]
-    ax_d.axhspan(0, 0.62, xmin=0, xmax=0.30, color="#E8F8F5", alpha=0.85, zorder=0)
-    ax_d.text(0.15, 0.58, "Low-water, low-$\\mathrm{CH_4}$\nsafe zone", fontsize=4.8, color="#006644", fontweight="bold", va="top", ha="left")
+    ax_d.axhspan(0, 0.65, xmin=0, xmax=0.30, color="#E8F8F5", alpha=0.85, zorder=0)
+    ax_d.text(0.15, 0.61, "Low-water, low-$\\mathrm{CH_4}$\nsafe zone", fontsize=4.8, color="#006644", fontweight="bold", va="top", ha="left")
     for sname, wf, cf, sz, col, (tx, ty) in systems:
         ax_d.scatter([wf], [cf], s=sz * 52, color=col, alpha=0.84, edgecolor="#222222", lw=0.5, zorder=4)
-        ax_d.annotate(sname, xy=(wf, cf), xytext=(tx, ty), fontsize=4.8, ha="center", va="center",
+        ax_d.annotate(sname, xy=(wf, cf), xytext=(tx, ty), fontsize=4.7, ha="center", va="center",
                       arrowprops={"arrowstyle": "-", "color": "#666666", "lw": 0.42, "shrinkA": 4, "shrinkB": 5, "connectionstyle": "arc3,rad=0.06"}, zorder=5)
     ax_d.set_xlim(-1.0, 21.8)
-    ax_d.set_ylim(-0.08, 2.25)
+    ax_d.set_ylim(-0.08, 2.38)
     ax_d.set_xlabel("Net blue-water footprint ($\\mathrm{m^3\\ H_2O\\ kg^{-1}\\ protein}$)")
     ax_d.set_ylabel("$\\mathrm{CH_4}$ footprint ($\\mathrm{kg\\ CH_4\\ kg^{-1}\\ protein}$)")
     despine(ax_d)
     add_panel_label(ax_d, "d", dx=-0.24, dy=1.08)
 
-    # Panel e: Zero-Occlusion 40-Pt Convex Pareto Frontier (BAU strictly BELOW red X; dotted line strictly <= y_knee!)
+    # Panel e: 41-Point Pixel-Level HiGHS Convex Pareto Frontier + 200 MC Suboptimal Cloud + 4 Milestones!
     ax_e = fig.add_subplot(gs_bot[1])
-    bau_c, bau_w = mc["pareto_bau_new_ch4_tg_yr"], mc["pareto_bau_new_blue_water_km3_yr"]
-    knee = mc["pareto_knee_optimal"]
-    pure_in = mc["pareto_pure_inland_wpv"]
-    pts = mc["pareto_frontier_points"]
-    cloud = mc.get("pareto_suboptimal_cloud", [])
+    po = v43["pixel_pareto_optimization"]
+    bau = po["benchmarks"]["bau_proportional_expansion"]
+    inlf = po["benchmarks"]["pure_inland_fpv_aquifer_safe"]
+    half_c = po["benchmarks"].get("conservative_50pct_coastal_saline")
+    pts = po["primary_strict_zero_cropland"]["pareto_41_points"]
+    knee = po["primary_strict_zero_cropland"]["pareto_knee"]
+    cloud = po["mc_200_feasible_suboptimal_cloud"]
 
-    if cloud:
-        ax_e.scatter([p["blue_water_km3_yr"] for p in cloud], [p["ch4_tg_yr"] for p in cloud],
-                     color="#9EB8C5", s=6.5, alpha=0.38, edgecolors="none", zorder=2, label="Feasible suboptimal portfolios")
-    w_fr = np.array([p["blue_water_km3_yr"] for p in pts])
-    c_fr = np.array([p["ch4_tg_yr"] for p in pts])
-    ax_e.plot(w_fr, c_fr, color=NPG["teal"], lw=1.75, label="Zero-mangrove Pareto frontier", zorder=4)
-    # Dotted cap line STRICTLY bounded below y_knee (NEVER pokes upward into legend!)
-    ax_e.plot([knee["blue_water_km3_yr"], knee["blue_water_km3_yr"]], [0.32, knee["ch4_tg_yr"]], color="#006D2C", lw=0.75, ls=":", gid="bg_grid")
+    ax_e.axvline(0.0, color="#666666", lw=0.55, ls="--", zorder=1, gid="bg_grid")
+    ax_e.scatter([p["water_net_delta_km3_yr"] for p in cloud], [p["ch4_net_delta_tg_yr"] for p in cloud],
+                 color="#9EB8C5", s=6.5, alpha=0.40, edgecolors="none", zorder=2, label="200 feasible MC portfolios")
+    w_fr = np.array([p["water_net_delta_km3_yr"] for p in pts])
+    c_fr = np.array([p["ch4_net_delta_tg_yr"] for p in pts])
+    ax_e.plot(w_fr, c_fr, color=NPG["teal"], lw=1.9, label="41-pt pixel Pareto frontier", zorder=4)
 
-    ax_e.scatter([bau_w], [bau_c], color=NPG["red"], s=40, marker="X", zorder=6, label="BAU expansion")
-    ax_e.scatter([pure_in["blue_water_km3_yr"]], [pure_in["ch4_tg_yr"]], color=NPG["navy"], s=30, marker="s", zorder=6, label="Inland WPV only")
-    ax_e.scatter([knee["blue_water_km3_yr"]], [knee["ch4_tg_yr"]], color="#006D2C", s=62, marker="*", edgecolor="#111111", lw=0.4, zorder=7, label="Pareto knee optimal")
+    ax_e.scatter([bau["water_net_delta_km3_yr"]], [bau["ch4_net_delta_tg_yr"]], color=NPG["red"], s=42, marker="X", zorder=6, label="BAU (+4.76 Tg, +26.9 $\\mathrm{km^3}$)")
+    ax_e.scatter([inlf["water_net_delta_km3_yr"]], [inlf["ch4_net_delta_tg_yr"]], color=NPG["navy"], s=30, marker="s", zorder=6, label="Safe inland solar only")
+    if half_c is not None:
+        ax_e.scatter([half_c["water_net_delta_km3_yr"]], [half_c["ch4_net_delta_tg_yr"]], color=NPG["ochre"], s=32, marker="^", edgecolor="#222222", lw=0.35, zorder=6, label="50% saline cap (~22.5k $\\mathrm{km^2}$)")
+    ax_e.scatter([knee["water_net_delta_km3_yr"]], [knee["ch4_net_delta_tg_yr"]], color="#006D2C", s=64, marker="*", edgecolor="#111111", lw=0.4, zorder=7, label="Zero-crop Pareto knee")
 
-    # BAU annotation strictly BELOW red X in wide open white space (zero green line touching 'B'!)
-    ax_e.annotate(f"BAU (+{mc['pareto_expansion_target_mt_protein_yr']:.2f} Mt protein)\n{bau_c:.2f} Tg $\\mathrm{{CH_4}}$, {bau_w:.1f} $\\mathrm{{km^3}}$",
-                  xy=(bau_w, bau_c - 0.08), xytext=(17.9, 2.02), fontsize=4.7, color=NPG["red"], ha="center", va="center",
-                  bbox={"boxstyle": "round,pad=0.14", "facecolor": "white", "edgecolor": "#F4A582", "alpha": 0.94, "lw": 0.4},
-                  arrowprops={"arrowstyle": "->", "color": NPG["red"], "lw": 0.7})
-    ax_e.annotate(f"Pareto knee (0 ha mangrove loss)\n$\\mathrm{{CH_4}}$ −{knee['ch4_reduction_vs_bau_pct']:.1f}%, $\\mathrm{{H_2O}}$ −{knee['water_reduction_vs_bau_pct']:.1f}%\n({knee['coastal_imta_share_pct']:.1f}% IMTA + {knee['wpv_inland_share_pct']:.1f}% WPV)",
-                  xy=(knee["blue_water_km3_yr"] + 0.15, knee["ch4_tg_yr"] - 0.05), xytext=(13.5, 0.78), fontsize=4.6, color="#005A32", fontweight="bold", ha="center", va="center",
-                  bbox={"boxstyle": "round,pad=0.16", "facecolor": "white", "edgecolor": "#006D2C", "lw": 0.45},
-                  arrowprops={"arrowstyle": "->", "color": "#006D2C", "lw": 0.75})
+    ax_e.annotate(f"BAU (+2.73 Mt)\n+{bau['ch4_net_delta_tg_yr']:.2f} Tg, +{bau['water_net_delta_km3_yr']:.1f} $\\mathrm{{km^3}}$",
+                  xy=(bau["water_net_delta_km3_yr"], bau["ch4_net_delta_tg_yr"] - 0.12), xytext=(22.2, 3.25),
+                  fontsize=4.4, color=NPG["red"], ha="center", va="center",
+                  bbox={"boxstyle": "round,pad=0.12", "facecolor": "white", "edgecolor": "#F4A582", "alpha": 0.94, "lw": 0.4},
+                  arrowprops={"arrowstyle": "->", "color": NPG["red"], "lw": 0.65})
+    ax_e.annotate(f"Pareto knee (0 ha mangrove/crop)\n$\\mathrm{{CH_4}}$ −{knee['ch4_reduction_vs_bau_pct']:.1f}% (exp. −{knee['ch4_expansion_reduction_vs_bau_pct']:.1f}%)\nNet $\\mathrm{{H_2O}}$ {knee['water_net_delta_km3_yr']:.2f} $\\mathrm{{km^3}}$ (GRACE {knee['grace_net_bluewater_delta_km3_yr']:.2f})",
+                  xy=(knee["water_net_delta_km3_yr"] + 0.3, knee["ch4_net_delta_tg_yr"] + 0.05), xytext=(15.5, 0.88),
+                  fontsize=4.2, color="#005A32", fontweight="bold", ha="center", va="center",
+                  bbox={"boxstyle": "round,pad=0.14", "facecolor": "white", "edgecolor": "#006D2C", "lw": 0.45},
+                  arrowprops={"arrowstyle": "->", "color": "#006D2C", "lw": 0.70})
 
-    ax_e.set_xlim(1.5, bau_w * 1.15)
-    ax_e.set_ylim(0.32, bau_c * 1.24)
-    ax_e.set_xlabel("New net blue-water depletion ($\\mathrm{km^3\\ H_2O\\ yr^{-1}}$)")
-    ax_e.set_ylabel("New full-cycle $\\mathrm{CH_4}$ ($\\mathrm{Tg\\ CH_4\\ yr^{-1}}$)")
-    ax_e.legend(frameon=False, loc="upper left", fontsize=4.4, handlelength=1.0, labelspacing=0.22)
+    ax_e.set_xlim(-3.8, bau["water_net_delta_km3_yr"] * 1.12)
+    ax_e.set_ylim(-0.15, bau["ch4_net_delta_tg_yr"] * 1.18)
+    ax_e.set_xlabel("Net $\\Delta$blue-water ($\\mathrm{km^3\\ H_2O\\ yr^{-1}}$; <0 = net saving)")
+    ax_e.set_ylabel("Net $\\Delta\\mathrm{CH_4}$ ($\\mathrm{Tg\\ CH_4\\ yr^{-1}}$)")
+    ax_e.legend(frameon=False, loc="upper left", fontsize=4.0, handlelength=0.9, labelspacing=0.18)
     despine(ax_e)
     add_panel_label(ax_e, "e", dx=-0.22, dy=1.08)
     return fig
@@ -971,8 +996,8 @@ def build_fig6(ds: xr.Dataset, diag: dict) -> plt.Figure:
     # --- Row 1: Panels a, b, c, d (2x2 Polar-Cropped Progressive 4-Lever SSP5-8.5 Mitigation Map Array!) ---
     gs_maps = gridspec.GridSpecFromSubplotSpec(2, 2, subplot_spec=gs_root[0], hspace=0.22, wspace=0.04)
     mit_specs = [
-        (0, 0, "a", "Tier-1 micro-WPV zero-carbon aeration", "ssp585_mit_tier1_gwp100_gg_yr", "−22%"),
-        (0, 1, "b", "+ Tier-2 20% WPV shading cooling", "ssp585_mit_tier2_gwp100_gg_yr", "−35%"),
+        (0, 0, "a", "Off-grid solar (~1%) zero-carbon aeration", "ssp585_mit_tier1_gwp100_gg_yr", "−22%"),
+        (0, 1, "b", "+ 20% floating solar (aquavoltaics) cooling", "ssp585_mit_tier2_gwp100_gg_yr", "−35%"),
         (1, 0, "c", "+ Precision FCR & off-season desludging", "ssp585_mit_fcr_desl_gwp100_gg_yr", "−48%"),
         (1, 1, "d", "+ Zero-mangrove coastal IMTA (full package)", "ssp585_mit_avoided_gwp100_gg_yr", "−62%"),
     ]
@@ -1042,7 +1067,7 @@ def build_fig6(ds: xr.Dataset, diag: dict) -> plt.Figure:
     ax_e.set_yticklabels([t[1] for t in y_ticks_r], fontsize=5.1)
     ax_e.set_xlim(0, 49)
     ax_e.set_ylim(-0.15, len(ridges) * 1.08)
-    ax_e.set_xlabel("$N=20,000$ MC full-cycle $\\mathrm{CH_4}$ ($\\mathrm{Tg\\ yr^{-1}}$)")
+    ax_e.set_xlabel("N = 20,000 MC full-cycle $\\mathrm{CH_4}$ ($\\mathrm{Tg\\ yr^{-1}}$)")
     despine(ax_e, left=False)
     add_panel_label(ax_e, "e", dx=-0.34, dy=1.08)
 
@@ -1100,13 +1125,13 @@ def build_fig6(ds: xr.Dataset, diag: dict) -> plt.Figure:
     ax_g.plot(years, y_coal, color="#8B0000", lw=1.15, ls="--", label="SSP2-4.5 + Coal-grid aeration")
     ax_g.plot(years, y_ssp2, color=NPG["dark"], lw=1.35, label="SSP2-4.5 BAU")
 
-    ax_g.fill_between(years, y_w1, y_ssp2, color=NPG["cyan"], alpha=0.65, label="Tier-1 micro-WPV aeration")
-    ax_g.fill_between(years, y_w2, y_w1, color=NPG["navy"], alpha=0.60, label="Tier-2 20% WPV cooling")
+    ax_g.fill_between(years, y_w1, y_ssp2, color=NPG["cyan"], alpha=0.65, label="Off-grid solar (~1%) aeration")
+    ax_g.fill_between(years, y_w2, y_w1, color=NPG["navy"], alpha=0.60, label="20% floating solar cooling")
     ax_g.fill_between(years, y_w3, y_w2, color=NPG["teal"], alpha=0.65, label="FCR + off-season desludging")
     ax_g.fill_between(years, y_w4, y_w3, color="#006D2C", alpha=0.75, label="Zero-mangrove coastal IMTA")
     ax_g.plot(years, y_w4, color="#00441B", lw=1.45, zorder=5)
 
-    ax_g.text(2011.5, 118, "Climate-safe blue-food space\n(<2000–2019 baseline: 263.5 Tg)", fontsize=5.0, color="#005A32", fontweight="bold")
+    ax_g.text(2011.5, 118, f"Climate-safe blue-food space\n(<2000–2019 baseline: {y_ssp2[0]:.1f} Tg)", fontsize=5.0, color="#005A32", fontweight="bold")
     ax_g.text(2089.0, y_w4[-1] - 28, f"−66% vs BAU ({y_w4[-1]:.0f} Tg)", ha="right", va="top", fontsize=5.0, color="#00441B", fontweight="bold")
     ax_g.set_xlim(2010, 2090)
     ax_g.set_ylim(0, max(y_ssp5) * 1.12)
@@ -1120,12 +1145,12 @@ def build_fig6(ds: xr.Dataset, diag: dict) -> plt.Figure:
 
 def main() -> list[str]:
     apply_nsc_rcparams()
-    diag = json.loads(Path("output/v2_flagship_diagnostics.json").read_text(encoding="utf-8"))
-    df_master = pd.read_csv("data/processed/master_aquaculture_flux.csv")
-    ds_grid = xr.open_dataset("output/v2_flagship_gridded_outputs.nc")
+    diag = json.loads(Path("output/v4_flagship_diagnostics.json").read_text(encoding="utf-8"))
+    df_master = pd.read_csv("data/processed/master_aquaculture_flux_v2.csv")
+    ds_grid = xr.open_dataset("output/v4_flagship_gridded_outputs.nc")
     ds_temp = xr.open_dataset("data/processed/cmip6_20model_tas_0p25deg.nc")
 
-    print("[PHASE V2.5-VISUAL] Rendering 6 Multi-Map Zero-Repeat Nature Water Main Figures (21 maps total)...")
+    print("[PHASE V4.4-VISUAL] Rendering 6 Multi-Map Nature Water Main Figures on V4 SSOT (176 sites)...")
     all_warns: list[str] = []
     specs = [
         ("Fig1_Global_Hybrid_Mask_and_FullCycle_Budget", lambda: build_fig1(ds_grid, diag)),

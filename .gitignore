@@ -24,6 +24,8 @@ manuscript/*.synctex.gz
 *.zip
 *.tar.gz
 s44221-025-00532-6.pdf
+Springer Nature LaTeX template.pdf
+rerferences/
 PROMPT_STAGE*.md
 GEMINI.md
 

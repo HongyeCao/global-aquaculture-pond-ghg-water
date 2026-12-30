@@ -1,7 +1,7 @@
 {
   "title": "Data and code for: Grid carbon traps and water penalties reshape global aquaculture climate mitigation",
   "upload_type": "dataset",
-  "description": "<p>Archival data and reproducible software package accompanying the manuscript <em>Grid carbon traps and water penalties reshape global aquaculture climate mitigation</em>. This archive provides: (1) the SHA-256 locked, human-audited global multi-gas aquaculture pond flux synthesis (<code>master_aquaculture_flux.csv</code>, <code>master_aquaculture_flux.sha256</code>, <code>data_exclusion_log.csv</code>, <code>supplementary_rice_aquaculture_coculture.csv</code>, <code>supplementary_offseason_drainage.csv</code>); (2) the 0.25&deg; &times; 0.25&deg; Global Hybrid Coastal&ndash;Inland Pond mask (<code>ghcip_global_pond_mask_0p25deg.nc</code>, HydroLAKES &lt;10 km&sup2; overlap-deducted); (3) gridded baseline and 20-model CMIP6 SSP1-2.6 to SSP5-8.5 full-cycle GHG, Scope 2 electricity, floating aquavoltaic (WPV), and Penman&ndash;Monteith blue-water outputs (<code>v2_flagship_gridded_outputs.nc</code> and <code>v2_flagship_diagnostics.json</code>); (4) the multi-sheet <code>Source_Data.xlsx</code> covering all 26 Main, Extended Data, and Supplementary figures; and (5) the complete <code>Supplementary_Software_v1.0.0.zip</code> Python pipeline and 23-test physics/QA suite.</p><p><strong>Licensing:</strong> Derived datasets and <code>Source_Data.xlsx</code> are released under CC-BY-4.0; source code and test suites are released under the MIT License.</p>",
+  "description": "<p>Archival data and reproducible software package (version 1.1.0) accompanying the manuscript <em>Grid carbon traps and water penalties reshape global aquaculture climate mitigation</em>. This archive provides: (1) the SHA-256 locked, human-audited global multi-gas aquaculture pond flux synthesis expanded to 176 dedicated aquaculture pond sites across 10 countries (<code>master_aquaculture_flux_v2.csv</code>, <code>master_aquaculture_flux_v2.sha256</code>, plus legacy v1 118-site benchmark <code>master_aquaculture_flux.csv</code> and <code>.sha256</code>), independent three-tier controls for 188 unfed agricultural farm ponds (<code>supplementary_agricultural_farm_ponds.csv</code>), 31 seasonal rice&ndash;fish co-culture sites (<code>supplementary_rice_aquaculture_coculture.csv</code>), off-season drainage syntheses (<code>supplementary_offseason_drainage.csv</code>) and complete screening logs (<code>data_exclusion_log.csv</code>); (2) the 0.25&deg; &times; 0.25&deg; Global Hybrid Coastal&ndash;Inland Pond mask (<code>ghcip_global_pond_mask_0p25deg.nc</code>, HydroLAKES &lt;10 km&sup2; overlap-deducted) and hydrological/land-constraint grids combining NASA GRACE/GRACE-FO 2002&ndash;2024 water storage trends, WRI Aqueduct 4.0 baseline water stress, ESA WorldCover/GMW v3 mangrove masks, WDPA protected areas and coastal saline lowland caps (<code>v4_hydro_land_constraints_0p25deg.nc</code>); (3) gridded subnational diurnal electricity grid intensities (China 31 provinces, India CEA v22.0, US EPA eGRID, Ember 2024; <code>v4_2_subnational_grid_ef_0p25deg.nc</code>), 20-GCM CMIP6 Benson&ndash;Krause dissolved-oxygen hypoxia aeration feedback grids (<code>v4_2_hypoxia_feedback_0p25deg.nc</code>), GRACE-coupled monthly FAO-56 Penman&ndash;Monteith blue-water deficits (<code>v4_3_grace_bluewater_0p25deg.nc</code>), 34,461-cell zero-mangrove/zero-cropland HiGHS optimal spatial allocations (<code>v4_3_pixel_pareto_allocation_0p25deg.nc</code>) and unified 20-GCM full-cycle GHG outputs (<code>v4_flagship_gridded_outputs.nc</code>, <code>v4_flagship_diagnostics.json</code>, <code>v4_3_grace_and_pareto_diagnostics.json</code>); (4) the multi-sheet <code>Source_Data.xlsx</code> covering all 26 Main, Extended Data and Supplementary figures; and (5) the complete <code>Supplementary_Software_v1.1.0.zip</code> Python pipeline and 38-test physics/hydrology/QA suite.</p><p><strong>Licensing:</strong> Derived datasets and <code>Source_Data.xlsx</code> are released under CC-BY-4.0; source code and test suites are released under the MIT License.</p>",
   "creators": [
     {
       "name": "Cao, Hongye",
@@ -11,7 +11,7 @@
   ],
   "access_right": "open",
   "license": "cc-by-4.0",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "language": "eng",
   "keywords": [
     "aquaculture ponds",
@@ -19,17 +19,19 @@
     "methane",
     "nitrous oxide",
     "carbon dioxide",
-    "floating photovoltaics",
+    "floating solar photovoltaics",
     "aquavoltaics",
-    "grid carbon intensity",
+    "subnational electricity grid",
+    "nocturnal coal lock-in",
+    "GRACE groundwater depletion",
     "blue water footprint",
     "Penman-Monteith",
     "CMIP6",
-    "global hydrology"
+    "spatial optimization"
   ],
   "related_identifiers": [
     {
-      "identifier": "https://github.com/HongyeCao/global-aquaculture-pond-ghg-water/tree/v1.0.0",
+      "identifier": "https://github.com/HongyeCao/global-aquaculture-pond-ghg-water/tree/v1.1.0",
       "relation": "isSupplementedBy",
       "resource_type": "software"
     },
@@ -44,5 +46,5 @@
       "resource_type": "dataset"
     }
   ],
-  "notes": "Software code is licensed under MIT; derived datasets and Source_Data.xlsx are licensed under CC-BY-4.0. SHA-256 of master_aquaculture_flux.csv: 29ac7e5ed67e23721e4ebd6d422a6fb33f084ca0b52853657dff3fefa4a399e0."
+  "notes": "Software code is licensed under MIT; derived datasets and Source_Data.xlsx are licensed under CC-BY-4.0. SHA-256 of master_aquaculture_flux_v2.csv (176 sites): cfaac46b2024583f5b1e68bc079cd6d2971b95e4302d9d4567aa6dd05d02bd09. SHA-256 of legacy master_aquaculture_flux.csv (118 sites): 29ac7e5ed67e23721e4ebd6d422a6fb33f084ca0b52853657dff3fefa4a399e0."
 }

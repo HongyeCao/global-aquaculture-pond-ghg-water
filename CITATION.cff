@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this software or dataset, please cite it using the metadata below."
 type: software
 title: "Grid carbon traps and water penalties reshape global aquaculture climate mitigation"
-version: "1.0.0"
-date-released: "2026-12-24"
+version: "1.1.0"
+date-released: "2026-12-30"
 authors:
   - family-names: "Cao"
     given-names: "Hongye"
@@ -11,14 +11,14 @@ authors:
     affiliation: "School of Geography and Environment, Xianyang Normal University"
     orcid: "https://orcid.org/0000-0002-3830-1461"
 repository-code: "https://github.com/HongyeCao/global-aquaculture-pond-ghg-water"
-doi: "10.5281/zenodo.25604221"
+doi: "10.5281/zenodo.25604220"
 identifiers:
-  - type: doi
-    value: "10.5281/zenodo.25604221"
-    description: "Zenodo archival release v1.0.0 (data and code)"
   - type: doi
     value: "10.5281/zenodo.25604220"
     description: "Zenodo concept DOI (all versions)"
+  - type: doi
+    value: "10.5281/zenodo.25604221"
+    description: "Zenodo archival release v1.0.0 (data and code)"
 license: "MIT"
 keywords:
   - "aquaculture ponds"
@@ -26,15 +26,20 @@ keywords:
   - "methane"
   - "nitrous oxide"
   - "carbon dioxide"
-  - "floating photovoltaics"
+  - "floating solar photovoltaics"
   - "aquavoltaics"
-  - "grid carbon trap"
+  - "subnational electricity grid"
+  - "nocturnal coal lock-in"
+  - "GRACE groundwater depletion"
   - "blue water footprint"
   - "Penman-Monteith"
   - "CMIP6"
+  - "spatial optimization"
 abstract: >-
-  Reproducible 0.25 deg x 0.25 deg global biogeochemical, electricity-grid, and
-  FAO-56 Penman-Monteith hydrological modeling pipeline quantifying full-cycle
-  greenhouse gas emissions (CH4, CO2, N2O), aeration grid-carbon traps,
-  floating aquavoltaic (WPV) co-benefits, and zero-mangrove spatial
-  restructuring frontiers for global aquaculture ponds (2000-2099).
+  Reproducible 0.25 deg x 0.25 deg global biogeochemical, subnational diurnal
+  electricity-grid, Benson-Krause dissolved-oxygen hypoxia, GRACE-coupled
+  FAO-56 Penman-Monteith hydrological, and 34,461-pixel HiGHS optimization
+  pipeline quantifying full-cycle greenhouse gas emissions (CH4, CO2, N2O),
+  nocturnal aeration grid-carbon traps, floating solar co-benefits, and
+  zero-mangrove, zero-cropland spatial restructuring frontiers for global
+  aquaculture ponds (2000-2099).

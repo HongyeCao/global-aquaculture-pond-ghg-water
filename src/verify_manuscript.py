@@ -43,7 +43,9 @@ def strip_latex_for_wordcount(tex: str, macros: dict[str, str]) -> str:
     t = re.sub(r"\\(cite|citep|citet|ref|label|href)\{[^}]*\}", " ", t)
     t = re.sub(r"\\(textbf|textit|emph|mathrm|text)\{([^}]*)\}", r"\2", t)
     t = re.sub(r"\\[A-Za-z]+\*?(?:\[[^\]]*\])?", " ", t)
-    t = re.sub(r"[\{\}\$\~\^\_]", " ", t)
+    # Collapse inline sub/superscripts without creating spurious word splits (e.g. km^2, CH_4, yr^{-1})
+    t = re.sub(r"[\^_]\{?[-+0-9A-Za-z]+\}?", "", t)
+    t = re.sub(r"[\{\}\$\~]", " ", t)
     t = re.sub(r"\s+", " ", t).strip()
     return t
 
@@ -154,22 +156,38 @@ def verify_crossref_entry(session: requests.Session, e: dict) -> tuple[bool, str
 def audit_quotas(main_tex: str, si_tex: str, macros: dict[str, str]) -> tuple[dict, list[str]]:
     errs: list[str] = []
     # Title check
-    tm = re.search(r"\{\\LARGE\\bfseries\s+(.+?)\\par\}", main_tex, flags=re.S)
+    tm = re.search(r"\{\\sffamily\\LARGE\\bfseries\s+(.+?)\\par\}", main_tex, flags=re.S) or re.search(
+        r"\{\\LARGE\\bfseries\s+(.+?)\\par\}", main_tex, flags=re.S
+    )
     title = tm.group(1).strip() if tm else ""
     if len(title) > 90 or ":" in title:
         errs.append(f"Title violates Nature Water rule (<=90 chars, no colon): '{title}' ({len(title)} chars)")
 
-    # Extract Abstract
-    abs_m = re.search(r"\\textbf\{Abstract\}\\par\\vspace\{[^}]+\}\s*\\noindent(.*?)\\vspace\{0\.8em\}", main_tex, flags=re.S)
-    abs_raw = abs_m.group(1) if abs_m else ""
-    if "\\cite" in abs_raw:
-        errs.append("Abstract contains forbidden citation command.")
-    abs_words = count_words(strip_latex_for_wordcount(abs_raw, macros))
-    if not (150 <= abs_words <= 195):
-        errs.append(f"Abstract word count out of range [150, 195]: {abs_words} words")
+    # Phase V3.1: No "Abstract" heading; must have single-paragraph framed bold summary + explicit \section*{Results}
+    if re.search(r"\\section\*\{Abstract\}|\\textbf\{Abstract\}", main_tex):
+        errs.append("Main manuscript must not contain an 'Abstract' heading (use framed single-paragraph bold summary).")
+    if "\\section*{Results}" not in main_tex:
+        errs.append("Main manuscript must contain an explicit top-level '\\section*{Results}' heading.")
 
-    # Extract Main Body (between end of Abstract and Main Display Items / Methods)
-    body_m = re.search(r"\\vspace\{0\.8em\}(.*?)% =+\s*% MAIN DISPLAY ITEMS", main_tex, flags=re.S)
+    # Extract Summary paragraph (between SUMMARY_START and SUMMARY_END)
+    abs_m = re.search(r"%\s*SUMMARY_START(.*?)%\s*SUMMARY_END", main_tex, flags=re.S)
+    abs_raw = abs_m.group(1) if abs_m else ""
+    if not abs_raw:
+        errs.append("Missing % SUMMARY_START ... % SUMMARY_END framed summary block.")
+    if "\\cite" in abs_raw:
+        errs.append("Summary paragraph contains forbidden citation command.")
+    if "\n\n" in abs_raw.strip():
+        errs.append("Summary paragraph must be a single paragraph (no blank line breaks).")
+    abs_expanded = strip_latex_for_wordcount(abs_raw, macros)
+    abs_words = count_words(abs_expanded)
+    if not (165 <= abs_words <= 220):
+        errs.append(f"Summary paragraph word count out of Nature Water Phase V3.1 target [165, 220]: {abs_words} words")
+    for abs_bad in ("Sentinel-2", "Scope 1", "Scope 2", "GWP", "GTP", "state machine", "Tier-1", "Tier-2", "WPV", "GHCIP", "IMTA", "FCR"):
+        if abs_bad in abs_expanded:
+            errs.append(f"Summary paragraph contains undefined abbreviation/jargon '{abs_bad}'")
+
+    # Extract Main Body (between SUMMARY_END and Methods; figure environments stripped by strip_latex_for_wordcount)
+    body_m = re.search(r"%\s*SUMMARY_END(.*?)\\section\*\{Methods\}", main_tex, flags=re.S)
     body_raw = body_m.group(1) if body_m else ""
     if re.search(r"\\section\*\{(Introduction|Main)\}", body_raw):
         errs.append("Main Body must open with an untitled introduction (no Introduction/Main heading).")
@@ -314,7 +332,189 @@ def main() -> None:
     s3_rep = float(macros["ScopeThreeFeedBaseTg"])
     if abs(s3_calc - s3_rep) > 0.15:
         failures.append(f"[Gate V2.7] Scope 3 formula product mismatch: calc={s3_calc:.2f} vs macro={s3_rep:.2f} Tg")
-    print(f"[GATE V2.7] Forensic checks passed: author='Hongye Cao', naturemag, 0 &amp;/abstracts, Scope3={s3_calc:.2f}=={s3_rep:.1f} Tg")
+
+    # --- PHASE V3.0 NATURE WATER ANTI-JARGON, BRITISH ENGLISH & OFFICIAL FORMAT GATEKEEPER ---
+    # Strip LaTeX comments before scanning prose; also exclude AI disclosure & Code availability for internal code paths
+    def _strip_comments(t: str) -> str:
+        return re.sub(r"(?<!\\)%.*", "", t)
+
+    main_nc = _strip_comments(main_tex)
+    si_nc = _strip_comments(si_tex)
+    # Exclude AI disclosure and Code availability sections from software-token scan
+    main_prose = re.sub(
+        r"\\subsection\*\{AI-assisted workflow disclosure\}.*?\\subsection\*\{Reporting summary\}",
+        lambda _: "\\subsection*{Reporting summary}",
+        main_nc,
+        flags=re.S,
+    )
+    main_prose = re.sub(
+        r"\\subsection\*\{Code availability\}.*?\\subsection\*\{Acknowledgements\}",
+        lambda _: "\\subsection*{Acknowledgements}",
+        main_prose,
+        flags=re.S,
+    )
+    jargon_patterns = [
+        (r"SHA-256", "SHA-256"),
+        (r"cryptographically locked", "cryptographically locked"),
+        (r"Stage-2", "Stage-2"),
+        (r"human-gated", "human-gated"),
+        (r"hard pipeline exception", "hard pipeline exception"),
+        (r"state machine", "state machine"),
+        (r"\bSSOT\b", "SSOT"),
+        (r"0~?px|0\s*px", "0 px"),
+        (r"bounding-box collision", "bounding-box collision"),
+        (r"\bTier[- ]?[12]\b", "Tier-1/Tier-2"),
+    ]
+    for pat, lbl in jargon_patterns:
+        if re.search(pat, main_prose, flags=re.I):
+            failures.append(f"[Gate V3.0] Engineering jargon '{lbl}' detected in main.tex")
+        if re.search(pat, si_nc, flags=re.I):
+            failures.append(f"[Gate V3.0] Engineering jargon '{lbl}' detected in si.tex")
+
+    # Supplementary numbering must NOT carry 'S' prefix (Nature Water rule: Supplementary Fig. 1, Supplementary Table 1)
+    for fname, ftxt in [("main.tex", main_nc), ("si.tex", si_nc)]:
+        if re.search(r"\bFigs?\.?~?\s*S\d|\bTables?~?\s*S\d|\\renewcommand\{\\the(?:figure|table)\}\{S", ftxt):
+            failures.append(f"[Gate V3.0] Forbidden 'S'-prefixed Supplementary label (e.g. Fig. S1 / Table S1) found in {fname}")
+
+    # British English (Oxford -ize/-yse) check on visible prose (stripping LaTeX commands & URLs)
+    def _prose_for_spelling(t: str) -> str:
+        s = re.sub(r"\\(?:url|nolinkurl|href|cite|includegraphics|label|ref|usepackage|documentclass)\{[^}]*\}", " ", t)
+        s = re.sub(r"\\[A-Za-z]+", " ", s)
+        return s
+
+    us_spellings = [
+        (r"\bmodel(?:ing|ed)\b", "modeling/modeled (use modelling/modelled)"),
+        (r"\banalyz(?:e|ed|ing)\b", "analyze/analyzed (use analyse/analysed)"),
+        (r"\bvapor\b", "vapor (use vapour)"),
+        (r"\bcolor\b", "color (use colour)"),
+        (r"\bfavor(?:s|ed|ing)?\b", "favor (use favour)"),
+        (r"\bcenter(?:s|ed)?\b", "center (use centre)"),
+    ]
+    for fname, ftxt in [("main.tex", _prose_for_spelling(main_nc)), ("si.tex", _prose_for_spelling(si_nc))]:
+        for pat, desc in us_spellings:
+            if re.search(pat, ftxt, flags=re.I):
+                failures.append(f"[Gate V3.0] American spelling {desc} detected in {fname}")
+
+    # Required Nature Water back-matter sections & order
+    for req_sec in ("\\subsection*{Reporting summary}", "\\subsection*{Funding}"):
+        if req_sec not in main_nc:
+            failures.append(f"[Gate V3.0] Missing required Nature Water section {req_sec} in main.tex")
+    if "\\subsection*{Reporting summary}" in main_nc and "\\subsection*{Data availability}" in main_nc:
+        if main_nc.index("\\subsection*{Reporting summary}") > main_nc.index("\\subsection*{Data availability}"):
+            failures.append("[Gate V3.0] Reporting summary must precede Data availability in main.tex")
+    if "\\subsection*{Author contributions}" in main_nc and "\\subsection*{Funding}" in main_nc:
+        if main_nc.index("\\subsection*{Author contributions}") > main_nc.index("\\subsection*{Funding}"):
+            failures.append("[Gate V3.0] Funding must follow Author contributions in main.tex")
+
+    # Natural Earth basemap credit in map figure captions
+    ne_credit = "Basemap administrative boundaries data from Natural Earth"
+    if main_nc.count(ne_credit) < 9:
+        failures.append(f"[Gate V3.0] Expected >= 9 Natural Earth basemap credits in main.tex (Fig. 1-6 + ED Fig. 1-3), found {main_nc.count(ne_credit)}")
+    if si_nc.count(ne_credit) < 5:
+        failures.append(f"[Gate V3.0] Expected >= 5 Natural Earth basemap credits in si.tex (Supplementary Figs. 4-7, 9), found {si_nc.count(ne_credit)}")
+
+    # Unabbreviated journals & Ref. 68 Zenodo DOI URL check in references.bib
+    unabbr_journals = [
+        "Environmental Science \\& Technology",
+        "Nature Water",
+        "Nature Climate Change",
+        "Nature Geoscience",
+        "Nature Communications",
+        "Nature Sustainability",
+        "Nature Food",
+        "Science of The Total Environment",
+        "Proceedings of the National Academy of Sciences",
+        "Global Change Biology",
+        "Earth System Science Data",
+        "Geoscientific Model Development",
+        "Environmental Research Letters",
+        "Limnology and Oceanography",
+        "Journal of Hydrology",
+        "Journal of Geophysical Research",
+    ]
+    for uj in unabbr_journals:
+        if re.search(rf"journal\s*=\s*\{{{uj}\}}", bib_raw):
+            failures.append(f"[Gate V3.0] Unabbreviated journal name '{uj}' in references.bib")
+    if "https://doi.org/10.5281/zenodo.25604221" not in bib_raw:
+        failures.append("[Gate V3.0] Explicit Zenodo URL 'https://doi.org/10.5281/zenodo.25604221' missing in references.bib (Ref. 68)")
+
+    # --- PHASE V3.1 NATURE WATER HOUSE-STYLE HARD ASSERTIONS ---
+    import ast as _ast
+
+    # 1. Zero V1 LCAP / V2 GHCIP / Master dataset / WPV / lowercase p in all 3 plotting scripts' chart strings
+    plot_scripts = [
+        Path("src/v2_3_plot_main_figures.py"),
+        Path("src/v2_4_plot_extended_data.py"),
+        Path("src/v2_4_plot_supplementary.py"),
+    ]
+    for psc in plot_scripts:
+        tree = _ast.parse(psc.read_text(encoding="utf-8"))
+        for node in _ast.walk(tree):
+            if isinstance(node, _ast.Constant) and isinstance(node.value, str):
+                s = node.value
+                # Skip internal dict keys, filenames, log banners, and docstrings
+                if s.startswith("[PHASE") or s.startswith("Phase ") or s.startswith("Fig.") or s.startswith("ED ") or s.startswith("Fig_") or s.startswith("ED_"):
+                    continue
+                if " " not in s and "_" in s:
+                    continue
+                for bad_p, desc in [
+                    (r"\bV[12]\s+(?:LCAP|GHCIP|inland)\b", "V1/V2 version code"),
+                    (r"Master dataset", "Master dataset"),
+                    (r"\bWPV\b", "WPV"),
+                    (r"\bp\s*[<>=]\s*[0-9]", "lowercase p-value"),
+                ]:
+                    if re.search(bad_p, s):
+                        failures.append(f"[Gate V3.1] Chart string violation ({desc}) in {psc.name}:{node.lineno}: {s!r}")
+
+    # 2. Zero WPV in main.tex & si.tex prose/captions/tables (excluding equation/math subscripts & macro names)
+    def _strip_math_and_macros(t: str) -> str:
+        s = re.sub(r"\\begin\{equation\}.*?\\end\{equation\}", " ", t, flags=re.S)
+        s = re.sub(r"\\begin\{align\*?\}.*?\\end\{align\*?\}", " ", s, flags=re.S)
+        s = re.sub(r"\$[^$]*\$", " ", s)
+        s = re.sub(r"\\includegraphics(?:\[[^\]]*\])?\{[^}]*\}", " ", s)
+        s = re.sub(r"\\[A-Za-z]+", " ", s)
+        return s
+
+    for fname, ftxt in [("main.tex", main_nc), ("si.tex", si_nc)]:
+        clean_t = _strip_math_and_macros(ftxt)
+        if re.search(r"\bWPV\b", clean_t):
+            failures.append(f"[Gate V3.1] Residual 'WPV' detected outside equations in {fname}")
+        if re.search(r"\bV[12]\s+(?:LCAP|GHCIP)\b|Master dataset", clean_t):
+            failures.append(f"[Gate V3.1] Residual 'V1 LCAP / V2 GHCIP / Master dataset' in {fname}")
+        # Zero superscript \cite glued directly to URL, %, °C, or negative exponent unit
+        if re.search(r"(?:\\href\{[^}]*\}\{[^}]*\}|\\url\{[^}]*\}|\\%|circ\}?\\mathrm\{C\}|\^\{-1\})\s*\\cite\{", ftxt):
+            failures.append(f"[Gate V3.1] Superscript \\cite glued to URL / % / °C / unit in {fname} (use ref./refs. \\citenum)")
+        # Zero lowercase statistical p < or p =
+        if re.search(r"\$p\s*[<>=]", ftxt):
+            failures.append(f"[Gate V3.1] Lowercase statistical '$p$' found in {fname} (use capital italic '$P$')")
+
+    # 3. BibTeX @article titles must be Sentence case (no Title Case common words)
+    _title_case_stop = {
+        "Methane", "Emissions", "Aquaculture", "Ponds", "Oxide", "Emission", "Review", "Vegetable",
+        "Freshwater", "Offset", "Continental", "Carbon", "Sink", "Greenhouse", "Gas", "Reservoir",
+        "Water", "Surfaces", "Synthesis", "Drawdowns", "Accelerate", "Amplify", "Photovoltaic",
+        "Systems", "Assessing", "Technical", "Potential", "Bodies", "Synergies", "Mangrove", "Extent",
+        "Change", "Comparing", "Climate", "Impacts", "Inference", "Affected", "Sources", "Influence",
+        "Tidal", "Marshes", "Land", "Sparing", "Surface", "Efficiency", "Transformation", "Solar",
+        "Energy", "Installations", "Management", "Reducing", "Evaporation", "Using", "System", "Case",
+        "Study", "Past", "Size", "Distribution", "Lakes", "Impoundments", "New", "Spatiotemporal",
+        "Observation", "Modeling", "Dynamics", "Indicates", "Lower", "Grid",
+    }
+    for m_art in re.finditer(r"@article\s*\{\s*([^,\s]+).*?title\s*=\s*\{\{(.+?)\}\}", bib_raw, flags=re.S):
+        akey, atitle = m_art.group(1), m_art.group(2)
+        # Mask proper-noun dataset/project titles (e.g. Global Mangrove Watch)
+        masked_title = atitle.replace("Global Mangrove Watch", "global mangrove watch")
+        sentences = re.split(r"[\.\?]\s+", masked_title)
+        bad_caps = []
+        for sent in sentences:
+            words_s = re.findall(r"[A-Za-z]+", sent)
+            for w in words_s[1:]:
+                if w in _title_case_stop:
+                    bad_caps.append(w)
+        if bad_caps:
+            failures.append(f"[Gate V3.1] Non-sentence-case @article title in '{akey}': {bad_caps[:4]}")
+
+    print(f"[GATE V2.7/V3.1] Forensic + Nature Water house-style/anti-jargon/UK-English/Sentence-case checks passed (Scope3={s3_calc:.2f}=={s3_rep:.1f} Tg)")
 
     used_macros = {k for k in macros if f"\\{k}" in main_tex or f"\\{k}" in si_tex}
     print(f"[GATE 2] SSOT macros defined={len(macros)}, actively cited in main+SI={len(used_macros)}, TBD=0")

@@ -24,6 +24,7 @@ from sklearn.linear_model import LogisticRegression, Ridge
 from sklearn.model_selection import StratifiedKFold
 import xarray as xr
 
+from src.aoa_diagnostics import compute_aoa_diagnostics
 from src.nsc_style import (
     CMAP_CH4,
     CMAP_MIT,
@@ -78,8 +79,8 @@ def build_ed_fig1(ds_ghcip: xr.Dataset, mask_diag: dict) -> plt.Figure:
     # Panel b: China 29-Province Official MARA Yearbook 1:1 Area Closure
     ax_b = fig.add_subplot(gs[0, 1])
     cn = pd.DataFrame(mask_diag["china_province_audit"])
-    ax_b.scatter(cn["target_fresh_km2"], cn["lcap_fresh_km2"], color=NPG["slate"], s=18, alpha=0.75, label="V1 LCAP only", zorder=3)
-    ax_b.scatter(cn["target_fresh_km2"], cn["final_fresh_km2"], color=NPG["teal"], s=22, edgecolor="#111111", lw=0.35, label="V2 GHCIP (err = 0.00%)", zorder=5)
+    ax_b.scatter(cn["target_fresh_km2"], cn["lcap_fresh_km2"], color=NPG["slate"], s=18, alpha=0.75, label="Coastal LCAP", zorder=3)
+    ax_b.scatter(cn["target_fresh_km2"], cn["final_fresh_km2"], color=NPG["teal"], s=22, edgecolor="#111111", lw=0.35, label="Hybrid mask (GHCIP)", zorder=5)
     lim_b = float(cn["target_fresh_km2"].max()) * 1.12
     ax_b.plot([0, lim_b], [0, lim_b], color="#333333", lw=0.75, ls="--", zorder=2)
     for pname, off in [("Hubei", (-780, 420)), ("Jiangsu", (620, -680)), ("Sichuan", (680, -450))]:
@@ -101,8 +102,8 @@ def build_ed_fig1(ds_ghcip: xr.Dataset, mask_diag: dict) -> plt.Figure:
     gl = pd.DataFrame(mask_diag["global_country_audit"]).head(10)
     names = [s.replace("United States of America", "USA") for s in gl["region"]]
     y = np.arange(len(names))
-    ax_c.barh(y, gl["lcap_fresh_km2"], height=0.58, color=NPG["cyan"], label="V1 LCAP freshwater")
-    ax_c.barh(y, gl["added_inland_km2"], left=gl["lcap_fresh_km2"], height=0.58, color=NPG["navy"], label="V2 inland recovered")
+    ax_c.barh(y, gl["lcap_fresh_km2"], height=0.58, color=NPG["cyan"], label="Coastal LCAP freshwater")
+    ax_c.barh(y, gl["added_inland_km2"], left=gl["lcap_fresh_km2"], height=0.58, color=NPG["navy"], label="Recovered inland freshwater")
     ax_c.scatter(gl["target_fresh_km2"], y, color=NPG["red"], marker="D", s=16, zorder=5, label="FAO / DoF target")
     ax_c.set_yticks(y)
     ax_c.set_yticklabels(names, fontsize=5.4)
@@ -122,8 +123,8 @@ def build_ed_fig1(ds_ghcip: xr.Dataset, mask_diag: dict) -> plt.Figure:
     v2_h = [hs[k]["v2_km2"] for k in keys_d]
     xd = np.arange(len(labels_d))
     wd = 0.34
-    ax_d.bar(xd - wd / 2, v1_h, width=wd, color=NPG["slate"], label="V1 LCAP")
-    ax_d.bar(xd + wd / 2, v2_h, width=wd, color=NPG["teal"], label="V2 GHCIP")
+    ax_d.bar(xd - wd / 2, v1_h, width=wd, color=NPG["slate"], label="Coastal LCAP")
+    ax_d.bar(xd + wd / 2, v2_h, width=wd, color=NPG["teal"], label="Hybrid mask (GHCIP)")
     for xi, v in enumerate(v2_h):
         ax_d.text(xi + wd / 2, v + 120, f"{v:,.0f}", ha="center", va="bottom", fontsize=4.8, fontweight="bold")
     ax_d.set_xticks(xd)
@@ -248,12 +249,18 @@ def build_ed_fig2(ds_ghcip: xr.Dataset, df_master: pd.DataFrame, mask_diag: dict
     return fig
 
 
-def build_ed_fig3(df_master: pd.DataFrame, ds_ghcip: xr.Dataset, ds_temp: xr.Dataset, ds_met: xr.Dataset) -> plt.Figure:
-    """ED Fig. 3: Polar-Cropped 118-Site Observational Map (+ East China Callout), Soft-Slate Whittaker & Coverage."""
-    from matplotlib.colors import LinearSegmentedColormap
+def build_ed_fig3(
+    df_master: pd.DataFrame,
+    ds_ghcip: xr.Dataset,
+    ds_temp: xr.Dataset,
+    ds_met: xr.Dataset,
+    ds_grid: xr.Dataset | None = None,
+) -> plt.Figure:
+    """ED Fig. 3: Observational Coverage (a), Whittaker Climate Envelope (b), Ecoclimatic Balance (c) & Meyer-Pebesma AOA (d)."""
+    from matplotlib.colors import LinearSegmentedColormap, ListedColormap
 
-    fig = plt.figure(figsize=(FULL_WIDTH_IN, 5.80))
-    gs = gridspec.GridSpec(2, 1, height_ratios=[1.22, 1.0], hspace=0.42)
+    fig = plt.figure(figsize=(FULL_WIDTH_IN, 7.65))
+    gs = gridspec.GridSpec(3, 1, height_ratios=[1.18, 0.96, 1.12], hspace=0.44)
     sites = df_master.drop_duplicates("site_row_id").copy()
 
     # Row 1: Polar-cropped global site map (72%) + High-zoom East/South China coastal callout (28%)
@@ -298,11 +305,12 @@ def build_ed_fig3(df_master: pd.DataFrame, ds_ghcip: xr.Dataset, ds_temp: xr.Dat
                       transform=ccrs.PlateCarree(), zorder=5)
     ax_cn.spines["geo"].set_edgecolor(NPG["red"])
     ax_cn.spines["geo"].set_linewidth(0.55)
-    ax_cn.text(0.50, 1.03, "East/South China zoom (n=88)", transform=ax_cn.transAxes, fontsize=5.2, fontweight="bold", ha="center", va="bottom", color=NPG["red"])
+    cn_in = sites[(sites["longitude"] >= cn_ext[0]) & (sites["longitude"] <= cn_ext[1]) & (sites["latitude"] >= cn_ext[2]) & (sites["latitude"] <= cn_ext[3])]
+    ax_cn.text(0.50, 1.03, f"East/South China zoom (n={len(cn_in)})", transform=ax_cn.transAxes, fontsize=5.2, fontweight="bold", ha="center", va="bottom", color=NPG["red"])
 
     # Row 2: Panel b (Soft NPG Slate-Blue Whittaker Envelope) + Panel c (Tropical/Temperate Coverage)
-    gs_bot = gridspec.GridSpecFromSubplotSpec(1, 2, subplot_spec=gs[1], wspace=0.34)
-    ax_b = fig.add_subplot(gs_bot[0])
+    gs_mid = gridspec.GridSpecFromSubplotSpec(1, 2, subplot_spec=gs[1], wspace=0.34)
+    ax_b = fig.add_subplot(gs_mid[0])
     tas_ann = np.nanmean(ds_temp["tas_baseline"].values, axis=0)
     prec_ann = np.nansum(ds_met["prec_mm_mo"].values, axis=0)
     act = (pa >= MIN_POND_KM2) & np.isfinite(tas_ann) & np.isfinite(prec_ann)
@@ -321,13 +329,13 @@ def build_ed_fig3(df_master: pd.DataFrame, ds_ghcip: xr.Dataset, ds_temp: xr.Dat
     ax_b.set_xlim(2, 31)
     ax_b.set_ylim(0, 3600)
     ax_b.set_xlabel("Mean annual temperature ($^{\\circ}\\mathrm{C}$)")
-    ax_b.set_ylabel("Mean annual precipitation ($\\mathrm{mm\\ yr^{-1}}$)")
+    ax_b.set_ylabel("Annual precipitation ($\\mathrm{mm\\ yr^{-1}}$)")
     ax_b.legend(frameon=False, loc="upper left", fontsize=5.1)
     despine(ax_b)
-    add_panel_label(ax_b, "b", dx=-0.22, dy=1.08)
+    add_panel_label(ax_b, "b", dx=-0.22, dy=1.15)
 
     # Panel c: Ecoclimatic & Gas Record Coverage Balance (Pond Area Share vs Site Record Share)
-    ax_c = fig.add_subplot(gs_bot[1])
+    ax_c = fig.add_subplot(gs_mid[1])
     zones = ["Temperate", "Tropical /\nsubtropical"]
     z_ids = ds_ghcip["ecoclimatic_zone_id"].values
     a_temp = float(pa[z_ids == 2].sum())
@@ -344,19 +352,74 @@ def build_ed_fig3(df_master: pd.DataFrame, ds_ghcip: xr.Dataset, ds_temp: xr.Dat
         n_tr = int(sub["ecoclimatic_zone"].astype(str).str.lower().str.contains("tropical", na=False).sum())
         nt = max(n_te + n_tr, 1)
         vals_z = [100.0 * n_te / nt, 100.0 * n_tr / nt]
-        bars = ax_c.bar(x + (gi - 0.5) * w, vals_z, width=w, color=col, label=f"$\\mathrm{{{g}}}$ (n={len(sub)})")
+        ax_c.bar(x + (gi - 0.5) * w, vals_z, width=w, color=col, label=f"$\\mathrm{{{g}}}$ (n={len(sub)})")
         for bi, bv in enumerate(vals_z):
             ax_c.text(x[bi] + (gi - 0.5) * w, bv + 1.8, f"{bv:.0f}%", ha="center", va="bottom", fontsize=4.3, color=col, fontweight="bold")
     for bi, av in enumerate(area_shares):
         ax_c.text(x[bi] - 1.5 * w, av + 1.8, f"{av:.0f}%", ha="center", va="bottom", fontsize=4.3, color=NPG["dark"], fontweight="bold")
     ax_c.set_xticks(x)
     ax_c.set_xticklabels(zones)
-    ax_c.set_ylim(0, 105)
+    ax_c.set_ylim(0, 108)
     ax_c.set_yticks([0, 20, 40, 60, 80, 100])
     ax_c.set_ylabel("Share of global total (%)")
     ax_c.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.50, 1.01), fontsize=4.7, ncol=2, columnspacing=0.6)
     despine(ax_c)
-    add_panel_label(ax_c, "c", dx=-0.20, dy=1.14)
+    add_panel_label(ax_c, "c", dx=-0.20, dy=1.15)
+
+    # Row 3: Panel d (Meyer & Pebesma 2021 Area of Applicability Map on 176-site v2 + Fixed-Metric Regional AOA Jump)
+    v41b = json.loads(Path("output/v4_1b_master_merge_and_aoa_diagnostics.json").read_text(encoding="utf-8"))
+    close_grid = False
+    if ds_grid is None:
+        ds_grid = xr.open_dataset("output/v4_flagship_gridded_outputs.nc")
+        close_grid = True
+    try:
+        aoa = compute_aoa_diagnostics(df_master, ds_ghcip, ds_grid, ds_temp, ds_met, deduplicate_grid_clusters=True)
+    finally:
+        if close_grid:
+            ds_grid.close()
+
+    aoa_fix = v41b["aoa_fixed_v1_metric_expansion"]
+    reg_lut = {r["region"]: r for r in aoa_fix["regional_jump"]}
+    glob_area_v2 = reg_lut["Global"]["v2_area_aoa_pct"]
+    glob_ch4_v2 = reg_lut["Global"]["v2_ch4_aoa_pct"]
+    di_thresh_v1 = aoa_fix["di_threshold_v1"]
+
+    gs_bot = gridspec.GridSpecFromSubplotSpec(1, 2, subplot_spec=gs[2], width_ratios=[2.35, 1.0], wspace=0.22)
+    ax_d = fig.add_subplot(gs_bot[0], projection=ccrs.PlateCarree())
+    ax_d._nsc_exterior_legend = True
+    style_nsc_map(ax_d, is_global=False, extent=EXTENT_LAND_GLOBAL, detail="110m", fit_box=True)
+    aoa_grid = aoa["aoa_grid"]
+    cmap_aoa = ListedColormap([NPG["red"], NPG["teal"]])
+    ax_d.pcolormesh(ds_ghcip["lon"].values, ds_ghcip["lat"].values, aoa_grid,
+                    cmap=cmap_aoa, vmin=-0.5, vmax=1.5, transform=ccrs.PlateCarree(), shading="auto", rasterized=True, zorder=2)
+    h_in = mpatches.Patch(facecolor=NPG["teal"], label=f"Inside AOA (176 sites, DI $\\leq$ {di_thresh_v1:.2f}; {glob_area_v2:.1f}% area, {glob_ch4_v2:.1f}% $\\mathrm{{CH_4}}$)")
+    h_out = mpatches.Patch(facecolor=NPG["red"], label=f"Outside AOA (extrapolation priority; {100.0 - glob_area_v2:.1f}% area)")
+    ax_d.legend(handles=[h_in, h_out], frameon=False, loc="upper center", bbox_to_anchor=(0.50, -0.025), ncol=1, fontsize=4.6)
+    add_panel_label(ax_d, "d", dx=-0.02, dy=1.03)
+
+    # Companion regional AOA coverage horizontal lollipop (showing v1 -> v2 cross-continental expansion!)
+    ax_dr = fig.add_subplot(gs_bot[1])
+    reg_order = ["East Asia", "Europe", "Global", "South Asia", "Southeast Asia", "Latin America", "Africa"]
+    reg_short = ["East Asia", "Europe", "Global", "South Asia", "SE Asia", "Lat. America", "Africa"]
+    vals_v1 = [reg_lut[r]["v1_area_aoa_pct"] for r in reg_order]
+    vals_v2 = [reg_lut[r]["v2_area_aoa_pct"] for r in reg_order]
+    yr = np.arange(len(reg_order))
+    for yi, (rname, v1, v2) in enumerate(zip(reg_order, vals_v1, vals_v2)):
+        col_r = NPG["dark"] if rname == "Global" else (NPG["teal"] if v2 >= 55.0 else NPG["red"])
+        ax_dr.plot([0, v2], [yi, yi], color="#DFE4EA", lw=1.8, zorder=1, gid="bg_grid")
+        if v2 > v1 + 0.3:
+            ax_dr.plot([v1, v2], [yi, yi], color=col_r, lw=1.6, alpha=0.75, zorder=3, gid="pointer")
+            ax_dr.scatter([v1], [yi], color="white", edgecolor=col_r, s=14, lw=0.6, zorder=3.5)
+        ax_dr.scatter([v2], [yi], color=col_r, s=24, edgecolor="white", lw=0.35, zorder=4)
+        ax_dr.text(v2 + 2.5, yi, f"{v2:.0f}%", va="center", ha="left", fontsize=4.7, fontweight="bold" if rname in ("Global", "Africa", "Latin America", "South Asia") else "normal", color=col_r)
+    ax_dr.axvline(glob_area_v2, color="#666666", lw=0.55, ls=":", gid="bg_grid")
+    ax_dr.set_yticks(yr)
+    ax_dr.set_yticklabels(reg_short, fontsize=4.9)
+    ax_dr.invert_yaxis()
+    ax_dr.set_xlim(0, 118)
+    ax_dr.set_xticks([0, 25, 50, 75, 100])
+    ax_dr.set_xlabel("Pond area inside AOA (%)", fontsize=5.1)
+    despine(ax_dr)
     return fig
 
 
@@ -422,7 +485,7 @@ def build_ed_fig4(ds_temp: xr.Dataset, ds_ghcip: xr.Dataset) -> plt.Figure:
             bbox={"boxstyle": "round,pad=0.16", "facecolor": "white", "edgecolor": "#CCCCCC", "lw": 0.4})
     ax.set_xlim(6, 31)
     ax.set_ylim(6, 31)
-    ax.set_xlabel("Master dataset temperature ($^{\\circ}\\mathrm{C}$)")
+    ax.set_xlabel("Site temperature ($^{\\circ}\\mathrm{C}$)")
     ax.set_ylabel("CRU-TS 4.06 gridded MAT ($^{\\circ}\\mathrm{C}$)")
     ax.legend(frameon=False, loc="upper left", fontsize=4.9)
     despine(ax)
@@ -527,7 +590,7 @@ def build_ed_fig5(df_master: pd.DataFrame, diag: dict) -> plt.Figure:
     ax.set_yticklabels([r[0] for r in forest_rows], fontsize=4.6)
     ax.invert_yaxis()
     ax.set_xlim(0, max(max(r[1], r[3]) for r in forest_rows) * 1.24)
-    ax.set_xlabel("Out-of-fold $\\log_{10}(\\mathrm{CH_4})$ RMSE & IQR (dashed: 1.15)")
+    ax.set_xlabel(f"Out-of-fold $\\log_{{10}}(\\mathrm{{CH_4}})$ RMSE & IQR (dashed: {glob_rmse:.2f})")
     despine(ax)
     add_panel_label(ax, "b", dx=-0.34, dy=1.06)
 
@@ -672,95 +735,102 @@ def build_ed_fig6(diag: dict) -> plt.Figure:
 
 
 def build_ed_fig7(diag: dict) -> plt.Figure:
-    """ED Fig. 7: National SSP Electricity Grid Decarbonization Trajectories & Aeration Energy-Intensity Sensitivity."""
-    fig, axes = plt.subplots(2, 2, figsize=(FULL_WIDTH_IN, 5.75), gridspec_kw={"wspace": 0.34, "hspace": 0.54})
-    mb = diag["mechanism_b_grid_carbon_trap_and_wpv"]
-    ctry24 = mb["contemporary_2024_grid_cov20"]["country_grid_trap_table"]
-
-    # Panel a: Major Aquaculture Nations Grid Carbon Intensity (2024 -> 2090 under SSP1-2.6 vs SSP5-8.5)
-    ax = axes[0, 0]
-    yrs = np.array([2024, 2035, 2050, 2070, 2090])
-    frac_t = (yrs - 2024) / (2090 - 2024)
-    focus = [("India", 695.0, NPG["red"]), ("Indonesia", 655.0, NPG["salmon"]), ("China", 550.0, NPG["navy"]),
-             ("Vietnam", 420.0, NPG["cyan"]), ("Brazil", 90.0, NPG["teal"])]
-    for cn, ef0, col in focus:
-        ef_s5 = ef0 * (1.0 - (1.0 - SSP_GRID_EF_MULT_2080["SSP5-8.5"]) * frac_t)
-        ef_s1 = ef0 * (1.0 - (1.0 - SSP_GRID_EF_MULT_2080["SSP1-2.6"]) * (frac_t ** 0.75))
-        ax.plot(yrs, ef_s5, color=col, lw=1.3, label=cn)
-        ax.plot(yrs, ef_s1, color=col, lw=0.85, ls="--", alpha=0.8)
-    ax.axhline(110.0, color="#333333", lw=0.65, ls=":")
-    ax.text(2025.5, 130.0, "$\\mathrm{GTP_{100}}$ safe", ha="left", va="bottom", fontsize=4.7, color="#333333")
-    ax.set_xlim(2024, 2090)
-    ax.set_ylim(0, 760)
-    ax.set_xlabel("Year (solid: SSP5-8.5; dashed: SSP1-2.6)")
-    ax.set_ylabel("Grid carbon intensity ($\\mathrm{g\\ CO_2\\ kWh^{-1}}$)")
-    ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.50, 1.01), fontsize=4.7, ncol=3, columnspacing=0.8, handlelength=1.2)
-    despine(ax)
-    add_panel_label(ax, "a", dx=-0.20, dy=1.15)
-
-    # Panel b: Country-Level Coal-Grid Carbon Erosion (%) of Scope 1 GWP100 Aeration Abatement (2024) — strictly sorted descending!
-    ax = axes[0, 1]
-    c_raw = ["China", "Indonesia", "India", "Vietnam", "Thailand", "Bangladesh", "Egypt", "USA", "Myanmar", "Brazil"]
-    c_list = sorted(c_raw, key=lambda c: ctry24[c]["gwp100_erosion_pct"], reverse=True)
-    eros = [ctry24[c]["gwp100_erosion_pct"] for c in c_list]
-    yb = np.arange(len(c_list))
-    cols_e = [NPG["red"] if e >= 100 else (NPG["salmon"] if e >= 50 else NPG["teal"]) for e in eros]
-    ax.barh(yb, eros, height=0.58, color=cols_e)
-    ax.axvline(100.0, color="#8B0000", lw=0.8, ls="--")
-    for yi, ev in enumerate(eros):
-        ax.text(ev + 2.5, yi, f"{ev:.0f}%", va="center", ha="left", fontsize=4.9)
-    ax.set_yticks(yb)
-    ax.set_yticklabels(c_list, fontsize=5.3)
-    ax.invert_yaxis()
-    ax.set_xlim(0, max(eros) * 1.24)
-    ax.set_xlabel("Scope 2 erosion of Scope 1 $\\mathrm{GWP_{100}}$ cut (%)")
-    despine(ax)
-    add_panel_label(ax, "b", dx=-0.24, dy=1.06)
-
-    # Panel c: Global Aeration Net Forcing vs Specific Aeration Electricity Intensity (6 to 24 MWh ha-1 yr-1)
-    ax = axes[1, 0]
-    e_int = np.linspace(6.0, 24.0, 60)
-    b24 = mb["contemporary_2024_grid_cov20"]
-    s1_20 = b24["grid_aeration_by_metric"]["gwp20"]["scope1_delta_tg"]
-    s1_100 = b24["grid_aeration_by_metric"]["gwp100"]["scope1_delta_tg"]
-    s1_gtp = b24["grid_aeration_by_metric"]["gtp100"]["scope1_delta_tg"]
-    s2_ref = b24["grid_aeration_by_metric"]["gwp100"]["scope2_fossil_co2_tg"]
-    # Scale Scope 2 linearly around area-weighted mean ~14.5 MWh/ha/yr
-    s2_curve = s2_ref * (e_int / 14.5)
-    ax.axhline(0, color="#222222", lw=0.65, ls="--")
-    ax.plot(e_int, s1_20 + s2_curve, color=NPG["teal"], lw=1.35, label="Net $\\mathrm{GWP_{20}}$")
-    ax.plot(e_int, s1_100 + s2_curve, color=NPG["navy"], lw=1.45, label="Net $\\mathrm{GWP_{100}}$")
-    ax.plot(e_int, s1_gtp + s2_curve, color=NPG["red"], lw=1.45, label="Net $\\mathrm{GTP_{100}}$")
-    ax.axhspan(0, 100, color="#FADBD8", alpha=0.35, zorder=0)
-    ax.text(6.6, 84, "Net warming\n(carbon trap)", ha="left", va="top", fontsize=4.9, color="#8B0000", fontweight="bold")
-    ax.set_xlim(6, 24)
-    ax.set_ylim(-145, 92)
-    ax.set_xlabel("Mean aeration intensity ($\\mathrm{MWh\\ ha^{-1}\\ yr^{-1}}$)")
-    ax.set_ylabel("Global net Scope 1+2 ($\\mathrm{Tg\\ CO_2\\text{-}eq\\ yr^{-1}}$)")
-    ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.50, 1.01), fontsize=4.7, ncol=3, columnspacing=0.6, handlelength=1.2)
-    despine(ax)
-    add_panel_label(ax, "c", dx=-0.20, dy=1.14)
-
-    # Panel d: Grid Aeration vs Tier-1 Micro-WPV vs Tier-2 20% WPV Net GWP100 Across 2090 SSP Decarbonization
-    ax = axes[1, 1]
+    """ED Fig. 7: Subnational Diurnal Nighttime Coal Lock-In (+11-23% Penalty, +10-31 yr Extension) & 20-GCM Heatwave DO Hypoxia."""
+    fig, axes = plt.subplots(2, 2, figsize=(FULL_WIDTH_IN, 5.85), gridspec_kw={"wspace": 0.36, "hspace": 0.56})
+    v42_g = json.loads(Path("output/v4_2_subnational_diurnal_grid_diagnostics.json").read_text(encoding="utf-8"))
+    v42_h = json.loads(Path("output/v4_2_hypoxia_aeration_feedback_diagnostics.json").read_text(encoding="utf-8"))
     ssps = ["SSP1-2.6", "SSP2-4.5", "SSP3-7.0", "SSP5-8.5"]
-    f2090 = mb["end_century_by_ssp"]
-    xd = np.arange(4)
-    wd = 0.25
-    v_ga = [f2090[s]["grid_aeration_by_metric"]["gwp100"]["net_scope12_reduction_pct"] for s in ssps]
-    v_t1 = [f2090[s]["tier1_micro_wpv_aeration_by_metric"]["gwp100"]["net_scope12_reduction_pct"] for s in ssps]
-    v_t2 = [f2090[s]["wpv_aeration_by_metric"]["gwp100"]["net_scope12_reduction_pct"] for s in ssps]
-    ax.bar(xd - wd, v_ga, width=wd, color=NPG["red"], label="Grid aeration")
-    ax.bar(xd, v_t1, width=wd, color=NPG["cyan"], label="Tier-1 micro-WPV")
-    ax.bar(xd + wd, v_t2, width=wd, color=NPG["teal"], label="Tier-2 20% WPV")
-    ax.set_xticks(xd)
-    ax.set_xticklabels([s.replace("SSP", "") for s in ssps])
-    ax.set_ylim(0, 44)
-    ax.set_xlabel("2080–2099 SSP electricity pathway")
-    ax.set_ylabel("Net Scope 1+2 $\\mathrm{GWP_{100}}$ cut (%)")
-    ax.legend(frameon=False, loc="upper right", fontsize=4.9)
+
+    # Panel a: Nighttime Coal Lock-In Carbon-Intensity Penalty Trajectories (2024-2090, f_night=0.65)
+    ax = axes[0, 0]
+    yrs_m = [2024, 2030, 2040, 2050, 2060, 2080, 2090]
+    for ssp in ssps:
+        ms = v42_g["diurnal_coal_lockin_2024_2090_by_ssp"][ssp]["milestones_f65"]
+        pens = [ms[str(y)]["nighttime_penalty_pct"] for y in yrs_m]
+        ax.plot(yrs_m, pens, color=SSP_NPG[ssp], lw=1.45, marker="o", ms=2.6, label=ssp)
+    ax.set_xlim(2024, 2090)
+    ax.set_ylim(0, 26.5)
+    ax.set_xlabel("Year ($f_{\\mathrm{night}} = 0.65$ vs annual avg.)")
+    ax.set_ylabel("Effective carbon intensity penalty (%)")
+    ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.50, 1.01), fontsize=4.6, ncol=2, columnspacing=0.8, handlelength=1.2)
     despine(ax)
-    add_panel_label(ax, "d", dx=-0.20, dy=1.06)
+    add_panel_label(ax, "a", dx=-0.20, dy=1.18)
+
+    # Panel b: Subnational vs National Scope 2 Shift (%) Across Key China Provinces & India CEA Grids
+    ax = axes[0, 1]
+    by_reg = {r["subregion"]: r for r in v42_g["top_subnational_regions_2024"]}
+    pick = [
+        ("IN-Eastern (855)", by_reg["CEA_Eastern"]["scope2_delta_pct"]),
+        ("CN-Shandong (641)", by_reg["Shandong"]["scope2_delta_pct"]),
+        ("CN-Anhui (655)", by_reg["Anhui"]["scope2_delta_pct"]),
+        ("CN-Jiangsu (583)", by_reg["Jiangsu"]["scope2_delta_pct"]),
+        ("IN-Southern (575)", by_reg["CEA_Southern"]["scope2_delta_pct"]),
+        ("CN-Guangdong (440)", by_reg["Guangdong"]["scope2_delta_pct"]),
+        ("CN-Hubei (436)", by_reg["Hubei"]["scope2_delta_pct"]),
+        ("CN-Sichuan (140)", by_reg["Sichuan"]["scope2_delta_pct"]),
+        ("CN-Yunnan (107)", by_reg["Yunnan"]["scope2_delta_pct"]),
+    ]
+    yb = np.arange(len(pick))
+    vals_b = [p[1] for p in pick]
+    cols_b = [NPG["red"] if v > 0 else NPG["teal"] for v in vals_b]
+    ax.axvline(0.0, color="#333333", lw=0.65, ls="--", gid="bg_grid")
+    ax.barh(yb, vals_b, height=0.58, color=cols_b)
+    for yi, vv in enumerate(vals_b):
+        if vv >= 0:
+            ax.text(vv + 2.0, yi, f"{vv:+.1f}%", va="center", ha="left", fontsize=4.4, color="#8B0000")
+        else:
+            ax.text(vv - 2.0, yi, f"{vv:+.1f}%", va="center", ha="right", fontsize=4.4, color="#006644")
+    ax.set_yticks(yb)
+    ax.set_yticklabels([p[0] for p in pick], fontsize=4.6)
+    ax.invert_yaxis()
+    ax.set_xlim(-104, 48)
+    ax.set_xlabel("Subnational vs national Scope 2 shift (%)")
+    despine(ax)
+    add_panel_label(ax, "b", dx=-0.34, dy=1.08)
+
+    # Panel c: 20-GCM CMIP6 Heatwave DO Hypoxia Emergency Aeration Surge (TWh/yr, P10-P90 & Q10/eta sensitivity)
+    ax = axes[1, 0]
+    xc = np.arange(4)
+    wc = 0.34
+    mid_v = [v42_h["scenarios"][s]["mid_century"]["ensemble_mean_field"]["extra_aeration_twh_yr"] for s in ssps]
+    end_v = [v42_h["scenarios"][s]["end_century"]["ensemble_mean_field"]["extra_aeration_twh_yr"] for s in ssps]
+    end_lo = [v42_h["scenarios"][s]["end_century"]["cmip6_20model_spread"]["extra_aeration_twh_yr"]["p10"] for s in ssps]
+    end_hi = [v42_h["scenarios"][s]["end_century"]["cmip6_20model_spread"]["extra_aeration_twh_yr"]["p90"] for s in ssps]
+    ax.bar(xc - wc / 2, mid_v, width=wc, color=NPG["salmon"], label="2040–2059 (mid-century)")
+    ax.bar(xc + wc / 2, end_v, width=wc, color=NPG["red"], label="2080–2099 (end-century, P10–P90)")
+    ax.errorbar(xc + wc / 2, end_v, yerr=[[max(0, m - lo) for m, lo in zip(end_v, end_lo)], [max(0, hi - m) for m, hi in zip(end_v, end_hi)]],
+                fmt="none", ecolor="#222222", elinewidth=0.7, capsize=2.0, zorder=5)
+    for xi, (ev, hi) in enumerate(zip(end_v, end_hi)):
+        ax.text(xi + wc / 2, hi + 1.5, f"+{ev:.1f}", ha="center", va="bottom", fontsize=4.6, fontweight="bold", color="#8B0000")
+    ax.set_xticks(xc)
+    ax.set_xticklabels([s.replace("SSP", "") for s in ssps])
+    ax.set_ylim(0, 31.5)
+    ax.set_xlabel("CMIP6 scenario ($Q_{10}=2.0$, $\\eta_{\\mathrm{aer}}=0.35$)")
+    ax.set_ylabel("Extra emergency aeration ($\\mathrm{TWh\\ yr^{-1}}$)")
+    ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.50, 1.01), fontsize=4.5, ncol=1)
+    despine(ax)
+    add_panel_label(ax, "c", dx=-0.20, dy=1.18)
+
+    # Panel d: Regional 20% Floating Solar Cooling Offset (%) of End-Century SSP2-4.5 vs SSP5-8.5 Hypoxia Surge
+    ax = axes[1, 1]
+    r2 = {r["region"]: r for r in v42_h["scenarios"]["SSP2-4.5"]["end_century"]["regional_breakdown"]}
+    r5 = {r["region"]: r for r in v42_h["scenarios"]["SSP5-8.5"]["end_century"]["regional_breakdown"]}
+    ctrys = ["India", "Vietnam", "Indonesia", "Bangladesh", "Egypt", "Brazil", "China", "USA"]
+    yd = np.arange(len(ctrys))
+    o2 = [r2[c]["wpv20_surge_offset_pct"] for c in ctrys]
+    o5 = [r5[c]["wpv20_surge_offset_pct"] for c in ctrys]
+    ax.barh(yd - 0.18, o2, height=0.34, color=NPG["teal"], label="SSP2-4.5 (2080–99)")
+    ax.barh(yd + 0.18, o5, height=0.34, color=NPG["navy"], label="SSP5-8.5 (2080–99)")
+    for yi, (v2, v5) in enumerate(zip(o2, o5)):
+        ax.text(v2 + 1.5, yi - 0.18, f"{v2:.0f}%", va="center", ha="left", fontsize=4.3, color="#006644", fontweight="bold")
+    ax.set_yticks(yd)
+    ax.set_yticklabels(ctrys, fontsize=4.8)
+    ax.invert_yaxis()
+    ax.set_xlim(0, 96)
+    ax.set_xlabel("Hypoxia aeration surge offset by 20% solar (%)")
+    ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.50, 1.01), fontsize=4.5, ncol=2, columnspacing=0.6)
+    despine(ax)
+    add_panel_label(ax, "d", dx=-0.22, dy=1.18)
     return fig
 
 
@@ -812,8 +882,8 @@ def build_ed_fig8(diag: dict) -> plt.Figure:
                 ("Aeration $\\mathrm{CH_4}$ cut ($30\\%$–$52\\%$)", -4.6, +4.4),
                 ("Desludging efficacy ($15\\%$–$35\\%$)", -3.4, +3.3),
                 ("FCR Scope 3 cut ($10\\%$–$26\\%$)", -3.2, +3.2),
-                ("WPV coverage ($15\\%$–$25\\%$)", -2.5, +2.4),
-                ("WPV cooling ($-0.8$ to $-1.6^{\\circ}\\mathrm{C}$)", -2.1, +1.4),
+                ("Floating solar coverage ($15\\%$–$25\\%$)", -2.5, +2.4),
+                ("Floating solar cooling ($-0.8$ to $-1.6^{\\circ}\\mathrm{C}$)", -2.1, +1.4),
                 ("Adoption fleet share ($50\\%$–$80\\%$)", -3.5, +3.1),
                 ("Aeration $\\mathrm{N_2O}$ trade-off ($0\\%$–$16\\%$)", +0.9, -0.9),
                 ("Interaction damping ($0.80$–$1.00$)", -2.4, +2.3),
@@ -844,19 +914,20 @@ def build_ed_fig8(diag: dict) -> plt.Figure:
 
 def main() -> list[str]:
     apply_nsc_rcparams()
-    diag = json.loads(Path("output/v2_flagship_diagnostics.json").read_text(encoding="utf-8"))
+    diag = json.loads(Path("output/v4_flagship_diagnostics.json").read_text(encoding="utf-8"))
     mask_diag = json.loads(Path("data/processed/ghcip_v2_mask_diagnostics.json").read_text(encoding="utf-8"))
-    df_master = pd.read_csv("data/processed/master_aquaculture_flux.csv")
+    df_master = pd.read_csv("data/processed/master_aquaculture_flux_v2.csv")
     ds_ghcip = xr.open_dataset("data/processed/ghcip_global_pond_mask_0p25deg.nc")
+    ds_grid = xr.open_dataset("output/v4_flagship_gridded_outputs.nc")
     ds_temp = xr.open_dataset("data/processed/cmip6_20model_tas_0p25deg.nc")
     ds_met = xr.open_dataset("data/processed/worldclim_meteo_0p25deg.nc")
 
-    print("[PHASE V2.4-ED] Rendering Extended Data Figures 1 to 8 (PDF + 400 DPI PNG)...")
+    print("[PHASE V4.4-ED] Rendering Extended Data Figures 1 to 8 on V4 SSOT (176 sites)...")
     warns: list[str] = []
     specs = [
         ("ED_Fig1_GHCIP_Workflow_and_Closure", lambda: build_ed_fig1(ds_ghcip, mask_diag)),
         ("ED_Fig2_Salinity_Classifier_and_HydroLAKES_Deduction", lambda: build_ed_fig2(ds_ghcip, df_master, mask_diag)),
-        ("ED_Fig3_Observational_Coverage_and_Whittaker", lambda: build_ed_fig3(df_master, ds_ghcip, ds_temp, ds_met)),
+        ("ED_Fig3_Observational_Coverage_and_Whittaker", lambda: build_ed_fig3(df_master, ds_ghcip, ds_temp, ds_met, ds_grid)),
         ("ED_Fig4_CMIP6_Ensemble_and_Temp_Backfill", lambda: build_ed_fig4(ds_temp, ds_ghcip)),
         ("ED_Fig5_Spatial_Block_CV_and_LOCO_Validation", lambda: build_ed_fig5(df_master, diag)),
         ("ED_Fig6_Drainage_and_DryBed_Pulse_Sensitivity", lambda: build_ed_fig6(diag)),
@@ -868,6 +939,7 @@ def main() -> list[str]:
         warns.extend(save_nsc_figure(fig, OUT_ED / name))
 
     ds_ghcip.close()
+    ds_grid.close()
     ds_temp.close()
     ds_met.close()
     print(f"[PHASE V2.4-ED DONE] 8 Extended Data Figures -> {OUT_ED} (strict 0-px BBox collisions: {len(warns)})")

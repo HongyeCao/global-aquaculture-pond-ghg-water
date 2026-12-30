@@ -34,9 +34,9 @@ class TestFigureQA(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         apply_nsc_rcparams()
-        cls.diag = json.loads(Path("output/v2_flagship_diagnostics.json").read_text(encoding="utf-8"))
-        cls.df_master = pd.read_csv("data/processed/master_aquaculture_flux.csv")
-        cls.ds_grid = xr.open_dataset("output/v2_flagship_gridded_outputs.nc")
+        cls.diag = json.loads(Path("output/v4_flagship_diagnostics.json").read_text(encoding="utf-8"))
+        cls.df_master = pd.read_csv("data/processed/master_aquaculture_flux_v2.csv")
+        cls.ds_grid = xr.open_dataset("output/v4_flagship_gridded_outputs.nc")
         cls.ds_temp = xr.open_dataset("data/processed/cmip6_20model_tas_0p25deg.nc")
 
     @classmethod
@@ -106,7 +106,7 @@ class TestFigureQA(unittest.TestCase):
         ds_met = xr.open_dataset("data/processed/worldclim_meteo_0p25deg.nc")
         try:
             checks = [
-                ("ED_Fig3", ed.build_ed_fig3(self.df_master, ds_ghcip, self.ds_temp, ds_met), 2),
+                ("ED_Fig3", ed.build_ed_fig3(self.df_master, ds_ghcip, self.ds_temp, ds_met, self.ds_grid), 3),
                 ("ED_Fig5", ed.build_ed_fig5(self.df_master, self.diag), 0),
                 ("ED_Fig7", ed.build_ed_fig7(self.diag), 0),
                 ("Fig_S4", si._build_gas_ssp_atlas(self.ds_grid, self.diag, "CH4", "baseline_fc_ch4_gg_yr", CMAP_CH4, 0.005, 25.0, "CH4"), 5),
