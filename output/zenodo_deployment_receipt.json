@@ -1,13 +1,27 @@
 {
-  "deposition_id": 25604221,
+  "deposition_id": 25785608,
   "state": "published",
-  "doi": "10.5281/zenodo.25604221",
-  "doi_url": "https://doi.org/10.5281/zenodo.25604221",
+  "doi": "10.5281/zenodo.25785608",
+  "doi_url": "https://doi.org/10.5281/zenodo.25785608",
   "concept_doi": "10.5281/zenodo.25604220",
-  "record_url": "https://zenodo.org/record/25604221",
-  "version": "1.0.0",
+  "record_url": "https://zenodo.org/record/25785608",
+  "version": "1.1.0",
   "title": "Data and code for: Grid carbon traps and water penalties reshape global aquaculture climate mitigation",
   "files": [
+    {
+      "filename": "master_aquaculture_flux_v2.csv",
+      "size_bytes": 145704,
+      "md5": "b0b2c7f9cb4d0fb811c2bd0387fd08b9",
+      "remote_checksum": "md5:b0b2c7f9cb4d0fb811c2bd0387fd08b9",
+      "sha256": "cfaac46b20241b22542a4154b60a625296b6dabbba2d071cef87fb9f1fe0b794"
+    },
+    {
+      "filename": "master_aquaculture_flux_v2.sha256",
+      "size_bytes": 97,
+      "md5": "6a12ba767331165486c7c8bdfd71e700",
+      "remote_checksum": "md5:6a12ba767331165486c7c8bdfd71e700",
+      "sha256": "de70a4d7bad46bc6ebe90f7f48dce23d199ab160527baca7d0418a2e9a0a70e7"
+    },
     {
       "filename": "master_aquaculture_flux.csv",
       "size_bytes": 80831,
@@ -24,10 +38,17 @@
     },
     {
       "filename": "data_exclusion_log.csv",
-      "size_bytes": 32650,
-      "md5": "d479e436fdd069454da6e9faffd85a2f",
-      "remote_checksum": "md5:d479e436fdd069454da6e9faffd85a2f",
-      "sha256": "5064be225790ac40a62067ee3481f413e4eabbbcfccdcd8b019452a1346b85f3"
+      "size_bytes": 36396,
+      "md5": "3dfa962bdbbe2ab970a9cb3328f61fe0",
+      "remote_checksum": "md5:3dfa962bdbbe2ab970a9cb3328f61fe0",
+      "sha256": "91c00dca8c62cdae650227fd470f36cc8e2eb10ccfdd88d7e1728386cc9b787b"
+    },
+    {
+      "filename": "supplementary_agricultural_farm_ponds.csv",
+      "size_bytes": 132615,
+      "md5": "6850d60ca204d5bcf04cdb406efc000b",
+      "remote_checksum": "md5:6850d60ca204d5bcf04cdb406efc000b",
+      "sha256": "92b438d706db845da1285b8891609b20e0c2259c848db1684f66735af350570d"
     },
     {
       "filename": "supplementary_rice_aquaculture_coculture.csv",
@@ -51,32 +72,74 @@
       "sha256": "732a9e4c0989d83cc3a6512c1ccc3ffbb712a508bc696d2e8ffb7eb3bf95a5f1"
     },
     {
-      "filename": "v2_flagship_gridded_outputs.nc",
-      "size_bytes": 4352975,
-      "md5": "0248aabf4a2d77464e16fd03941a1bf7",
-      "remote_checksum": "md5:0248aabf4a2d77464e16fd03941a1bf7",
-      "sha256": "9c9bebdfd995dfad6490d9360c843ad5e4d3d894ba07e89ca2aaf892fbe43c4e"
+      "filename": "v4_hydro_land_constraints_0p25deg.nc",
+      "size_bytes": 5525528,
+      "md5": "445d12be84a478fcca8233b622b87929",
+      "remote_checksum": "md5:445d12be84a478fcca8233b622b87929",
+      "sha256": "ad06b83ad4b256ef406d568818f4a788dfb163d812e5e91d9e2c3e9a02bd6a38"
     },
     {
-      "filename": "v2_flagship_diagnostics.json",
-      "size_bytes": 102779,
-      "md5": "d84cea282c98c088af5c4f7cc5b9eebe",
-      "remote_checksum": "md5:d84cea282c98c088af5c4f7cc5b9eebe",
-      "sha256": "fff666fad15f28f4ff5c85eeb1aae78273818daffdc331020ebb55e445ad99c7"
+      "filename": "v4_2_subnational_grid_ef_0p25deg.nc",
+      "size_bytes": 601073,
+      "md5": "4ef9170c549e59b26e6e70db1b9ede08",
+      "remote_checksum": "md5:4ef9170c549e59b26e6e70db1b9ede08",
+      "sha256": "6f762eed2c544630f4b004e4a859420701d45a9b6a42956c3794b643cf6cdb0b"
+    },
+    {
+      "filename": "v4_2_hypoxia_feedback_0p25deg.nc",
+      "size_bytes": 2435702,
+      "md5": "fafc15965983670015de4f13b3b8f6bd",
+      "remote_checksum": "md5:fafc15965983670015de4f13b3b8f6bd",
+      "sha256": "9e0fa568bc6962e5d1213bb21cafe78fb06b9898a2dc75a8df43172178bf77c8"
+    },
+    {
+      "filename": "v4_3_grace_bluewater_0p25deg.nc",
+      "size_bytes": 727593,
+      "md5": "34df934ba9c38c41113afe8f59298f39",
+      "remote_checksum": "md5:34df934ba9c38c41113afe8f59298f39",
+      "sha256": "c3e2031fb7ae193597600038177e0e8bf4bf86034abb356f3b7ff9eb12ecafc9"
+    },
+    {
+      "filename": "v4_3_pixel_pareto_allocation_0p25deg.nc",
+      "size_bytes": 263088,
+      "md5": "f5a05160240dd1e46faab6c23eef5049",
+      "remote_checksum": "md5:f5a05160240dd1e46faab6c23eef5049",
+      "sha256": "82cfe52a49c95fc77df12cce1031dc891795c5cc91bc0cb2f2df4f4a37d4eb76"
+    },
+    {
+      "filename": "v4_flagship_gridded_outputs.nc",
+      "size_bytes": 5228735,
+      "md5": "e2f0bf2affe1b653ecded0112ff711db",
+      "remote_checksum": "md5:e2f0bf2affe1b653ecded0112ff711db",
+      "sha256": "eb88ca3b053d5c7f2387ec36b1b10c2bfb196c6ea3583863795356c3ee37946f"
+    },
+    {
+      "filename": "v4_flagship_diagnostics.json",
+      "size_bytes": 132278,
+      "md5": "9ffd7d3036a01e602829040de5de5c49",
+      "remote_checksum": "md5:9ffd7d3036a01e602829040de5de5c49",
+      "sha256": "d95a929783f3e711b5f0ddf0af86edcbe7e107b1adb5b39d403c015f0b9fcf18"
+    },
+    {
+      "filename": "v4_3_grace_and_pareto_diagnostics.json",
+      "size_bytes": 138847,
+      "md5": "569b763558e9c24ce170c7799a8f3493",
+      "remote_checksum": "md5:569b763558e9c24ce170c7799a8f3493",
+      "sha256": "4094393be0cf73180b19f3545c0f40db50a5f6bf5b0b8acb824cec5fa2cf03f2"
     },
     {
       "filename": "Source_Data.xlsx",
-      "size_bytes": 67842,
-      "md5": "d56ff797a8b1c342e542022e28dfd36f",
-      "remote_checksum": "md5:d56ff797a8b1c342e542022e28dfd36f",
-      "sha256": "bae51a91c2a4f4a63584f486cf8fd02a70056b9ed5508d627188a8fff5701628"
+      "size_bytes": 113667,
+      "md5": "4036516379c80d3c0e353621907f856e",
+      "remote_checksum": "md5:4036516379c80d3c0e353621907f856e",
+      "sha256": "3a5ee698d157c2d82a343becce1f8893bf3919bfab9d2bd2e96ece96635e7f0a"
     },
     {
-      "filename": "Supplementary_Software_v1.0.0.zip",
-      "size_bytes": 273713,
-      "md5": "f461af539304dfc6e99efdd998c3af98",
-      "remote_checksum": "md5:f461af539304dfc6e99efdd998c3af98",
-      "sha256": "3c15201959de18ac2153810cde37d06f8c5483143f293d2afbe7e2fc2788ef26"
+      "filename": "Supplementary_Software_v1.1.0.zip",
+      "size_bytes": 424106,
+      "md5": "22012e8939f22e0419f7d298233ce0ae",
+      "remote_checksum": "md5:22012e8939f22e0419f7d298233ce0ae",
+      "sha256": "d2b70b05f41c8e0059020e108a8df10f1546a44b8443c2786fd5fb044315f497"
     }
   ]
 }

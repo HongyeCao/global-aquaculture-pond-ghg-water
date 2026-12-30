@@ -181,8 +181,9 @@ def build_fig1(ds: xr.Dataset, diag: dict) -> plt.Figure:
     ax_f.text(99.0, all_int + 3.0, f"All ponds mean ({all_int:.1f})", ha="right", va="bottom", fontsize=4.9, color="#222222", fontweight="bold")
 
     # Crisp internal/external block labels (zero overlap with lines or spines!)
-    ax_f.text(lcap_fr_pct * 0.5, 42.0, "Coastal\nfresh.\n(24.2%)", ha="center", va="center", fontsize=4.8, color="white", fontweight="bold")
-    ax_f.text(lcap_fr_pct + inland_fr_pct * 0.5, 42.0, "Recovered inland\nfreshwater (44.7%)\n96.2% of global $\\mathrm{CH_4}$", ha="center", va="center", fontsize=4.8, color="white", fontweight="bold")
+    fr_ch4_share_pct = 100.0 * ma0["full_cycle"]["CH4_fresh_tg_yr"] / ma0["full_cycle"]["CH4_tg_yr"]
+    ax_f.text(lcap_fr_pct * 0.5, 42.0, f"Coastal\nfresh.\n({lcap_fr_pct:.1f}%)", ha="center", va="center", fontsize=4.8, color="white", fontweight="bold")
+    ax_f.text(lcap_fr_pct + inland_fr_pct * 0.5, 42.0, f"Recovered inland\nfreshwater ({inland_fr_pct:.1f}%)\n{fr_ch4_share_pct:.1f}% of global $\\mathrm{{CH_4}}$", ha="center", va="center", fontsize=4.8, color="white", fontweight="bold")
     ax_f.text(fr_pct * 0.5, fr_int + 3.5, f"Freshwater: {fr_int:.1f} $\\mathrm{{g\\ m^{{-2}}\\ yr^{{-1}}}}$", ha="center", va="bottom", fontsize=5.0, color=NPG["red"], fontweight="bold")
     ax_f.text(fr_pct + ma_pct * 0.5, ma_int + 3.5, f"Marine/brack.\n{ma_int:.1f} ({ma_pct:.1f}%)", ha="center", va="bottom", fontsize=4.7, color=NPG["teal"], fontweight="bold")
 
@@ -320,7 +321,11 @@ def build_fig2(df_master: pd.DataFrame, ds: xr.Dataset, diag: dict) -> plt.Figur
     ax.set_xlim(0.25, 5.35)
     pad_y = 0.14 * (ymax_obs - ymin_obs)
     ax.set_ylim(ymin_obs - pad_y * 0.65, ymax_obs + pad_y * 1.15)
-    ax.annotate("Sulfate barrier\n−96.7% med. ($P<10^{-5}$)", xy=(1.36, symlog_t(np.array([1.7]))[0] + 0.14), xytext=(1.22, ymax_obs + pad_y * 0.30),
+    ch4_tot_df = df_master[(df_master["gas_species"] == "CH4") & (df_master["flux_pathway"].fillna("total") != "diffusive_only")]
+    ch4_f_med = float(ch4_tot_df[ch4_tot_df["water_salinity_class"] == "freshwater"]["flux_mg_m2_d"].median())
+    ch4_m_med = float(ch4_tot_df[ch4_tot_df["water_salinity_class"] == "marine_brackish"]["flux_mg_m2_d"].median())
+    sulfate_cut_pct = 100.0 * (1.0 - ch4_m_med / ch4_f_med)
+    ax.annotate(f"Sulfate barrier\n−{sulfate_cut_pct:.1f}% med. ($P<10^{{-5}}$)", xy=(1.36, symlog_t(np.array([1.7]))[0] + 0.14), xytext=(1.22, ymax_obs + pad_y * 0.30),
                 fontsize=5.1, color=NPG["teal"], fontweight="bold", ha="center",
                 arrowprops={"arrowstyle": "->", "color": NPG["teal"], "lw": 0.65, "connectionstyle": "arc3,rad=-0.15"})
     ax.legend(handles=[mpatches.Patch(facecolor=NPG["navy"], alpha=0.65, label="Freshwater"),
@@ -345,8 +350,9 @@ def build_fig2(df_master: pd.DataFrame, ds: xr.Dataset, diag: dict) -> plt.Figur
     ax.set_ylim(0.06, 8000)
     ax.set_xlabel("Site mean temperature ($^{\\circ}\\mathrm{C}$)")
     ax.set_ylabel("$\\mathrm{CH_4}$ flux ($\\mathrm{mg\\ CH_4\\ m^{-2}\\ d^{-1}}$)")
-    # Frameless parameter annotation in clean upper-left whitespace
-    ax.text(0.03, 0.96, "$\\theta_{\\mathrm{emp}}=1.10$ (multivariable)\n$\\theta_{\\mathrm{EB,temp}}=1.14\\pm0.03$\n$\\theta_{\\mathrm{EB,trop}}=1.15\\pm0.03$",
+    # Frameless parameter annotation in clean upper-left whitespace (V4 cluster-weighted EB theta_emp)
+    th_emp_v4 = float(diag.get("v4_pathway_controlled_ch4_calibration", {}).get("implied_theta_ch4_eb", 1.09))
+    ax.text(0.03, 0.96, f"$\\theta_{{\\mathrm{{emp}}}}={th_emp_v4:.2f}$ (multivariable)\n$\\theta_{{\\mathrm{{EB,temp}}}}=1.14\\pm0.03$\n$\\theta_{{\\mathrm{{EB,trop}}}}=1.15\\pm0.03$",
             transform=ax.transAxes, va="top", ha="left", fontsize=5.3, color="#222222")
     # Legend placed cleanly in empty lower-right corner BELOW 0.5 and RIGHT of 20 C? Actually upper-right > 10^3 above 21 C is 100% empty!
     ax.legend(frameon=False, loc="upper right", fontsize=5.3)
@@ -740,7 +746,12 @@ def build_fig4(ds: xr.Dataset, diag: dict) -> plt.Figure:
         ax_e.plot([xe[k] + we / 2, xe[k + 1] - we / 2], [tots[k], tots[k]], color="#666666", lw=0.6, ls=":", gid="bg_grid")
     for xi, tot in enumerate(tots):
         pct = 100.0 * (tot - tots[0]) / tots[0]
-        pct_s = "0.0%" if abs(pct) < 0.05 else f"{pct:+.0f}%"
+        if abs(pct) < 0.05:
+            pct_s = "0.0%"
+        elif abs(pct) < 1.0:
+            pct_s = f"{pct:+.1f}%"
+        else:
+            pct_s = f"{pct:+.0f}%"
         lbl = f"{tot:.0f}" if xi == 0 else f"{tot:.0f}\n({pct_s})"
         ax_e.text(xi, tot + 8, lbl, ha="center", va="bottom", fontsize=4.8, fontweight="bold" if xi in (1, 4) else "normal")
     ax_e.set_xticks(xe)

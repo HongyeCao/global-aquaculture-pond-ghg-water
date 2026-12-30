@@ -186,6 +186,120 @@ AQ_0184,182,China,Guangxi,21.452222,109.303611,CH4,22.15,regional_climatology_pr
 AQ_0185,182,China,Guangxi,21.452222,109.303611,N2O,22.15,regional_climatology_proxy_pending_ERA5,23.13,0.98,23.1299991607666
 AQ_0186,183,China,Guangxi,21.452222,109.303611,CH4,22.15,regional_climatology_proxy_pending_ERA5,23.13,0.98,23.1299991607666
 AQ_0187,183,China,Guangxi,21.452222,109.303611,N2O,22.15,regional_climatology_proxy_pending_ERA5,23.13,0.98,23.1299991607666
-AQ_0188,184,Brazil,Rio de Janeiro,-22.908333,-43.196389,CH4,21.7,regional_climatology_proxy_pending_ERA5,23.72,2.02,23.719999313354492
 AQ_0189,186,France,Dombes,46.0,5.05,CH4,11.8,regional_climatology_proxy_pending_ERA5,11.94,0.14,11.9399995803833
 AQ_0190,186,France,Dombes,46.0,5.05,CO2,11.8,regional_climatology_proxy_pending_ERA5,11.94,0.14,11.9399995803833
+AQ_0191,187,Brazil,Minas Gerais / Rio de Janeiro,-22.1,-43.6,CH4,24.25,reported_onsite_air_T_proxy,20.86,-3.39,24.25
+AQ_0192,187,Brazil,Minas Gerais / Rio de Janeiro,-22.1,-43.6,CO2,24.25,reported_onsite_air_T_proxy,20.86,-3.39,24.25
+AQ_0193,188,Brazil,Minas Gerais / Rio de Janeiro,-22.1,-43.6,CH4,26.75,reported_onsite_air_T_proxy,20.86,-5.89,26.75
+AQ_0194,188,Brazil,Minas Gerais / Rio de Janeiro,-22.1,-43.6,CO2,26.75,reported_onsite_air_T_proxy,20.86,-5.89,26.75
+AQ_0195,189,Brazil,Minas Gerais / Rio de Janeiro,-22.1,-43.6,CH4,28.5,reported_onsite_air_T_proxy,20.86,-7.64,28.5
+AQ_0196,189,Brazil,Minas Gerais / Rio de Janeiro,-22.1,-43.6,CO2,28.5,reported_onsite_air_T_proxy,20.86,-7.64,28.5
+AQ_0197,190,Brazil,Minas Gerais / Rio de Janeiro,-22.1,-43.6,CH4,28.3,reported_onsite_air_T_proxy,20.86,-7.44,28.3
+AQ_0198,190,Brazil,Minas Gerais / Rio de Janeiro,-22.1,-43.6,CO2,28.3,reported_onsite_air_T_proxy,20.86,-7.44,28.3
+AQ_0199,191,Brazil,Minas Gerais / Rio de Janeiro,-22.1,-43.6,CH4,26.15,reported_onsite_air_T_proxy,20.86,-5.29,26.15
+AQ_0200,191,Brazil,Minas Gerais / Rio de Janeiro,-22.1,-43.6,CO2,26.15,reported_onsite_air_T_proxy,20.86,-5.29,26.15
+AQ_0201,192,Brazil,Minas Gerais / Rio de Janeiro,-22.1,-43.6,CH4,24.05,reported_onsite_air_T_proxy,20.86,-3.19,24.05
+AQ_0202,192,Brazil,Minas Gerais / Rio de Janeiro,-22.1,-43.6,CO2,24.05,reported_onsite_air_T_proxy,20.86,-3.19,24.05
+AQ_0203,193,Brazil,Minas Gerais / Rio de Janeiro,-22.1,-43.6,CH4,25.85,reported_onsite_air_T_proxy,20.86,-4.99,25.85
+AQ_0204,193,Brazil,Minas Gerais / Rio de Janeiro,-22.1,-43.6,CO2,25.85,reported_onsite_air_T_proxy,20.86,-4.99,25.85
+AQ_0205,194,Brazil,Minas Gerais / Rio de Janeiro,-22.1,-43.6,CH4,26.9,reported_onsite_air_T_proxy,20.86,-6.04,26.9
+AQ_0206,194,Brazil,Minas Gerais / Rio de Janeiro,-22.1,-43.6,CO2,26.9,reported_onsite_air_T_proxy,20.86,-6.04,26.9
+AQ_0207,195,Brazil,Minas Gerais / Rio de Janeiro,-22.1,-43.6,CH4,25.65,reported_onsite_air_T_proxy,20.86,-4.79,25.65
+AQ_0208,195,Brazil,Minas Gerais / Rio de Janeiro,-22.1,-43.6,CO2,25.65,reported_onsite_air_T_proxy,20.86,-4.79,25.65
+AQ_0209,196,Brazil,Minas Gerais / Rio de Janeiro,-22.1,-43.6,CH4,28.45,reported_onsite_air_T_proxy,20.86,-7.59,28.45
+AQ_0210,196,Brazil,Minas Gerais / Rio de Janeiro,-22.1,-43.6,CO2,28.45,reported_onsite_air_T_proxy,20.86,-7.59,28.45
+AQ_0211,197,Brazil,Minas Gerais / Rio de Janeiro,-22.1,-43.6,CH4,27.95,reported_onsite_air_T_proxy,20.86,-7.09,27.95
+AQ_0212,197,Brazil,Minas Gerais / Rio de Janeiro,-22.1,-43.6,CO2,27.95,reported_onsite_air_T_proxy,20.86,-7.09,27.95
+AQ_0213,198,Brazil,Minas Gerais / Rio de Janeiro,-22.2,-43.6,CH4,23.8,reported_onsite_air_T_proxy,20.86,-2.94,23.8
+AQ_0214,198,Brazil,Minas Gerais / Rio de Janeiro,-22.2,-43.6,CO2,23.8,reported_onsite_air_T_proxy,20.86,-2.94,23.8
+AQ_0215,199,Brazil,Minas Gerais / Rio de Janeiro,-22.2,-43.6,CH4,21.7,reported_onsite_air_T_proxy,20.86,-0.84,21.7
+AQ_0216,199,Brazil,Minas Gerais / Rio de Janeiro,-22.2,-43.6,CO2,21.7,reported_onsite_air_T_proxy,20.86,-0.84,21.7
+AQ_0217,200,Brazil,Minas Gerais / Rio de Janeiro,-22.2,-43.6,CH4,23.8,reported_onsite_air_T_proxy,20.86,-2.94,23.8
+AQ_0218,200,Brazil,Minas Gerais / Rio de Janeiro,-22.2,-43.6,CO2,23.8,reported_onsite_air_T_proxy,20.86,-2.94,23.8
+AQ_0219,201,Brazil,Minas Gerais / Rio de Janeiro,-22.2,-43.6,CH4,25.1,reported_onsite_air_T_proxy,20.86,-4.24,25.1
+AQ_0220,201,Brazil,Minas Gerais / Rio de Janeiro,-22.2,-43.6,CO2,25.1,reported_onsite_air_T_proxy,20.86,-4.24,25.1
+AQ_0221,202,Brazil,Minas Gerais / Rio de Janeiro,-22.2,-43.6,CH4,26.65,reported_onsite_air_T_proxy,20.86,-5.79,26.65
+AQ_0222,202,Brazil,Minas Gerais / Rio de Janeiro,-22.2,-43.6,CO2,26.65,reported_onsite_air_T_proxy,20.86,-5.79,26.65
+AQ_0223,203,Brazil,Minas Gerais / Rio de Janeiro,-22.2,-43.6,CH4,33.45,reported_onsite_air_T_proxy,20.86,-12.59,33.45
+AQ_0224,203,Brazil,Minas Gerais / Rio de Janeiro,-22.2,-43.6,CO2,33.45,reported_onsite_air_T_proxy,20.86,-12.59,33.45
+AQ_0225,204,Brazil,Minas Gerais / Rio de Janeiro,-22.2,-43.6,CH4,29.85,reported_onsite_air_T_proxy,20.86,-8.99,29.85
+AQ_0226,204,Brazil,Minas Gerais / Rio de Janeiro,-22.2,-43.6,CO2,29.85,reported_onsite_air_T_proxy,20.86,-8.99,29.85
+AQ_0227,205,Brazil,Minas Gerais / Rio de Janeiro,-22.2,-43.6,CH4,26.8,reported_onsite_air_T_proxy,20.86,-5.94,26.8
+AQ_0228,205,Brazil,Minas Gerais / Rio de Janeiro,-22.2,-43.6,CO2,26.8,reported_onsite_air_T_proxy,20.86,-5.94,26.8
+AQ_0229,206,Brazil,Minas Gerais / Rio de Janeiro,-22.1,-43.5,CH4,27.2,reported_onsite_air_T_proxy,21.1,-6.1,27.2
+AQ_0230,206,Brazil,Minas Gerais / Rio de Janeiro,-22.1,-43.5,CO2,27.2,reported_onsite_air_T_proxy,21.1,-6.1,27.2
+AQ_0231,207,Brazil,Minas Gerais / Rio de Janeiro,-22.2,-43.5,CH4,28.25,reported_onsite_air_T_proxy,21.1,-7.15,28.25
+AQ_0232,207,Brazil,Minas Gerais / Rio de Janeiro,-22.2,-43.5,CO2,28.25,reported_onsite_air_T_proxy,21.1,-7.15,28.25
+AQ_0233,208,Brazil,Minas Gerais / Rio de Janeiro,-22.0,-43.5,CH4,25.85,reported_onsite_air_T_proxy,20.57,-5.28,25.85
+AQ_0234,208,Brazil,Minas Gerais / Rio de Janeiro,-22.0,-43.5,CO2,25.85,reported_onsite_air_T_proxy,20.57,-5.28,25.85
+AQ_0235,209,Brazil,Minas Gerais / Rio de Janeiro,-22.3,-43.8,CH4,21.25,reported_onsite_air_T_proxy,20.7,-0.55,21.25
+AQ_0236,209,Brazil,Minas Gerais / Rio de Janeiro,-22.3,-43.8,CO2,21.25,reported_onsite_air_T_proxy,20.7,-0.55,21.25
+AQ_0237,210,Brazil,Minas Gerais / Rio de Janeiro,-22.3,-43.8,CH4,26.8,reported_onsite_air_T_proxy,20.7,-6.1,26.8
+AQ_0238,210,Brazil,Minas Gerais / Rio de Janeiro,-22.3,-43.8,CO2,26.8,reported_onsite_air_T_proxy,20.7,-6.1,26.8
+AQ_0239,211,Brazil,Minas Gerais / Rio de Janeiro,-22.3,-43.8,CH4,26.4,reported_onsite_air_T_proxy,20.7,-5.7,26.4
+AQ_0240,211,Brazil,Minas Gerais / Rio de Janeiro,-22.3,-43.8,CO2,26.4,reported_onsite_air_T_proxy,20.7,-5.7,26.4
+AQ_0241,212,Brazil,Minas Gerais / Rio de Janeiro,-22.2,-43.7,CH4,23.9,reported_onsite_air_T_proxy,20.86,-3.04,23.9
+AQ_0242,212,Brazil,Minas Gerais / Rio de Janeiro,-22.2,-43.7,CO2,23.9,reported_onsite_air_T_proxy,20.86,-3.04,23.9
+AQ_0243,213,Brazil,Minas Gerais / Rio de Janeiro,-22.2,-43.7,CH4,26.5,reported_onsite_air_T_proxy,20.86,-5.64,26.5
+AQ_0244,213,Brazil,Minas Gerais / Rio de Janeiro,-22.2,-43.7,CO2,26.5,reported_onsite_air_T_proxy,20.86,-5.64,26.5
+AQ_0245,214,Brazil,Minas Gerais / Rio de Janeiro,-22.3,-43.8,CH4,23.9,reported_onsite_air_T_proxy,20.7,-3.2,23.9
+AQ_0246,214,Brazil,Minas Gerais / Rio de Janeiro,-22.3,-43.8,CO2,23.9,reported_onsite_air_T_proxy,20.7,-3.2,23.9
+AQ_0247,215,Brazil,Minas Gerais / Rio de Janeiro,-22.3,-43.7,CH4,28.0,reported_onsite_air_T_proxy,20.69,-7.31,28.0
+AQ_0248,215,Brazil,Minas Gerais / Rio de Janeiro,-22.3,-43.7,CO2,28.0,reported_onsite_air_T_proxy,20.69,-7.31,28.0
+AQ_0249,216,Brazil,Minas Gerais / Rio de Janeiro,-22.3,-43.7,CH4,29.3,reported_onsite_air_T_proxy,20.69,-8.61,29.3
+AQ_0250,216,Brazil,Minas Gerais / Rio de Janeiro,-22.3,-43.7,CO2,29.3,reported_onsite_air_T_proxy,20.69,-8.61,29.3
+AQ_0251,217,Brazil,Minas Gerais / Rio de Janeiro,-22.3,-43.7,CH4,22.1,reported_onsite_air_T_proxy,20.69,-1.41,22.1
+AQ_0252,217,Brazil,Minas Gerais / Rio de Janeiro,-22.3,-43.7,CO2,22.1,reported_onsite_air_T_proxy,20.69,-1.41,22.1
+AQ_0253,218,Brazil,Minas Gerais / Rio de Janeiro,-22.3,-43.7,CH4,26.1,reported_onsite_air_T_proxy,20.69,-5.41,26.1
+AQ_0254,218,Brazil,Minas Gerais / Rio de Janeiro,-22.3,-43.7,CO2,26.1,reported_onsite_air_T_proxy,20.69,-5.41,26.1
+AQ_0255,219,Brazil,Minas Gerais / Rio de Janeiro,-22.1,-43.9,CH4,24.7,reported_onsite_air_T_proxy,20.27,-4.43,24.7
+AQ_0256,219,Brazil,Minas Gerais / Rio de Janeiro,-22.1,-43.9,CO2,24.7,reported_onsite_air_T_proxy,20.27,-4.43,24.7
+AQ_0257,220,Brazil,Minas Gerais / Rio de Janeiro,-22.2,-43.7,CH4,23.5,reported_onsite_air_T_proxy,20.86,-2.64,23.5
+AQ_0258,220,Brazil,Minas Gerais / Rio de Janeiro,-22.2,-43.7,CO2,23.5,reported_onsite_air_T_proxy,20.86,-2.64,23.5
+AQ_0259,221,Brazil,Minas Gerais / Rio de Janeiro,-22.1,-43.7,CH4,25.35,reported_onsite_air_T_proxy,20.86,-4.49,25.35
+AQ_0260,221,Brazil,Minas Gerais / Rio de Janeiro,-22.1,-43.7,CO2,25.35,reported_onsite_air_T_proxy,20.86,-4.49,25.35
+AQ_0261,222,Brazil,Minas Gerais / Rio de Janeiro,-22.1,-43.7,CH4,26.5,reported_onsite_air_T_proxy,20.86,-5.64,26.5
+AQ_0262,222,Brazil,Minas Gerais / Rio de Janeiro,-22.1,-43.7,CO2,26.5,reported_onsite_air_T_proxy,20.86,-5.64,26.5
+AQ_0263,223,Brazil,Minas Gerais / Rio de Janeiro,-22.1,-43.7,CH4,27.1,reported_onsite_air_T_proxy,20.86,-6.24,27.1
+AQ_0264,223,Brazil,Minas Gerais / Rio de Janeiro,-22.1,-43.7,CO2,27.1,reported_onsite_air_T_proxy,20.86,-6.24,27.1
+AQ_0265,224,Brazil,Minas Gerais / Rio de Janeiro,-22.1,-43.7,CH4,26.75,reported_onsite_air_T_proxy,20.86,-5.89,26.75
+AQ_0266,224,Brazil,Minas Gerais / Rio de Janeiro,-22.1,-43.7,CO2,26.75,reported_onsite_air_T_proxy,20.86,-5.89,26.75
+AQ_0267,225,Brazil,Minas Gerais / Rio de Janeiro,-22.1,-43.7,CH4,26.55,reported_onsite_air_T_proxy,20.86,-5.69,26.55
+AQ_0268,225,Brazil,Minas Gerais / Rio de Janeiro,-22.1,-43.7,CO2,26.55,reported_onsite_air_T_proxy,20.86,-5.69,26.55
+AQ_0269,226,Brazil,Minas Gerais / Rio de Janeiro,-22.1,-43.7,CH4,28.1,reported_onsite_air_T_proxy,20.86,-7.24,28.1
+AQ_0270,226,Brazil,Minas Gerais / Rio de Janeiro,-22.1,-43.7,CO2,28.1,reported_onsite_air_T_proxy,20.86,-7.24,28.1
+AQ_0271,227,Brazil,Minas Gerais / Rio de Janeiro,-22.2,-43.7,CH4,27.8,reported_onsite_air_T_proxy,20.86,-6.94,27.8
+AQ_0272,227,Brazil,Minas Gerais / Rio de Janeiro,-22.2,-43.7,CO2,27.8,reported_onsite_air_T_proxy,20.86,-6.94,27.8
+AQ_0273,228,Brazil,Minas Gerais / Rio de Janeiro,-22.2,-43.7,CH4,27.7,reported_onsite_air_T_proxy,20.86,-6.84,27.7
+AQ_0274,228,Brazil,Minas Gerais / Rio de Janeiro,-22.2,-43.7,CO2,27.7,reported_onsite_air_T_proxy,20.86,-6.84,27.7
+AQ_0275,229,Brazil,Minas Gerais / Rio de Janeiro,-22.2,-43.7,CH4,24.9,reported_onsite_air_T_proxy,20.86,-4.04,24.9
+AQ_0276,229,Brazil,Minas Gerais / Rio de Janeiro,-22.2,-43.7,CO2,24.9,reported_onsite_air_T_proxy,20.86,-4.04,24.9
+AQ_0277,230,Brazil,Minas Gerais / Rio de Janeiro,-22.1,-43.7,CH4,25.15,reported_onsite_air_T_proxy,20.86,-4.29,25.15
+AQ_0278,230,Brazil,Minas Gerais / Rio de Janeiro,-22.1,-43.7,CO2,25.15,reported_onsite_air_T_proxy,20.86,-4.29,25.15
+AQ_0279,231,Brazil,Minas Gerais / Rio de Janeiro,-21.4,-42.7,CH4,28.2,reported_onsite_air_T_proxy,22.59,-5.61,28.2
+AQ_0280,231,Brazil,Minas Gerais / Rio de Janeiro,-21.4,-42.7,CO2,28.2,reported_onsite_air_T_proxy,22.59,-5.61,28.2
+AQ_0281,232,Brazil,Minas Gerais / Rio de Janeiro,-21.4,-42.7,CH4,33.1,reported_onsite_air_T_proxy,22.59,-10.51,33.1
+AQ_0282,232,Brazil,Minas Gerais / Rio de Janeiro,-21.4,-42.7,CO2,33.1,reported_onsite_air_T_proxy,22.59,-10.51,33.1
+AQ_0283,233,Brazil,Minas Gerais / Rio de Janeiro,-21.4,-42.7,CH4,34.15,reported_onsite_air_T_proxy,22.59,-11.56,34.15
+AQ_0284,233,Brazil,Minas Gerais / Rio de Janeiro,-21.4,-42.7,CO2,34.15,reported_onsite_air_T_proxy,22.59,-11.56,34.15
+AQ_0285,234,Brazil,Minas Gerais / Rio de Janeiro,-21.4,-42.7,CH4,32.05,reported_onsite_air_T_proxy,22.59,-9.46,32.05
+AQ_0286,234,Brazil,Minas Gerais / Rio de Janeiro,-21.4,-42.7,CO2,32.05,reported_onsite_air_T_proxy,22.59,-9.46,32.05
+AQ_0287,235,Brazil,Minas Gerais / Rio de Janeiro,-21.4,-42.7,CH4,27.1,reported_onsite_air_T_proxy,22.59,-4.51,27.1
+AQ_0288,235,Brazil,Minas Gerais / Rio de Janeiro,-21.4,-42.7,CO2,27.1,reported_onsite_air_T_proxy,22.59,-4.51,27.1
+AQ_0289,236,Brazil,Minas Gerais / Rio de Janeiro,-21.4,-42.7,CH4,28.5,reported_onsite_air_T_proxy,22.59,-5.91,28.5
+AQ_0290,236,Brazil,Minas Gerais / Rio de Janeiro,-21.4,-42.7,CO2,28.5,reported_onsite_air_T_proxy,22.59,-5.91,28.5
+AQ_0291,237,Brazil,Minas Gerais / Rio de Janeiro,-21.4,-42.7,CH4,29.75,reported_onsite_air_T_proxy,22.59,-7.16,29.75
+AQ_0292,237,Brazil,Minas Gerais / Rio de Janeiro,-21.4,-42.7,CO2,29.75,reported_onsite_air_T_proxy,22.59,-7.16,29.75
+AQ_0293,238,Brazil,Minas Gerais / Rio de Janeiro,-21.4,-42.7,CH4,31.05,reported_onsite_air_T_proxy,22.59,-8.46,31.05
+AQ_0294,238,Brazil,Minas Gerais / Rio de Janeiro,-21.4,-42.7,CO2,31.05,reported_onsite_air_T_proxy,22.59,-8.46,31.05
+AQ_0295,239,Czech Republic,South Bohemia (Dehtar),49.006778,14.29425,CH4,21.052,reported_in_situ_water_T_3campaign_mean,9.38,-11.67,21.052
+AQ_0296,240,Czech Republic,South Bohemia (Vltava),48.989259,14.287407,CH4,20.9,reported_in_situ_water_T_growing_season_mean,8.54,-12.36,20.9
+AQ_0297,241,Czech Republic,South Bohemia (Vltava),48.984259,14.295926,CH4,20.4,reported_in_situ_water_T_growing_season_mean,8.54,-11.86,20.4
+AQ_0298,242,India,Tamil Nadu (Thanjavur),10.807017,79.134583,CH4,29.01,gridded_cmip6_baseline_MAT,29.01,0.0,29.010000228881836
+AQ_0299,242,India,Tamil Nadu (Thanjavur),10.807017,79.134583,CO2,29.01,gridded_cmip6_baseline_MAT,29.01,0.0,29.010000228881836
+AQ_0300,243,India,Tamil Nadu (Thanjavur),10.8075,79.135,CH4,29.01,gridded_cmip6_baseline_MAT,29.01,0.0,29.010000228881836
+AQ_0301,243,India,Tamil Nadu (Thanjavur),10.8075,79.135,CO2,29.01,gridded_cmip6_baseline_MAT,29.01,0.0,29.010000228881836
+AQ_0302,244,Vietnam,Bac Lieu (Mekong Delta),9.545,105.455,CH4,27.35,reported_study_temp_midpoint,27.8,0.45,27.35
+AQ_0303,244,Vietnam,Bac Lieu (Mekong Delta),9.545,105.455,N2O,27.35,reported_study_temp_midpoint,27.8,0.45,27.35
+AQ_0304,245,Vietnam,Bac Lieu (Mekong Delta),9.545,105.455,CH4,27.35,reported_study_temp_midpoint,27.8,0.45,27.35
+AQ_0305,245,Vietnam,Bac Lieu (Mekong Delta),9.545,105.455,N2O,27.35,reported_study_temp_midpoint,27.8,0.45,27.35

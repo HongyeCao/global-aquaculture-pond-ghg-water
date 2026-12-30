@@ -435,8 +435,8 @@ def main() -> None:
     for uj in unabbr_journals:
         if re.search(rf"journal\s*=\s*\{{{uj}\}}", bib_raw):
             failures.append(f"[Gate V3.0] Unabbreviated journal name '{uj}' in references.bib")
-    if "https://doi.org/10.5281/zenodo.25604221" not in bib_raw:
-        failures.append("[Gate V3.0] Explicit Zenodo URL 'https://doi.org/10.5281/zenodo.25604221' missing in references.bib (Ref. 68)")
+    if "https://doi.org/10.5281/zenodo.25785608" not in bib_raw:
+        failures.append("[Gate V3.0] Explicit Zenodo URL 'https://doi.org/10.5281/zenodo.25785608' missing in references.bib (Ref. 85)")
 
     # --- PHASE V3.1 NATURE WATER HOUSE-STYLE HARD ASSERTIONS ---
     import ast as _ast

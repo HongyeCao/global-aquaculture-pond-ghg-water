@@ -17,6 +17,9 @@ identifiers:
     value: "10.5281/zenodo.25604220"
     description: "Zenodo concept DOI (all versions)"
   - type: doi
+    value: "10.5281/zenodo.25785608"
+    description: "Zenodo archival release v1.1.0 (data and code)"
+  - type: doi
     value: "10.5281/zenodo.25604221"
     description: "Zenodo archival release v1.0.0 (data and code)"
 license: "MIT"

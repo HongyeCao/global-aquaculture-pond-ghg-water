@@ -80,9 +80,9 @@ def build_ssot_macros(
     m["ExclUnitAmbigCount"] = fmt_int(int((dc == "E6_UNIT_DISCREPANCY_MIXED_WATERSHED").sum()))
     m["ExclDrainedBedCount"] = fmt_int(int((dc == "A2_SEPARATED_DRAINED_SUN_DRYING").sum()))
 
-    # CRU-TS 4.06 temperature backfill diagnostics
+    # CRU-TS 4.06 temperature backfill diagnostics across all 176 master_v2 sites
     df_bf = pd.read_csv("data/processed/master_temp_backfill_sensitivity.csv").drop_duplicates("site_row_id")
-    is_px = df_bf["temp_source"].astype(str).str.contains("proxy", case=False, na=False)
+    is_px = df_bf["temp_source"].astype(str).str.contains("regional_climatology_proxy|gridded_cmip6", case=False, na=False)
     ok_bf = df_bf["water_temp_c"].notna() & df_bf["gridded_cruts_2000_2019_mat_c"].notna()
     bf_r = float(np.corrcoef(df_bf.loc[ok_bf, "water_temp_c"], df_bf.loc[ok_bf, "gridded_cruts_2000_2019_mat_c"])[0, 1])
     bf_rmse = float(np.sqrt(np.mean((df_bf.loc[ok_bf, "water_temp_c"] - df_bf.loc[ok_bf, "gridded_cruts_2000_2019_mat_c"]) ** 2)))
@@ -351,6 +351,7 @@ def build_ssot_macros(
 
     c24 = b24["country_grid_trap_table"]
     for cname, ctag in [("China", "China"), ("India", "India"), ("Indonesia", "Indonesia"), ("Bangladesh", "Bangladesh"), ("Vietnam", "Vietnam"), ("Brazil", "Brazil")]:
+        m[f"GridTrap{ctag}EffEF"] = fmt(c24[cname]["grid_ef_g_kwh"], 1)
         m[f"GridTrap{ctag}NetGWPHundredTg"] = fmt(c24[cname]["net_gwp100_tg"], 2)
         m[f"GridTrap{ctag}NetGTPHundredTg"] = fmt(c24[cname]["net_gtp100_tg"], 2)
         m[f"GridTrap{ctag}ErosionPct"] = fmt(c24[cname]["gwp100_erosion_pct"], 1)

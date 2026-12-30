@@ -130,10 +130,13 @@ def build_fig_s1(df_master: pd.DataFrame, df_excl: pd.DataFrame) -> plt.Figure:
               ["Grey lit/reviews, natural/temple/landscape ponds, paddy controls",
                "Mesocosm tanks, ambiguous units, drained bed and replaced summary"],
               bar_frac=n_other / n_tot, bar_lbl=f"{100*n_other/n_tot:.1f}%")
+    df_bf_s1 = pd.read_csv("data/processed/master_temp_backfill_sensitivity.csv").drop_duplicates("site_row_id")
+    ok_s1 = df_bf_s1["water_temp_c"].notna() & df_bf_s1["gridded_cruts_2000_2019_mat_c"].notna()
+    r_cruts_s1 = float(np.corrcoef(df_bf_s1.loc[ok_s1, "water_temp_c"], df_bf_s1.loc[ok_s1, "gridded_cruts_2000_2019_mat_c"])[0, 1])
     draw_card(57, 4, 41, 15.0, NPG["slate"],
               "Physical boundary and climate anchor checks",
-              ["Shanghai dry-bed CO2 anchor (1,949 mg m⁻² d⁻¹); CRU-TS MAT r = 0.75",
-               "Full exclusion log archived (76 total non-included rows)"])
+              [f"Shanghai dry-bed CO2 anchor (1,949 mg m⁻² d⁻¹); CRU-TS MAT r = {r_cruts_s1:.2f}",
+               f"Full exclusion log archived ({n_excl} total non-included rows)"])
 
     ortho_arrow([(27.0, 81.0), (27.0, 75.3)])
     ortho_arrow([(27.0, 55.5), (27.0, 50.8)])
@@ -525,7 +528,7 @@ def build_fig_s8(diag: dict) -> plt.Figure:
     vals = [
         b24["wpv_technical_ceiling_generation_twh_yr"],
         b24["wpv_50pct_contiguous_deployable_twh_yr"],
-        b24["aeration_electricity_demand_twh_yr"] * (0.40 + 0.60 / 0.85),
+        b24["aeration_electricity_demand_twh_yr"] * (0.35 + 0.65 / 0.85),
         b24["aeration_electricity_demand_twh_yr"],
     ]
     cols_c = [NPG["teal"], NPG["navy"], NPG["salmon"], NPG["red"]]
@@ -545,7 +548,7 @@ def build_fig_s8(diag: dict) -> plt.Figure:
     # Panel d: Cleveland Dot-Whisker of Tier-1 Off-Grid Micro-WPV Dual-Denominator Thresholds (incl. LFP storage)
     ax = axes[1, 1]
     t1 = b24["tier1_micro_wpv_min_coverage_pct"]
-    lfp_f = 0.40 + 0.60 / 0.85
+    lfp_f = 0.35 + 0.65 / 0.85
     lbls = ["Single coastal shrimp", "65% under-aer. (+LFP)", "65% under-aerated fleet", "Global fleet (+LFP)", "Global fleet (all ponds)"]
     v_t1 = [
         t1["single_marine_shrimp_pond_self_sufficiency_pct"],
@@ -616,7 +619,7 @@ def build_fig_s9(ds_grid: xr.Dataset, ds_temp: xr.Dataset) -> plt.Figure:
 
 
 def build_fig_s10(df_master: pd.DataFrame, diag: dict) -> plt.Figure:
-    """Fig. S10: Tropical & African Sparse-Data 30% and 50% Monte Carlo Rarefaction Stress Test (Smooth KDE + ±5% Band)."""
+    """Fig. S10: Tropical & African Sparse-Data 30% and 50% Monte Carlo Rarefaction Stress Test (1-deg x DOI Cluster-Weighted)."""
     fig, axes = plt.subplots(1, 3, figsize=(FULL_WIDTH_IN, 3.20), gridspec_kw={"wspace": 0.38})
     rng = np.random.default_rng(2026)
 
@@ -626,16 +629,40 @@ def build_fig_s10(df_master: pd.DataFrame, diag: dict) -> plt.Figure:
     idx_other = np.flatnonzero((~is_trop_af).to_numpy())
     base_ch4_tg = diag["mechanism_a_full_cycle_and_heatwave_jensen"]["baseline_2000_2019"]["full_cycle"]["CH4_tg_yr"]
 
-    def fit_theta_and_mean(sub: pd.DataFrame) -> tuple[float, float]:
-        x_m = (sub["water_salinity_class"] == "marine_brackish").astype(float).to_numpy()
-        x_t = (sub["water_temp_c"] - 20.0).to_numpy()
-        y = np.log(sub["flux_mg_m2_d"].to_numpy())
-        X = np.column_stack([np.ones(len(sub)), x_m, x_t])
-        beta, *_ = np.linalg.lstsq(X, y, rcond=None)
-        fr_mean = float(sub[sub["water_salinity_class"] == "freshwater"]["flux_mg_m2_d"].mean())
-        return float(np.exp(np.clip(beta[2], 0.02, 0.25))), fr_mean
+    def fit_theta_and_mean_cluster_weighted(sub: pd.DataFrame) -> tuple[float, float]:
+        """Exact V4 inverse 1-deg x DOI spatial-cluster weighted, pathway-controlled EB estimator."""
+        blk = (
+            sub["source_doi"].astype(str)
+            + "|"
+            + np.floor(sub["latitude"]).astype(int).astype(str)
+            + "|"
+            + np.floor(sub["longitude"]).astype(int).astype(str)
+        )
+        w = 1.0 / blk.groupby(blk).transform("count").to_numpy(dtype=float)
+        x_m = (sub["water_salinity_class"].str.lower() == "marine_brackish").astype(float).to_numpy()
+        x_d = (sub["flux_pathway"].fillna("total").str.lower() == "diffusive_only").astype(float).to_numpy()
+        x_t = sub["water_temp_c"].to_numpy(dtype=float) - 20.0
+        y = np.log(sub["flux_mg_m2_d"].to_numpy(dtype=float))
+        X = np.column_stack([np.ones(len(sub)), x_m, x_t, x_d])
+        sw = np.sqrt(w)
+        Xw, yw = X * sw[:, None], y * sw
+        beta, *_ = np.linalg.lstsq(Xw, yw, rcond=None)
+        resid_w = yw - Xw @ beta
+        dof = max(float(np.sum(w)) - X.shape[1], 1.0)
+        try:
+            cov_b = np.linalg.inv(Xw.T @ Xw) * (float(resid_w @ resid_w) / dof)
+            se_b2 = float(np.sqrt(max(cov_b[2, 2], 1e-6)))
+        except np.linalg.LinAlgError:
+            se_b2 = 0.05
+        ln_prior, se_prior = float(np.log(1.10)), 0.025
+        b2_eb = float((beta[2] / (se_b2 ** 2) + ln_prior / (se_prior ** 2)) / (1.0 / (se_b2 ** 2) + 1.0 / (se_prior ** 2)))
+        theta_eb = float(np.exp(np.clip(b2_eb, 0.0, 0.25)))
+        fr_tot = (x_m == 0.0) & (x_d == 0.0)
+        w_fr = w[fr_tot]
+        fr_mean = float(np.sum(w_fr * sub.loc[fr_tot, "flux_mg_m2_d"].to_numpy(dtype=float)) / np.sum(w_fr))
+        return theta_eb, fr_mean
 
-    th_full, fr_full = fit_theta_and_mean(ch4)
+    th_full, fr_full = fit_theta_and_mean_cluster_weighted(ch4)
     results = {}
     for drop_pct, lbl in [(0.30, "Drop 30%"), (0.50, "Drop 50%")]:
         ths, shifts = [], []
@@ -643,45 +670,45 @@ def build_fig_s10(df_master: pd.DataFrame, diag: dict) -> plt.Figure:
         for _ in range(500):
             keep_ta = rng.choice(idx_ta, size=n_keep, replace=False)
             sub = ch4.iloc[np.concatenate([idx_other, keep_ta])]
-            th_s, fr_s = fit_theta_and_mean(sub)
+            th_s, fr_s = fit_theta_and_mean_cluster_weighted(sub)
             ths.append(th_s)
             shifts.append(base_ch4_tg * (fr_s / fr_full))
         results[lbl] = (np.array(ths), np.array(shifts))
 
-    # Panel a: Empirical theta stability (smooth bw=0.55 + bottom IQR strips)
+    # Panel a: Empirical theta stability (cluster-weighted EB estimator + bottom IQR strips)
     ax = axes[0]
     ymax_a = 0.0
+    gx_a = np.linspace(1.075, 1.115, 180)
     for idx_r, (lbl, col) in enumerate([("Drop 30%", NPG["cyan"]), ("Drop 50%", NPG["red"])]):
         arr = results[lbl][0]
-        gx = np.linspace(1.02, 1.24, 180)
-        dens = gaussian_kde(arr, bw_method=0.55)(gx)
+        dens = gaussian_kde(arr, bw_method=0.55)(gx_a)
         ymax_a = max(ymax_a, float(dens.max()))
-        ax.plot(gx, dens, color=col, lw=1.35, label=f"{lbl} ({arr.mean():.2f}±{arr.std():.2f})")
-        ax.fill_between(gx, 0, dens, color=col, alpha=0.16)
+        ax.plot(gx_a, dens, color=col, lw=1.35, label=f"{lbl} ({arr.mean():.3f}±{arr.std():.3f})")
+        ax.fill_between(gx_a, 0, dens, color=col, alpha=0.16)
         q25, q50, q75 = np.percentile(arr, [25, 50, 75])
         y_st = -ymax_a * (0.08 + 0.08 * idx_r)
         ax.plot([q25, q75], [y_st, y_st], color=col, lw=1.6, gid="pointer")
         ax.scatter([q50], [y_st], color=col, s=16, edgecolor="white", lw=0.3, zorder=5)
-    ax.axvline(th_full, color="#111111", lw=0.85, ls="--", label=f"Full ({th_full:.2f})", gid="bg_grid")
+    ax.axvline(th_full, color="#111111", lw=0.85, ls="--", label=f"Full ({th_full:.3f})", gid="bg_grid")
     ax.axhline(0, color="#999999", lw=0.4, gid="bg_grid")
     ax.set_xlabel("Empirical $\\theta_{\\mathrm{CH_4}}$")
     ax.set_ylabel("Density (500 resamples)")
-    ax.set_xlim(1.02, 1.24)
+    ax.set_xlim(1.075, 1.115)
     ax.set_ylim(-ymax_a * 0.24, ymax_a * 1.12)
     ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.50, 1.02), fontsize=4.4, ncol=1)
     despine(ax)
     add_panel_label(ax, "a", dx=-0.26, dy=1.24)
 
-    # Panel b: Global baseline CH4 shift (smooth bw=0.65 removes bimodal spike artifact + IQR strips)
+    # Panel b: Global baseline CH4 shift (cluster-weighted estimator -> consistent sign with 10c!)
     ax = axes[1]
     ymax_b = 0.0
+    gx_b = np.linspace(base_ch4_tg * 0.80, base_ch4_tg * 1.22, 180)
     for idx_r, (lbl, col) in enumerate([("Drop 30%", NPG["cyan"]), ("Drop 50%", NPG["red"])]):
         arr = results[lbl][1]
-        gx = np.linspace(base_ch4_tg * 0.72, base_ch4_tg * 1.28, 180)
-        dens = gaussian_kde(arr, bw_method=0.65)(gx)
+        dens = gaussian_kde(arr, bw_method=0.65)(gx_b)
         ymax_b = max(ymax_b, float(dens.max()))
-        ax.plot(gx, dens, color=col, lw=1.35, label=f"{lbl} ({arr.mean():.2f} Tg)")
-        ax.fill_between(gx, 0, dens, color=col, alpha=0.16)
+        ax.plot(gx_b, dens, color=col, lw=1.35, label=f"{lbl} ({arr.mean():.2f} Tg)")
+        ax.fill_between(gx_b, 0, dens, color=col, alpha=0.16)
         q25, q50, q75 = np.percentile(arr, [25, 50, 75])
         y_st = -ymax_b * (0.08 + 0.08 * idx_r)
         ax.plot([q25, q75], [y_st, y_st], color=col, lw=1.6, gid="pointer")
@@ -690,12 +717,13 @@ def build_fig_s10(df_master: pd.DataFrame, diag: dict) -> plt.Figure:
     ax.axhline(0, color="#999999", lw=0.4, gid="bg_grid")
     ax.set_xlabel("Global $\\mathrm{CH_4}$ ($\\mathrm{Tg\\ yr^{-1}}$)")
     ax.set_ylabel("Density")
+    ax.set_xlim(base_ch4_tg * 0.80, base_ch4_tg * 1.22)
     ax.set_ylim(-ymax_b * 0.24, ymax_b * 1.12)
     ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.50, 1.02), fontsize=4.4, ncol=1)
     despine(ax)
     add_panel_label(ax, "b", dx=-0.26, dy=1.24)
 
-    # Panel c: Summary Relative Drift (%) with ±5% Pale-Green Robustness Corridor & Dot-Interval Points!
+    # Panel c: Summary Relative Drift (%) with ±5% Pale-Green Robustness Corridor & Unclipped Whiskers!
     ax = axes[2]
     ax.axvspan(-5.0, 5.0, color="#E8F8F5", alpha=0.85, zorder=0)
     ax.axvline(-5.0, color="#74C476", lw=0.5, ls=":", gid="bg_grid")
@@ -707,9 +735,12 @@ def build_fig_s10(df_master: pd.DataFrame, diag: dict) -> plt.Figure:
         ("$\\mathrm{CH_4}$ (–30%)", results["Drop 30%"][1] / base_ch4_tg - 1.0, NPG["navy"]),
         ("$\\mathrm{CH_4}$ (–50%)", results["Drop 50%"][1] / base_ch4_tg - 1.0, NPG["salmon"]),
     ]
+    x_min_c, x_max_c = -10.0, 12.0
     for yi, (_, rel_arr, col) in enumerate(rows_c):
         pct = rel_arr * 100.0
         p10, q25, q50, q75, p90 = np.percentile(pct, [10, 25, 50, 75, 90])
+        x_min_c = min(x_min_c, float(p10) - 2.5)
+        x_max_c = max(x_max_c, float(p90) + 2.5)
         ax.plot([p10, p90], [yi, yi], color=col, lw=0.85, alpha=0.55, gid="pointer")
         ax.plot([q25, q75], [yi, yi], color=col, lw=2.4, alpha=0.88, gid="pointer")
         ax.scatter([q50], [yi], color=col, marker="D", s=24, edgecolor="white", lw=0.45, zorder=5)
@@ -718,7 +749,7 @@ def build_fig_s10(df_master: pd.DataFrame, diag: dict) -> plt.Figure:
     ax.set_yticklabels([r[0] for r in rows_c], fontsize=5.0)
     ax.invert_yaxis()
     ax.set_ylim(3.55, -0.78)
-    ax.set_xlim(-14, 14)
+    ax.set_xlim(x_min_c, x_max_c)
     ax.set_xlabel("Relative shift vs full (%; IQR & 10–90%)")
     despine(ax)
     add_panel_label(ax, "c", dx=-0.34, dy=1.24)

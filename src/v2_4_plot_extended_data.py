@@ -469,22 +469,22 @@ def build_ed_fig4(ds_temp: xr.Dataset, ds_ghcip: xr.Dataset) -> plt.Figure:
     despine(ax)
     add_panel_label(ax, "b", dx=-0.20, dy=1.06)
 
-    # Panel c: CRU-TS 4.06 Historical Temperature Backfill Validation (n = 190 records, highlighting 21 proxy sites)
+    # Panel c: CRU-TS 4.06 Historical Temperature Backfill Validation across all 176 master_v2 sites
     ax = axes[1, 0]
     df_bf = pd.read_csv("data/processed/master_temp_backfill_sensitivity.csv").drop_duplicates("site_row_id")
-    is_px = df_bf["temp_source"].astype(str).str.contains("proxy", case=False, na=False)
+    is_px = df_bf["temp_source"].astype(str).str.contains("regional_climatology_proxy|gridded_cmip6", case=False, na=False)
     ax.scatter(df_bf.loc[~is_px, "water_temp_c"], df_bf.loc[~is_px, "gridded_cruts_2000_2019_mat_c"],
                color=NPG["navy"], s=14, alpha=0.65, label=f"Observed site T (n={(~is_px).sum()})")
     ax.scatter(df_bf.loc[is_px, "water_temp_c"], df_bf.loc[is_px, "gridded_cruts_2000_2019_mat_c"],
-               color=NPG["red"], marker="D", s=18, edgecolor="white", lw=0.3, label=f"Backfilled proxies (n={is_px.sum()})")
-    ax.plot([6, 31], [6, 31], color="#333333", lw=0.75, ls="--")
+               color=NPG["red"], marker="D", s=18, edgecolor="white", lw=0.3, label=f"Climate-proxy T (n={is_px.sum()})")
+    ax.plot([6, 36], [6, 36], color="#333333", lw=0.75, ls="--")
     ok = df_bf["water_temp_c"].notna() & df_bf["gridded_cruts_2000_2019_mat_c"].notna()
     r_val = float(np.corrcoef(df_bf.loc[ok, "water_temp_c"], df_bf.loc[ok, "gridded_cruts_2000_2019_mat_c"])[0, 1])
     rmse = float(np.sqrt(np.mean((df_bf.loc[ok, "water_temp_c"] - df_bf.loc[ok, "gridded_cruts_2000_2019_mat_c"]) ** 2)))
     ax.text(0.97, 0.06, f"$r = {r_val:.2f}$\nRMSE = {rmse:.1f} $^{{\\circ}}\\mathrm{{C}}$", transform=ax.transAxes, ha="right", va="bottom", fontsize=5.2,
             bbox={"boxstyle": "round,pad=0.16", "facecolor": "white", "edgecolor": "#CCCCCC", "lw": 0.4})
-    ax.set_xlim(6, 31)
-    ax.set_ylim(6, 31)
+    ax.set_xlim(6, 36)
+    ax.set_ylim(6, 36)
     ax.set_xlabel("Site temperature ($^{\\circ}\\mathrm{C}$)")
     ax.set_ylabel("CRU-TS 4.06 gridded MAT ($^{\\circ}\\mathrm{C}$)")
     ax.legend(frameon=False, loc="upper left", fontsize=4.9)
