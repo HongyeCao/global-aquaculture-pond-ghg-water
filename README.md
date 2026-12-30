@@ -1,16 +1,16 @@
-# Grid carbon traps and water penalties reshape global aquaculture climate mitigation
+# Aquifer depletion and nocturnal grid carbon traps reshape global aquaculture expansion
 
 **Author:** Hongye Cao ([ORCID: 0000-0002-3830-1461](https://orcid.org/0000-0002-3830-1461))  
 **Affiliation:** School of Geography and Environment, Xianyang Normal University, Xianyang, China  
 **Contact:** `caohy@chd.edu.cn`  
 **Repository:** [https://github.com/HongyeCao/global-aquaculture-pond-ghg-water](https://github.com/HongyeCao/global-aquaculture-pond-ghg-water)  
-**Zenodo Archive (Concept DOI — All Versions):** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25604220.svg)](https://doi.org/10.5281/zenodo.25604220) (`10.5281/zenodo.25604220`; v1.0.0 `10.5281/zenodo.25604221`)
+**Zenodo Archive (Concept DOI — All Versions):** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25604220.svg)](https://doi.org/10.5281/zenodo.25604220) (`10.5281/zenodo.25604220`; v1.1.0 `10.5281/zenodo.25785608`; v1.0.0 `10.5281/zenodo.25604221`)
 
 ---
 
 ## Scientific Overview
 
-This repository provides the complete, end-to-end reproducible Python modeling, statistical validation, vector cartography, and manuscript verification pipeline accompanying *"Grid carbon traps and water penalties reshape global aquaculture climate mitigation"* (release **`v1.1.0`**).
+This repository provides the complete, end-to-end reproducible Python modeling, statistical validation, vector cartography, and manuscript verification pipeline accompanying *"Aquifer depletion and nocturnal grid carbon traps reshape global aquaculture expansion"* (release **`v1.1.0`**).
 
 At native **$0.25^{\circ} \times 0.25^{\circ}$** spherical grid resolution (with exact ellipsoidal/spherical cell surface area weighting and strict HydroLAKES $<10\ \mathrm{km}^2$ overlap deduction), the framework integrates:
 
