@@ -49,18 +49,20 @@ def _symlog(v: np.ndarray) -> np.ndarray:
 
 
 def build_fig_s1(df_master: pd.DataFrame, df_excl: pd.DataFrame) -> plt.Figure:
-    """Fig. S1: Nature-Style Architectural Stage-2 PRISMA Screening & SHA-256 Locking Workflow."""
-    fig, ax = plt.subplots(figsize=(FULL_WIDTH_IN, 4.35))
+    """Fig. S1: Nature-Style PRISMA Screening & Strict Ecological Boundary Architecture (176 aqua + 31 rice + 188 farm ponds)."""
+    fig, ax = plt.subplots(figsize=(FULL_WIDTH_IN, 4.45))
     ax.set_xlim(0, 100)
     ax.set_ylim(0, 100)
     ax.axis("off")
 
+    df_farm = pd.read_csv("data/processed/supplementary_agricultural_farm_ponds.csv")
     n_sites = df_master["site_row_id"].nunique()
     n_recs = len(df_master)
     n_excl = len(df_excl)
-    n_tot = n_sites + n_excl
+    n_farm = int(df_farm["site_id"].nunique())
     n_rice = int(df_excl["disposition_code"].astype(str).str.contains("rice", case=False, na=False).sum())
     n_other = n_excl - n_rice
+    n_tot = n_sites + n_excl + n_farm
     n_ch4 = int((df_master["gas_species"] == "CH4").sum())
     n_co2 = int((df_master["gas_species"] == "CO2").sum())
     n_n2o = int((df_master["gas_species"] == "N2O").sum())
@@ -72,18 +74,17 @@ def build_fig_s1(df_master: pd.DataFrame, df_excl: pd.DataFrame) -> plt.Figure:
         x: float, y: float, w: float, h: float, accent: str,
         title: str, lines: list[str], bar_frac: float | None = None, bar_lbl: str = ""
     ) -> None:
-        # Clean white/off-white Nature architecture card + fine grey border + 3pt left discipline strip
         ax.add_patch(mpatches.FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.35,rounding_size=1.1",
                                              facecolor="#FAFBFC", edgecolor="#D0D7DE", lw=0.65, zorder=2))
         ax.add_patch(mpatches.Rectangle((x - 0.35, y - 0.25), 1.35, h + 0.50, facecolor=accent, edgecolor="none", zorder=3))
-        ax.text(x + 2.2, y + h - 2.0, title, ha="left", va="top", fontsize=4.95, fontweight="bold", color="#111111", zorder=4)
+        ax.text(x + 2.0, y + h - 1.9, title, ha="left", va="top", fontsize=4.35, fontweight="bold", color="#111111", zorder=4)
         for li, ln in enumerate(lines):
-            ax.text(x + 2.2, y + h - 5.4 - li * 2.95, ln, ha="left", va="top", fontsize=4.35, color="#4A5568", zorder=4)
+            ax.text(x + 2.0, y + h - 5.1 - li * 2.85, ln, ha="left", va="top", fontsize=3.95, color="#4A5568", zorder=4)
         if bar_frac is not None:
-            bx, by, bw, bh = x + 2.4, y + 1.4, w - 16.0, 2.0
+            bx, by, bw, bh = x + 2.4, y + 1.3, w - 16.0, 1.9
             ax.add_patch(mpatches.Rectangle((bx, by), bw, bh, facecolor="#E6EAEF", edgecolor="none", zorder=3))
             ax.add_patch(mpatches.Rectangle((bx, by), bw * bar_frac, bh, facecolor=accent, edgecolor="none", zorder=4))
-            ax.text(bx + bw + 1.2, by + bh * 0.5, bar_lbl, ha="left", va="center", fontsize=4.6, fontweight="bold", color=accent, zorder=4)
+            ax.text(bx + bw + 1.2, by + bh * 0.5, bar_lbl, ha="left", va="center", fontsize=4.5, fontweight="bold", color=accent, zorder=4)
 
     def ortho_arrow(pts: list[tuple[float, float]]) -> None:
         xs, ys = [p[0] for p in pts], [p[1] for p in pts]
@@ -91,55 +92,56 @@ def build_fig_s1(df_master: pd.DataFrame, df_excl: pd.DataFrame) -> plt.Figure:
             ax.plot(xs[:-1], ys[:-1], color="#6E7781", lw=0.75, solid_capstyle="round", zorder=1, gid="pointer")
         ax.annotate("", xy=pts[-1], xytext=pts[-2], arrowprops={"arrowstyle": "-|>,head_width=0.22,head_length=0.35", "color": "#6E7781", "lw": 0.75}, zorder=1)
 
-    # Left primary pipeline column (x=3..51)
-    draw_card(3, 81, 47, 15.5, NPG["navy"],
-              f"1. Open Compilation & Primary-Source Traceability (N = {n_tot})",
-              ["Figshare 32694315 candidate inventory + peer-reviewed studies",
-               "Geolocation, salinity regime, culture guild & unit verification"],
+    draw_card(2, 81, 50, 15.5, NPG["navy"],
+              f"1. Cross-continental literature synthesis (N = {n_tot} sites)",
+              ["Figshare 32694315 + peer-reviewed South America, Europe, Asia, Oceania",
+               "Primary-source DOI, coordinates, salinity, pathway and unit audit"],
               bar_frac=1.0, bar_lbl="100%")
-    draw_card(3, 55.5, 47, 19.5, "#B7791F",
-              "2. Stage-2 Human-Gated Unit & System-Boundary Audit",
-              ["Exact molar mass ratios: CH4/C (16.04/12.01), CO2/C, N2O/N2",
-               "Hard-stop unit-string parser (zero silent imputation)",
-               "Permanent open-water earthen pond boundary enforcement"],
+    draw_card(2, 55.5, 50, 19.5, "#B7791F",
+              "2. Stoichiometric standardization and boundary screening",
+              ["Molar mass ratios: CH4/C (16.04/12.01), CO2/C, N2O/N2",
+               "Flux-pathway tagging (total chamber vs diffusive-only) and deduplication",
+               "Strict dedicated fed open-water aquaculture pond boundary"],
               bar_frac=1.0, bar_lbl="Audited")
-    draw_card(3, 30, 47, 20.5, NPG["teal"],
-              f"3. SHA-256 Locked Master Open-Pond Dataset (n = {n_sites} sites)",
-              [f"{n_recs} multi-gas records: CH4 (n={n_ch4}) | CO2 (n={n_co2}) | N2O (n={n_n2o})",
-               f"{n_fr_sites} freshwater + {n_ma_sites} marine/brackish sites across {n_countries} countries",
-               "Digest: 29ac7e5ed67e... (verified before all Stage 3–5 runs)"],
+    draw_card(2, 30, 50, 20.5, NPG["teal"],
+              f"3. Quality-controlled aquaculture pond dataset (n = {n_sites} sites)",
+              [f"{n_recs} multi-gas records: CH4 (n = {n_ch4}), CO2 (n = {n_co2}), N2O (n = {n_n2o})",
+               f"{n_fr_sites} freshwater and {n_ma_sites} marine/brackish sites across {n_countries} countries",
+               "1-deg spatial-cluster inverse weighting + pathway control"],
               bar_frac=n_sites / n_tot, bar_lbl=f"{100*n_sites/n_tot:.1f}%")
-    draw_card(3, 5, 47, 18.0, NPG["dark"],
-              "4. Immutable Downstream Modeling & Spatial Validation",
-              ["0.25° GHCIP coastal–inland upscaling (100,122 km²)",
-               "5° spatial block CV (nested AICc + Ridge) & N = 20,000 MC",
-               "331 zero-hardcoding SSOT macros + 23 automated QA tests"])
+    draw_card(2, 5, 50, 18.0, NPG["dark"],
+              "4. Global 0.25° upscaling, GRACE coupling and pixel optimization",
+              ["0.25° coastal–inland pond mask (100,122 km²) and HydroLAKES deduction",
+               "5° block CV, AOA (75.7% area), 20,000-draw MC and 20-GCM CMIP6",
+               "Subnational diurnal grids, DO hypoxia and 34,461-pixel HiGHS Pareto"])
 
-    # Right audit disposition column (x=57..97)
-    draw_card(57, 65, 40, 17.0, NPG["red"],
-              f"Separated: Seasonal Rice–Fish (n = {n_rice})",
-              ["Paddy-aquaculture wetland co-culture systems",
-               "Archived in supplementary_rice_aquaculture_coculture.csv"],
+    draw_card(57, 70, 41, 17.5, NPG["navy"],
+              f"Control archive 1: Unfed farm ponds (n = {n_farm})",
+              ["Australia pastoral farm dams (n = 87) and Canada dugouts (n = 101)",
+               "Kept out of aquaculture calibration; 3-tier trophic control"],
+              bar_frac=n_farm / n_tot, bar_lbl=f"{100*n_farm/n_tot:.1f}%")
+    draw_card(57, 47, 41, 17.5, NPG["red"],
+              f"Control archive 2: Rice–fish co-culture (n = {n_rice})",
+              ["Seasonal flooded paddy–aquaculture co-culture sites",
+               "Separated for permanent open-pond boundary consistency"],
               bar_frac=n_rice / n_tot, bar_lbl=f"{100*n_rice/n_tot:.1f}%")
-    draw_card(57, 36, 40, 22.0, "#C05621",
-              f"Excluded / Separated Non-Pond Entries (n = {n_other})",
-              ["11 non-peer-reviewed/reviews · 9 non-aqua. waterbodies",
-               "5 paddy controls · 4 greenhouse/microcosm tanks",
-               "4 duplicates · 3 unit-ambiguous · 1 drained bed"],
+    draw_card(57, 24, 41, 17.5, "#C05621",
+              f"Excluded non-qualifying or replaced entries (n = {n_other})",
+              ["Grey lit/reviews, natural/temple/landscape ponds, paddy controls",
+               "Mesocosm tanks, ambiguous units, drained bed and replaced summary"],
               bar_frac=n_other / n_tot, bar_lbl=f"{100*n_other/n_tot:.1f}%")
-    draw_card(57, 7, 40, 22.0, NPG["slate"],
-              "Archived Physical Boundary & Climate Anchors",
-              ["Shanghai drained dry-bed CO2 anchor (1,949 mg m⁻² d⁻¹, 1.6×)",
-               "CRU-TS 4.06 MAT backfill check: n = 24 proxy vs 94 obs.",
-               "Cross-site agreement: r = 0.75, RMSE = 2.8 °C (ED Fig. 4c)"])
+    draw_card(57, 4, 41, 15.0, NPG["slate"],
+              "Physical boundary and climate anchor checks",
+              ["Shanghai dry-bed CO2 anchor (1,949 mg m⁻² d⁻¹); CRU-TS MAT r = 0.75",
+               "Full exclusion log archived (76 total non-included rows)"])
 
-    # Crisp orthogonal connectors
-    ortho_arrow([(26.5, 81.0), (26.5, 75.3)])
-    ortho_arrow([(26.5, 55.5), (26.5, 50.8)])
-    ortho_arrow([(26.5, 30.0), (26.5, 23.3)])
-    ortho_arrow([(50.4, 68.0), (53.6, 68.0), (53.6, 73.5), (56.6, 73.5)])
-    ortho_arrow([(50.4, 63.0), (53.6, 63.0), (53.6, 47.0), (56.6, 47.0)])
-    ortho_arrow([(50.4, 38.0), (53.6, 38.0), (53.6, 18.0), (56.6, 18.0)])
+    ortho_arrow([(27.0, 81.0), (27.0, 75.3)])
+    ortho_arrow([(27.0, 55.5), (27.0, 50.8)])
+    ortho_arrow([(27.0, 30.0), (27.0, 23.3)])
+    ortho_arrow([(52.4, 71.0), (54.6, 71.0), (54.6, 78.5), (56.6, 78.5)])
+    ortho_arrow([(52.4, 65.0), (54.6, 65.0), (54.6, 55.5), (56.6, 55.5)])
+    ortho_arrow([(52.4, 59.0), (54.6, 59.0), (54.6, 32.5), (56.6, 32.5)])
+    ortho_arrow([(52.4, 38.0), (54.6, 38.0), (54.6, 11.5), (56.6, 11.5)])
     return fig
 
 
@@ -215,19 +217,23 @@ def build_fig_s2(df_master: pd.DataFrame) -> plt.Figure:
 
 
 def build_fig_s3(df_master: pd.DataFrame, df_rice: pd.DataFrame) -> plt.Figure:
-    """Fig. S3: Compact Nature Raincloud Comparison of Rice-Fish Co-Culture (n=31) vs Permanent Open Ponds (180x68 mm)."""
-    fig, axes = plt.subplots(1, 3, figsize=(FULL_WIDTH_IN, 2.68), gridspec_kw={"wspace": 0.36})
+    """Fig. S3: Three-Tier Trophic Raincloud — Unfed Farm Ponds (n=188) vs Dedicated Fed Aquaculture Ponds (n=127) vs Rice-Fish (n=30)."""
+    fig, axes = plt.subplots(1, 3, figsize=(FULL_WIDTH_IN, 2.85), gridspec_kw={"wspace": 0.36})
     rng = np.random.default_rng(77)
+    df_farm = pd.read_csv("data/processed/supplementary_agricultural_farm_ponds.csv")
     specs = [
         ("CH4", "CH4", 24.0, "$\\mathrm{CH_4}$ ($\\mathrm{mg\\ m^{-2}\\ d^{-1}}$)", "a"),
         ("CO2", "CO2", 24.0, "$\\mathrm{CO_2}$ ($\\mathrm{mg\\ m^{-2}\\ d^{-1}}$)", "b"),
         ("N2O", "N2O", 0.024, "$\\mathrm{N_2O}$ ($\\mathrm{mg\\ m^{-2}\\ d^{-1}}$)", "c"),
     ]
     for ax, (gas, rcol, scale_to_mg_d, ylab, code) in zip(axes, specs):
-        op_f = df_master[(df_master["gas_species"] == gas) & (df_master["water_salinity_class"] == "freshwater")]["flux_mg_m2_d"].to_numpy()
-        op_m = df_master[(df_master["gas_species"] == gas) & (df_master["water_salinity_class"] == "marine_brackish")]["flux_mg_m2_d"].to_numpy()
-        rf_raw = pd.to_numeric(df_rice[rcol], errors="coerce").dropna().to_numpy() * scale_to_mg_d
-        groups = [("Fresh.", op_f, NPG["navy"]), ("Rice–fish", rf_raw, NPG["red"]), ("Marine", op_m, NPG["teal"])]
+        fp_arr = df_farm[df_farm["gas_species"] == gas]["converted_flux_mg_m2_d"].dropna().to_numpy(dtype=float)
+        sub_m = df_master[df_master["gas_species"] == gas]
+        if gas == "CH4" and "flux_pathway" in sub_m.columns:
+            sub_m = sub_m[sub_m["flux_pathway"].fillna("total") != "diffusive_only"]
+        op_all = sub_m["flux_mg_m2_d"].to_numpy(dtype=float)
+        rf_raw = pd.to_numeric(df_rice[rcol], errors="coerce").dropna().to_numpy(dtype=float) * scale_to_mg_d
+        groups = [("Farm\nponds", fp_arr, NPG["slate"]), ("Fed aqua.\nponds", op_all, NPG["navy"]), ("Rice–\nfish", rf_raw, NPG["red"])]
         ymax_l, ymin_l = 0.0, 0.0
         for gi, (_, arr, col) in enumerate(groups):
             yt = _symlog(arr)
@@ -243,32 +249,37 @@ def build_fig_s3(df_master: pd.DataFrame, df_rice: pd.DataFrame) -> plt.Figure:
                 q25, q50, q75 = np.percentile(yt, [25, 50, 75])
                 ax.add_patch(mpatches.Rectangle((gi + 0.02, q25), 0.11, max(q75 - q25, 0.04), facecolor=col, alpha=0.62, edgecolor="#222222", lw=0.4))
                 ax.plot([gi + 0.02, gi + 0.13], [q50, q50], color="#111111", lw=0.95)
-                ax.scatter(gi + rng.uniform(0.16, 0.30, len(yt)), yt, color=col, s=6.5, alpha=0.72, edgecolors="white", lw=0.25)
-                # Mean diamond marker
+                ax.scatter(gi + rng.uniform(0.16, 0.30, len(yt)), yt, color=col, s=5.2, alpha=0.65, edgecolors="white", lw=0.2)
                 ax.scatter([gi + 0.075], [_symlog(np.array([float(arr.mean())]))[0]], color="white", edgecolor="#111111", marker="D", s=14, lw=0.55, zorder=6)
             else:
                 q50 = float(np.median(yt))
                 ax.plot([gi - 0.14, gi + 0.14], [q50, q50], color="#111111", lw=1.1, zorder=5)
                 ax.scatter(gi + rng.uniform(-0.08, 0.08, len(yt)), yt, color=col, s=14.0, alpha=0.88, edgecolors="white", lw=0.35, zorder=6)
 
-        # Mann-Whitney p-value bracket between Freshwater ponds & Rice-fish (when both >= 3)
-        if len(op_f) >= 3 and len(rf_raw) >= 3:
-            _, pval = mannwhitneyu(op_f, rf_raw, alternative="two-sided")
-            p_str = "p < 0.001" if pval < 0.001 else f"p = {pval:.2f}"
-            by = ymax_l + 0.32
-            ax.plot([0, 0, 1, 1], [by - 0.12, by, by, by - 0.12], color="#444444", lw=0.55, gid="pointer")
-            ax.text(0.5, by + 0.06, p_str, ha="center", va="bottom", fontsize=4.6, color="#333333")
-            ymax_l = by + 0.45
+        if len(fp_arr) >= 3 and len(op_all) >= 3:
+            _, p1 = mannwhitneyu(fp_arr, op_all, alternative="two-sided")
+            p1_s = "$P < 0.001$" if p1 < 0.001 else f"$P = {p1:.2f}$"
+            by1 = ymax_l + 0.28
+            ax.plot([0, 0, 1, 1], [by1 - 0.10, by1, by1, by1 - 0.10], color="#444444", lw=0.55, gid="pointer")
+            ax.text(0.5, by1 + 0.05, p1_s, ha="center", va="bottom", fontsize=4.3, color="#333333")
+            ymax_l = by1 + 0.42
+        if len(op_all) >= 3 and len(rf_raw) >= 3:
+            _, p2 = mannwhitneyu(op_all, rf_raw, alternative="two-sided")
+            p2_s = "$P < 0.001$" if p2 < 0.001 else f"$P = {p2:.2f}$"
+            by2 = ymax_l + 0.24
+            ax.plot([1, 1, 2, 2], [by2 - 0.10, by2, by2, by2 - 0.10], color="#444444", lw=0.55, gid="pointer")
+            ax.text(1.5, by2 + 0.05, p2_s, ha="center", va="bottom", fontsize=4.3, color="#333333")
+            ymax_l = by2 + 0.42
 
         ax.axhline(0, color="#777777", lw=0.45, ls="--", gid="bg_grid")
         ticks_r = np.array([-1000, -100, -10, 0, 10, 100, 1000])
         ax.set_yticks(_symlog(ticks_r))
-        ax.set_yticklabels(["$-10^3$", "$-10^2$", "$-10^1$", "0", "$10^1$", "$10^2$", "$10^3$"], fontsize=5.1)
+        ax.set_yticklabels(["$-10^3$", "$-10^2$", "$-10^1$", "0", "$10^1$", "$10^2$", "$10^3$"], fontsize=5.0)
         ax.set_xticks([0, 1, 2])
-        ax.set_xticklabels([f"{g[0]}\n(n={len(g[1])})" for g in groups], fontsize=4.9)
+        ax.set_xticklabels([f"{g[0]}\n(n={len(g[1])})" for g in groups], fontsize=4.5)
         ax.set_xlim(-0.48, 2.48)
         ax.set_ylim(ymin_l - 0.35, ymax_l + 0.25)
-        ax.set_ylabel(ylab, fontsize=5.8)
+        ax.set_ylabel(ylab, fontsize=5.6)
         despine(ax)
         add_panel_label(ax, code, dx=-0.28, dy=1.08)
     return fig
@@ -405,64 +416,69 @@ def build_fig_s7(ds_grid: xr.Dataset, ds_temp: xr.Dataset, ds_met: xr.Dataset, d
     cb2.outline.set_linewidth(0.4)
     add_panel_label(ax_b, "b", dx=-0.02, dy=1.04)
 
-    # Panel c: Global Monthly Seasonal Cycle
+    # Panel c: Four Major GRACE Depletion Basins Monthly Net Blue-Water Deficit & Dry-Season Pumping Synchronicity
     ax_c = fig.add_subplot(gs[1, 0])
+    ds_con = xr.open_dataset("data/processed/v4_hydro_land_constraints_0p25deg.nc")
+    dtws = ds_con["grace_dtws_theilsen_cm_yr"].values
+    ds_con.close()
+    lon2d, lat2d = np.meshgrid(lons, lats)
     a_fr_m2 = ds_grid["pond_fraction_freshwater"].values * (pa / np.maximum(ds_grid["pond_fraction_freshwater"].values + ds_grid["pond_fraction_marine_brackish"].values, 1e-12)) * 1e6
-    act = (a_fr_m2 > 1e4) & np.isfinite(ds_temp["tas_baseline"].values[0])
-    idx = np.flatnonzero(act)
-    t_m = ds_temp["tas_baseline"].values.reshape(12, -1)[:, idx]
-    sr_m = ds_met["srad_kj_m2_d"].values.reshape(12, -1)[:, idx]
-    wi_m = ds_met["wind_m_s"].values.reshape(12, -1)[:, idx]
-    vp_m = ds_met["vapr_kpa"].values.reshape(12, -1)[:, idx]
-    pr_m = ds_met["prec_mm_mo"].values.reshape(12, -1)[:, idx]
-    el_m = ds_met["elev_m"].values.ravel()[idx]
-    la_m = np.repeat(lats[:, None], len(lons), axis=1).ravel()[idx]
-    af_m = a_fr_m2.ravel()[idx]
-    e0_d = compute_penman_open_water_evap_mm_d(t_m, sr_m, wi_m, vp_m, el_m, la_m)
-    e0_mo_km3 = np.sum(e0_d * DAYS_IN_MONTH[:, None] * 1e-3 * af_m[None, :], axis=1) * 1e-9
-    pe_mo_km3 = np.sum(0.80 * np.clip(pr_m, 0, 2000) * 1e-3 * af_m[None, :], axis=1) * 1e-9
-    net_mo_km3 = np.sum(np.maximum(0.0, e0_d * DAYS_IN_MONTH[:, None] - 0.80 * np.clip(pr_m, 0, 2000)) * 1e-3 * af_m[None, :], axis=1) * 1e-9
-
+    basins_s7 = [
+        ("Indo-Gangetic (60.2% Feb–May)", 21.0, 32.0, 73.0, 92.0, NPG["red"]),
+        ("North China Plain (56.9% Mar–Jun)", 31.5, 41.5, 112.0, 122.5, NPG["navy"]),
+        ("Indus Plain (45.7% Mar–Jun)", 24.0, 33.5, 67.0, 76.0, NPG["ochre"]),
+        ("Egypt Nile (48.2% May–Aug)", 22.0, 32.0, 29.0, 34.0, NPG["teal"]),
+    ]
     mo = np.arange(1, 13)
-    ax_c.plot(mo, e0_mo_km3, color=NPG["red"], lw=1.4, marker="o", ms=2.8, label="Gross evap. ($E_0$)")
-    ax_c.plot(mo, pe_mo_km3, color=NPG["cyan"], lw=1.2, ls="--", marker="^", ms=2.6, label="Effective precip. ($0.8P$)")
-    ax_c.fill_between(mo, 0, net_mo_km3, color=NPG["navy"], alpha=0.22)
-    ax_c.plot(mo, net_mo_km3, color=NPG["navy"], lw=1.35, label="Net blue-water loss")
+    ymax_b = 0.0
+    for blbl, la0, la1, lo0, lo1, bcol in basins_s7:
+        bm = (a_fr_m2 > 1e4) & (dtws < -0.5) & (lat2d >= la0) & (lat2d <= la1) & (lon2d >= lo0) & (lon2d <= lo1) & np.isfinite(ds_temp["tas_baseline"].values[0])
+        if not np.any(bm):
+            continue
+        idx = np.flatnonzero(bm)
+        t_m = ds_temp["tas_baseline"].values.reshape(12, -1)[:, idx]
+        sr_m = ds_met["srad_kj_m2_d"].values.reshape(12, -1)[:, idx]
+        wi_m = ds_met["wind_m_s"].values.reshape(12, -1)[:, idx]
+        vp_m = ds_met["vapr_kpa"].values.reshape(12, -1)[:, idx]
+        pr_m = ds_met["prec_mm_mo"].values.reshape(12, -1)[:, idx]
+        el_m = ds_met["elev_m"].values.ravel()[idx]
+        la_m = lat2d.ravel()[idx]
+        af_m = a_fr_m2.ravel()[idx]
+        e0_d = compute_penman_open_water_evap_mm_d(t_m, sr_m, wi_m, vp_m, el_m, la_m)
+        net_mo = np.sum(np.maximum(0.0, e0_d * DAYS_IN_MONTH[:, None] - 0.80 * np.clip(pr_m, 0, 2000)) * 1e-3 * af_m[None, :], axis=1) * 1e-9
+        ymax_b = max(ymax_b, float(net_mo.max()))
+        ax_c.plot(mo, net_mo, color=bcol, lw=1.35, marker="o", ms=2.4, label=blbl)
     ax_c.set_xticks([1, 4, 7, 10])
     ax_c.set_xticklabels(["Jan", "Apr", "Jul", "Oct"])
-    ax_c.set_xlabel("Month of year")
-    ax_c.set_ylabel("Freshwater volume ($\\mathrm{km^3\\ mo^{-1}}$)")
-    ax_c.set_ylim(0, max(e0_mo_km3) * 1.32)
-    ax_c.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.50, 1.01), ncol=3, fontsize=4.4, columnspacing=0.5, handlelength=1.1)
+    ax_c.set_xlabel("Month of year (GRACE $d\\mathrm{TWS}/dt < -0.5$)")
+    ax_c.set_ylabel("Basin net deficit ($\\mathrm{km^3\\ mo^{-1}}$)")
+    ax_c.set_ylim(0, ymax_b * 1.48)
+    ax_c.legend(frameon=False, loc="upper right", fontsize=4.1, handlelength=1.0, labelspacing=0.18)
     despine(ax_c)
     add_panel_label(ax_c, "c", dx=-0.20, dy=1.10)
 
-    # Panel d: Cleveland Dot-Whisker Plot (replaces chunky bars!)
+    # Panel d: GRACE & Aqueduct Redline Zone Net Blue-Water Share vs 20% Solar Aquifer Recovery
     ax_d = fig.add_subplot(gs[1, 1])
-    mc = diag["mechanism_c_blue_water_and_pareto"]
-    b24 = diag["mechanism_b_grid_carbon_trap_and_wpv"]["contemporary_2024_grid_cov20"]
-    cats = ["SSP5-8.5 net blue $\\mathrm{H_2O}$", "Baseline net blue $\\mathrm{H_2O}$", "20% WPV fresh. saved", "20% WPV marine stab."]
-    vals = [
-        mc["net_blue_water_depletion_ssp585_km3_yr"],
-        mc["net_blue_water_depletion_baseline_km3_yr"],
-        b24["wpv_inland_freshwater_blue_water_saved_km3_yr"],
-        b24["wpv_marine_evap_salinity_stabilization_km3_yr"],
-    ]
-    errs = [v * 0.14 for v in vals]
-    cols = [NPG["red"], NPG["navy"], NPG["teal"], NPG["cyan"]]
+    v43_g = json.loads(Path("output/v4_3_grace_aquifer_coupling_diagnostics.json").read_text(encoding="utf-8"))
+    gz = v43_g["hydrological_redline_zones"]
+    cats = ["Unsafe union\n(GRACE or BWS)", "High water stress\n(BWS ≥ 3)", "GRACE depletion\n(< −0.5 cm/yr)", "Dual redline\n(GRACE & BWS)"]
+    zkeys = ["Aquifer_Unsafe_Union_GRACE_or_BWS", "High_Water_Stress_BWS_ge_3", "GRACE_Depletion_lt_neg0p5", "Dual_Redline_GRACE_and_BWS"]
+    vals_v = [gz[k]["freshwater_net_bluewater_monthly_deficit_km3_yr"] for k in zkeys]
+    vals_s = [gz[k]["wpv20_exact_bluewater_saved_km3_yr"] for k in zkeys]
     yd = np.arange(4)
-    for yi, (v, e, col) in enumerate(zip(vals, errs, cols)):
-        ax_d.plot([0, v], [yi, yi], color="#DFE4EA", lw=1.6, zorder=1, gid="bg_grid")
-        ax_d.plot([v - e, v + e], [yi, yi], color=col, lw=1.1, zorder=3, gid="pointer")
-        ax_d.scatter([v], [yi], color=col, s=30, edgecolor="white", lw=0.45, zorder=5)
-        ax_d.text(v + e + 1.4, yi, f"{v:.1f} $\\mathrm{{km^3}}$", va="center", ha="left", fontsize=4.9, fontweight="bold", color=col)
+    ax_d.barh(yd - 0.18, vals_v, height=0.34, color=NPG["navy"], label="Net blue-water deficit")
+    ax_d.barh(yd + 0.18, vals_s, height=0.34, color=NPG["teal"], label="20% floating solar saved")
+    for yi, (vv, vs) in enumerate(zip(vals_v, vals_s)):
+        ax_d.text(vv + 0.8, yi - 0.18, f"{vv:.1f}", va="center", ha="left", fontsize=4.4, fontweight="bold", color=NPG["navy"])
+        ax_d.text(vs + 0.8, yi + 0.18, f"−{vs:.1f}", va="center", ha="left", fontsize=4.4, fontweight="bold", color=NPG["teal"])
     ax_d.set_yticks(yd)
-    ax_d.set_yticklabels(cats, fontsize=4.8)
+    ax_d.set_yticklabels(cats, fontsize=4.5)
     ax_d.invert_yaxis()
-    ax_d.set_xlim(0, max(vals) * 1.38)
-    ax_d.set_xlabel("Annual water volume ($\\mathrm{km^3\\ H_2O\\ yr^{-1}}$ ± 14% met. range)")
+    ax_d.set_xlim(0, max(vals_v) * 1.28)
+    ax_d.set_xlabel("Freshwater blue-water volume ($\\mathrm{km^3\\ yr^{-1}}$)")
+    ax_d.legend(frameon=False, loc="lower right", fontsize=4.3)
     despine(ax_d)
-    add_panel_label(ax_d, "d", dx=-0.38, dy=1.10)
+    add_panel_label(ax_d, "d", dx=-0.36, dy=1.10)
     return fig
 
 
@@ -480,7 +496,7 @@ def build_fig_s8(diag: dict) -> plt.Figure:
     ax.axvline(20.0, color="#666666", lw=0.6, ls=":")
     ax.set_xlim(0, 35)
     ax.set_ylim(-2.8, 0.1)
-    ax.set_xlabel("WPV pond surface coverage (%)")
+    ax.set_xlabel("Floating solar pond coverage (%)")
     ax.set_ylabel("Equilibrium water cooling $\\Delta T_w$ ($^{\\circ}\\mathrm{C}$)")
     ax.legend(frameon=False, loc="lower left", fontsize=4.9)
     despine(ax)
@@ -497,7 +513,7 @@ def build_fig_s8(diag: dict) -> plt.Figure:
     ax.scatter([20.0], [ma20], color=NPG["cyan"], s=28, zorder=5)
     ax.set_xlim(0, 35)
     ax.set_ylim(0, fw20 * 2.15)
-    ax.set_xlabel("WPV pond surface coverage (%)")
+    ax.set_xlabel("Floating solar pond coverage (%)")
     ax.set_ylabel("Evaporation suppressed ($\\mathrm{km^3\\ yr^{-1}}$)")
     ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.50, 1.01), fontsize=4.7, ncol=1)
     despine(ax)
@@ -505,7 +521,7 @@ def build_fig_s8(diag: dict) -> plt.Figure:
 
     # Panel c: Cleveland Forest Dot-Whisker of Engineering WPV Generation (GCR=0.50, PR=0.80) vs Aeration Demand
     ax = axes[1, 0]
-    cats = ["Tier-2 20% tech. ceiling", "Tier-2 20% (50% contig.)", "Aeration + LFP gross PV", "Aeration demand"]
+    cats = ["20% floating PV ceiling", "20% PV (50% contig.)", "Aeration + LFP gross PV", "Aeration demand"]
     vals = [
         b24["wpv_technical_ceiling_generation_twh_yr"],
         b24["wpv_50pct_contiguous_deployable_twh_yr"],
@@ -548,7 +564,7 @@ def build_fig_s8(diag: dict) -> plt.Figure:
     ax.set_yticklabels(lbls, fontsize=4.7)
     ax.invert_yaxis()
     ax.set_xlim(0, max(v_t1) * 1.32)
-    ax.set_xlabel("Min. WPV coverage for 100% aeration (%)")
+    ax.set_xlabel("Min. floating solar coverage for 100% aeration (%)")
     despine(ax)
     add_panel_label(ax, "d", dx=-0.36, dy=1.08)
     return fig
@@ -790,7 +806,7 @@ def build_fig_s11(diag: dict, ds_temp: xr.Dataset | None = None) -> plt.Figure:
     lo2, hi2 = gcm_lo_f["SSP2-4.5"], gcm_hi_f["SSP2-4.5"]
     for arr_d, col, lbl in [
         (dt_coal - dt_bau, NPG["red"], "Coal-grid aeration"),
-        (dt_wpv - dt_bau, NPG["navy"], "Tier-2 20% WPV + aer."),
+        (dt_wpv - dt_bau, NPG["navy"], "20% floating solar + aer."),
         (dt_pkg - dt_bau, NPG["teal"], "Full climate-smart pkg."),
     ]:
         ax.fill_between(years, arr_d * lo2, arr_d * hi2, color=col, alpha=0.14, lw=0)
@@ -851,8 +867,8 @@ def build_fig_s12(diag: dict) -> plt.Figure:
 
     # Panel a: Stacked Marginal GWP100 Abatement Potential (Tg CO2-eq yr-1)
     ax = axes[0]
-    ax.barh(y, l1, height=0.58, color=NPG["cyan"], label="Tier-1 micro-WPV aer.")
-    ax.barh(y, l2, left=l1, height=0.58, color=NPG["navy"], label="Tier-2 20% WPV cool")
+    ax.barh(y, l1, height=0.58, color=NPG["cyan"], label="Off-grid solar (~1%) aer.")
+    ax.barh(y, l2, left=l1, height=0.58, color=NPG["navy"], label="20% floating solar cool")
     ax.barh(y, l3, left=l1 + l2, height=0.58, color=NPG["teal"], label="FCR optimization")
     ax.barh(y, l4, left=l1 + l2 + l3, height=0.58, color="#006D2C", label="Off-season desludging")
     for yi, tv in enumerate(tot_ab):
@@ -870,7 +886,7 @@ def build_fig_s12(diag: dict) -> plt.Figure:
     ax = axes[1]
     net_grid = l1 - coal_pen
     ax.barh(y - 0.18, net_grid, height=0.34, color=np.where(net_grid < 0, NPG["red"], NPG["salmon"]), label="Grid-power aeration net")
-    ax.barh(y + 0.18, l1, height=0.34, color=NPG["teal"], label="Tier-1 micro-WPV net")
+    ax.barh(y + 0.18, l1, height=0.34, color=NPG["teal"], label="Off-grid solar (~1%) net")
     ax.axvline(0, color="#222222", lw=0.65)
     ax.set_yticks(y)
     ax.set_yticklabels(names, fontsize=5.5)
@@ -885,15 +901,15 @@ def build_fig_s12(diag: dict) -> plt.Figure:
 
 def main() -> list[str]:
     apply_nsc_rcparams()
-    diag = json.loads(Path("output/v2_flagship_diagnostics.json").read_text(encoding="utf-8"))
-    df_master = pd.read_csv("data/processed/master_aquaculture_flux.csv")
+    diag = json.loads(Path("output/v4_flagship_diagnostics.json").read_text(encoding="utf-8"))
+    df_master = pd.read_csv("data/processed/master_aquaculture_flux_v2.csv")
     df_excl = pd.read_csv("data/processed/data_exclusion_log.csv")
     df_rice = pd.read_csv("data/processed/supplementary_rice_aquaculture_coculture.csv")
-    ds_grid = xr.open_dataset("output/v2_flagship_gridded_outputs.nc")
+    ds_grid = xr.open_dataset("output/v4_flagship_gridded_outputs.nc")
     ds_temp = xr.open_dataset("data/processed/cmip6_20model_tas_0p25deg.nc")
     ds_met = xr.open_dataset("data/processed/worldclim_meteo_0p25deg.nc")
 
-    print("[PHASE V2.4-SI] Rendering Supplementary Figures S1 to S12 (PDF + 400 DPI PNG)...")
+    print("[PHASE V4.4-SI] Rendering Supplementary Figures 1 to 12 on V4 SSOT (176 sites)...")
     warns: list[str] = []
     specs = [
         ("Fig_S1_PRISMA_Data_Audit_Flowchart", lambda: build_fig_s1(df_master, df_excl)),

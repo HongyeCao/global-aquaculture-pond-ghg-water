@@ -28,11 +28,20 @@ from src.units_and_physics import compute_sha256
 ZENODO_API_BASE = "https://zenodo.org/api/deposit/depositions"
 ZENODO_SANDBOX_BASE = "https://sandbox.zenodo.org/api/deposit/depositions"
 
-# Core reproducible archival assets (relative to repository root)
+# Core reproducible archival assets (v1.1.0, relative to repository root)
+SOFTWARE_VERSION = "1.1.0"
+SOFTWARE_ZIP_NAME = f"Supplementary_Software_v{SOFTWARE_VERSION}.zip"
+
 CORE_ARCHIVE_ASSETS: list[tuple[str, Path]] = [
+    ("master_aquaculture_flux_v2.csv", Path("data/processed/master_aquaculture_flux_v2.csv")),
+    ("master_aquaculture_flux_v2.sha256", Path("data/processed/master_aquaculture_flux_v2.sha256")),
     ("master_aquaculture_flux.csv", Path("data/processed/master_aquaculture_flux.csv")),
     ("master_aquaculture_flux.sha256", Path("data/processed/master_aquaculture_flux.sha256")),
     ("data_exclusion_log.csv", Path("data/processed/data_exclusion_log.csv")),
+    (
+        "supplementary_agricultural_farm_ponds.csv",
+        Path("data/processed/supplementary_agricultural_farm_ponds.csv"),
+    ),
     (
         "supplementary_rice_aquaculture_coculture.csv",
         Path("data/processed/supplementary_rice_aquaculture_coculture.csv"),
@@ -42,10 +51,16 @@ CORE_ARCHIVE_ASSETS: list[tuple[str, Path]] = [
         Path("data/processed/supplementary_offseason_drainage.csv"),
     ),
     ("ghcip_global_pond_mask_0p25deg.nc", Path("data/processed/ghcip_global_pond_mask_0p25deg.nc")),
-    ("v2_flagship_gridded_outputs.nc", Path("output/v2_flagship_gridded_outputs.nc")),
-    ("v2_flagship_diagnostics.json", Path("output/v2_flagship_diagnostics.json")),
+    ("v4_hydro_land_constraints_0p25deg.nc", Path("data/processed/v4_hydro_land_constraints_0p25deg.nc")),
+    ("v4_2_subnational_grid_ef_0p25deg.nc", Path("data/processed/v4_2_subnational_grid_ef_0p25deg.nc")),
+    ("v4_2_hypoxia_feedback_0p25deg.nc", Path("data/processed/v4_2_hypoxia_feedback_0p25deg.nc")),
+    ("v4_3_grace_bluewater_0p25deg.nc", Path("data/processed/v4_3_grace_bluewater_0p25deg.nc")),
+    ("v4_3_pixel_pareto_allocation_0p25deg.nc", Path("data/processed/v4_3_pixel_pareto_allocation_0p25deg.nc")),
+    ("v4_flagship_gridded_outputs.nc", Path("output/v4_flagship_gridded_outputs.nc")),
+    ("v4_flagship_diagnostics.json", Path("output/v4_flagship_diagnostics.json")),
+    ("v4_3_grace_and_pareto_diagnostics.json", Path("output/v4_3_grace_and_pareto_diagnostics.json")),
     ("Source_Data.xlsx", Path("output/Source_Data.xlsx")),
-    ("Supplementary_Software_v1.0.0.zip", Path("Supplementary_Software_v1.0.0.zip")),
+    (SOFTWARE_ZIP_NAME, Path(SOFTWARE_ZIP_NAME)),
 ]
 
 SOFTWARE_ZIP_INCLUDE_ROOT_FILES = (
@@ -66,11 +81,14 @@ SOFTWARE_ZIP_INCLUDE_DIRS = (
 )
 
 SOFTWARE_ZIP_INCLUDE_EXTRA_FILES = (
+    "data/processed/master_aquaculture_flux_v2.csv",
+    "data/processed/master_aquaculture_flux_v2.sha256",
     "data/processed/master_aquaculture_flux.csv",
     "data/processed/master_aquaculture_flux.sha256",
     "data/processed/data_exclusion_log.csv",
     "data/processed/reference_registry.csv",
     "data/processed/master_temp_backfill_sensitivity.csv",
+    "data/processed/supplementary_agricultural_farm_ponds.csv",
     "data/processed/supplementary_offseason_drainage.csv",
     "data/processed/supplementary_rice_aquaculture_coculture.csv",
     "manuscript/main.tex",
@@ -239,12 +257,34 @@ def upload_and_verify_zenodo(
     skip_pytest: bool,
     receipt_path: Path,
     deposition_id: int | None = None,
+    new_version_of: int | None = None,
 ) -> dict:
     session = requests.Session()
     session.headers.update({"Authorization": f"Bearer {token}"})
 
-    # 1. Create or resume draft deposition
-    if deposition_id is not None:
+    # 1. Create new version under existing concept DOI, resume draft, or create fresh draft
+    if new_version_of is not None:
+        print(f"[ZENODO] Creating new version draft from existing record ID={new_version_of}...")
+        r_nv = _request_with_retry(
+            session, "POST", f"{api_base}/{new_version_of}/actions/newversion", timeout=60
+        )
+        if r_nv.status_code not in (200, 201):
+            raise RuntimeError(
+                f"Failed to create new Zenodo version from {new_version_of} "
+                f"(HTTP {r_nv.status_code}): {r_nv.text[:500]}"
+            )
+        nv_json = r_nv.json()
+        latest_draft_url = nv_json.get("links", {}).get("latest_draft", "")
+        if not latest_draft_url:
+            raise RuntimeError(f"Zenodo newversion response missing links.latest_draft: {nv_json}")
+        r_get = _request_with_retry(session, "GET", latest_draft_url, timeout=60)
+        if r_get.status_code != 200:
+            raise RuntimeError(
+                f"Failed to fetch newly created draft {latest_draft_url} "
+                f"(HTTP {r_get.status_code}): {r_get.text[:500]}"
+            )
+        dep = r_get.json()
+    elif deposition_id is not None:
         print(f"[ZENODO] Resuming existing draft deposition ID={deposition_id}...")
         r_get = _request_with_retry(session, "GET", f"{api_base}/{deposition_id}", timeout=60)
         if r_get.status_code != 200:
@@ -270,10 +310,24 @@ def upload_and_verify_zenodo(
     r_meta = _request_with_retry(session, "PUT", f"{api_base}/{dep_id}", json={"metadata": meta_payload}, timeout=60)
     if r_meta.status_code != 200:
         raise RuntimeError(f"Failed to update deposition metadata (HTTP {r_meta.status_code}): {r_meta.text[:600]}")
-    print(f"[ZENODO] Applied .zenodo.json metadata (title='{meta_payload.get('title', '')}')")
+    print(f"[ZENODO] Applied .zenodo.json metadata (version='{meta_payload.get('version', '')}', title='{meta_payload.get('title', '')}')")
+
+    # Remove stale files inherited from prior version that are no longer in CORE_ARCHIVE_ASSETS
+    target_names = {remote_name for remote_name, _ in assets}
+    raw_existing = r_meta.json().get("files") or []
+    for fobj in raw_existing:
+        fname = fobj.get("filename", "")
+        fid = fobj.get("id", "")
+        if fname not in target_names and fid:
+            print(f"[CLEANUP] Removing inherited stale file from draft: {fname}")
+            r_del = _request_with_retry(session, "DELETE", f"{api_base}/{dep_id}/files/{fid}", timeout=60)
+            if r_del.status_code not in (200, 204):
+                print(f"[WARN] Could not remove {fname} (HTTP {r_del.status_code}): {r_del.text[:200]}")
 
     existing_files = {
-        f.get("filename", ""): f.get("checksum", "") for f in (r_meta.json().get("files") or [])
+        f.get("filename", ""): f.get("checksum", "")
+        for f in raw_existing
+        if f.get("filename", "") in target_names
     }
 
     # 3. Stream upload every asset to Bucket URL and verify MD5 checksum 100%
@@ -406,13 +460,19 @@ def main() -> None:
     parser.add_argument(
         "--software-zip-only",
         action="store_true",
-        help="Only build Supplementary_Software_v1.0.0.zip locally without calling Zenodo API.",
+        help=f"Only build {SOFTWARE_ZIP_NAME} locally without calling Zenodo API.",
     )
     parser.add_argument(
         "--deposition-id",
         type=int,
         default=None,
         help="Resume uploading into an existing draft deposition ID instead of creating a new draft.",
+    )
+    parser.add_argument(
+        "--new-version-of",
+        type=int,
+        default=None,
+        help="Create a new version draft under an existing published Zenodo record ID (e.g. 25604221).",
     )
     parser.add_argument(
         "--receipt",
@@ -422,21 +482,23 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    # Guardrail 1: Verify Stage-2 SHA-256 hash lock before anything else
-    csv_path = Path("data/processed/master_aquaculture_flux.csv")
-    sha_path = Path("data/processed/master_aquaculture_flux.sha256")
+    # Guardrail 1: Verify BOTH Stage-2 SHA-256 hash locks (v1 legacy + v2 176-site primary)
     excl_path = Path("data/processed/data_exclusion_log.csv")
-    validate_master_schema(csv_path, excl_path)
-    recorded_hash = sha_path.read_text(encoding="utf-8").strip().split()[0]
-    actual_hash = compute_sha256(csv_path)
-    if actual_hash != recorded_hash:
-        raise RuntimeError(
-            f"Stage-2 SHA-256 lock mismatch on {csv_path}: expected {recorded_hash}, got {actual_hash}"
-        )
-    print(f"[VERIFIED] Stage-2 SHA-256 lock intact ({actual_hash[:12]}...).")
+    for label, csv_p, sha_p in [
+        ("v1-legacy", Path("data/processed/master_aquaculture_flux.csv"), Path("data/processed/master_aquaculture_flux.sha256")),
+        ("v2-primary", Path("data/processed/master_aquaculture_flux_v2.csv"), Path("data/processed/master_aquaculture_flux_v2.sha256")),
+    ]:
+        validate_master_schema(csv_p, excl_path)
+        recorded_hash = sha_p.read_text(encoding="utf-8").strip().split()[0]
+        actual_hash = compute_sha256(csv_p)
+        if actual_hash != recorded_hash:
+            raise RuntimeError(
+                f"Stage-2 SHA-256 lock mismatch on {csv_p}: expected {recorded_hash}, got {actual_hash}"
+            )
+        print(f"[VERIFIED] Stage-2 {label} SHA-256 lock intact ({actual_hash[:12]}...).")
 
-    # Always ensure clean Supplementary_Software_v1.0.0.zip (and mirror Supplementary_Software.zip) exist
-    sw_zip = build_clean_software_zip(Path("Supplementary_Software_v1.0.0.zip"))
+    # Always ensure clean Supplementary_Software_v1.1.0.zip (and mirror Supplementary_Software.zip) exist
+    sw_zip = build_clean_software_zip(Path(SOFTWARE_ZIP_NAME))
     shutil.copyfile(sw_zip, Path("Supplementary_Software.zip"))
 
     if args.software_zip_only:
@@ -447,10 +509,10 @@ def main() -> None:
     if not token:
         print(
             "[WARNING] Environment variable ZENODO_ACCESS_TOKEN is not set.\n"
-            "Local software archive Supplementary_Software_v1.0.0.zip has been packaged successfully.\n"
-            "To upload to Zenodo, set your personal access token (deposit:write + deposit:actions):\n"
+            f"Local software archive {SOFTWARE_ZIP_NAME} has been packaged successfully.\n"
+            "To upload v1.1.0 under concept DOI 10.5281/zenodo.25604220, set your personal access token:\n"
             "  export ZENODO_ACCESS_TOKEN='your_token_here'\n"
-            "  python -m src.deploy_zenodo_archive --publish",
+            "  python -m src.deploy_zenodo_archive --new-version-of 25604221 --publish",
             file=sys.stderr,
         )
         sys.exit(2)
@@ -462,7 +524,7 @@ def main() -> None:
         tmp_dir = Path(tmp_str)
         staged_assets: list[tuple[str, Path]] = []
         for remote_name, local_path in CORE_ARCHIVE_ASSETS:
-            if remote_name == "ghcip_global_pond_mask_0p25deg.nc":
+            if local_path.suffix == ".nc":
                 staged_path = ensure_netcdf_zlib(local_path, tmp_dir)
                 staged_assets.append((remote_name, staged_path))
             else:
@@ -477,6 +539,7 @@ def main() -> None:
             skip_pytest=args.skip_pytest,
             receipt_path=args.receipt,
             deposition_id=args.deposition_id,
+            new_version_of=args.new_version_of,
         )
 
 

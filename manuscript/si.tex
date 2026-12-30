@@ -3,24 +3,29 @@
 \usepackage[margin=2.2cm,headheight=14pt]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{newtxtext,newtxmath}
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf,Scale=0.92]
 \usepackage{microtype}
-\usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{xcolor}
 \usepackage{fancyhdr}
+\usepackage{titlesec}
 \usepackage[super,comma,sort&compress]{natbib}
 \usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
-\usepackage[labelfont=bf,font=small,labelsep=period]{caption}
+\usepackage[labelfont={bf,sf},font=small]{caption}
 \emergencystretch=3em
+
+\titleformat{\section}{\large\sffamily\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries}{}{0pt}{}
 
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\footnotesize\textcolor{gray}{Supplementary Information --- Global Aquaculture Pond GHG \& Water Mitigation}}
-\fancyhead[R]{\footnotesize\textcolor{gray}{\thepage}}
+\fancyhead[L]{\footnotesize\sffamily\textcolor{gray}{Supplementary Information --- Global Aquaculture Pond GHG \& Water Mitigation}}
+\fancyhead[R]{\footnotesize\sffamily\textcolor{gray}{\thepage}}
 \renewcommand{\headrulewidth}{0.3pt}
 
 \bibpunct{}{}{,}{s}{}{}
@@ -28,11 +33,14 @@
 
 \input{results_macros.tex}
 
+% Nature Water Supplementary Information numbering (NO 'S' prefix!)
 \renewcommand{\figurename}{Supplementary Fig.}
 \renewcommand{\tablename}{Supplementary Table}
-\renewcommand{\thefigure}{S\arabic{figure}}
-\renewcommand{\thetable}{S\arabic{table}}
-\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thefigure}{\arabic{figure}}
+\renewcommand{\thetable}{\arabic{table}}
+\renewcommand{\theequation}{\arabic{equation}}
+\DeclareCaptionLabelSeparator{pipe}{\ $|$\ }
+\captionsetup{labelfont={bf,sf},font=small,labelsep=pipe}
 
 \begin{document}
 
@@ -42,11 +50,11 @@
 \thispagestyle{empty}
 \vspace*{1.5cm}
 \begin{flushleft}
-{\large\bfseries\textcolor{gray}{SUPPLEMENTARY INFORMATION}\par}
+{\sffamily\large\bfseries\textcolor{gray}{SUPPLEMENTARY INFORMATION}\par}
 \vspace{0.8em}
-{\LARGE\bfseries Grid carbon traps and water penalties reshape global aquaculture climate mitigation\par}
+{\sffamily\LARGE\bfseries Grid carbon traps and water penalties reshape global aquaculture climate mitigation\par}
 \vspace{1.2em}
-{\large Hongye Cao$^{1,*}$\par}
+{\sffamily\large Hongye Cao$^{1,*}$\par}
 \vspace{0.4em}
 {\small\itshape $^{1}$School of Geography and Environment, Xianyang Normal University, Xianyang, China.\par}
 {\small $^{*}$Corresponding author: \href{mailto:caohy@chd.edu.cn}{caohy@chd.edu.cn} (ORCID: \href{https://orcid.org/0000-0002-3830-1461}{0000-0002-3830-1461}).\par}
@@ -62,60 +70,60 @@
 % ============================================================================
 % SUPPLEMENTARY NOTES 1-5
 % ============================================================================
-\section*{Supplementary Note 1: Linearized pond-surface energy balance under floating aquavoltaics (WPV)}
-\addcontentsline{toc}{section}{Supplementary Note 1: Linearized pond-surface energy balance under WPV}
+\section*{Supplementary Note 1: Linearized pond-surface energy balance under floating solar photovoltaics (aquavoltaics)}
+\addcontentsline{toc}{section}{Supplementary Note 1: Linearized pond-surface energy balance under floating solar}
 
 Partial coverage of an aquaculture pond surface ($f_{\mathrm{cov}} \in [0, 0.35]$) by floating photovoltaic modules (ground coverage ratio $\mathrm{GCR} = 0.50$, module efficiency $\eta = 0.18$, system performance ratio $\mathrm{PR} = 0.80$) intercepts downward shortwave solar irradiance $R_{s}$ ($\mathrm{W\ m^{-2}}$), reducing net absorbed radiative flux by $\Delta R_{s} = -f_{\mathrm{cov}}(1 - \alpha_{w})\,\tau_{\mathrm{sh}}\,R_{s}$, where $\alpha_{w} = 0.06$ is open-water albedo and $\tau_{\mathrm{sh}} = 0.82$ accounts for diffuse sky-light penetration between floating rows\cite{exley2021floating,armstrong2020integrating,sahu2016floating}. In steady-state thermal equilibrium over a well-mixed shallow pond (depth $z = 1.5$~m), the net surface heat flux $Q_{\mathrm{net}}(T_{w})$ satisfies:
 \begin{equation}
 Q_{\mathrm{net}}(T_{w}) = (1-\alpha_{w})R_{s} + R_{L\downarrow} - \varepsilon_{w}\sigma T_{w}^{4} - H(T_{w}) - \lambda E(T_{w}) = 0.
 \end{equation}
-Linearizing around equilibrium water temperature $T_{w,0}$ yields the total surface heat-exchange coefficient $\lambda_{\mathrm{ex}} = -\partial Q_{\mathrm{net}}/\partial T_{w} = 4\varepsilon_{w}\sigma T_{w,0}^{3} + \rho_{a} c_{p} C_{H} u_{2} + \rho_{a} L_{v} C_{E} u_{2}\,(\mathrm{d}q_{s}/\mathrm{d}T) \approx 22\text{--}30~\mathrm{W\ m^{-2}\ K^{-1}}$ across subtropical and tropical pond conditions. The equilibrium surface water cooling induced by fractional WPV coverage is therefore:
+Linearizing around equilibrium water temperature $T_{w,0}$ yields the total surface heat-exchange coefficient $\lambda_{\mathrm{ex}} = -\partial Q_{\mathrm{net}}/\partial T_{w} = 4\varepsilon_{w}\sigma T_{w,0}^{3} + \rho_{a} c_{p} C_{H} u_{2} + \rho_{a} L_{v} C_{E} u_{2}\,(\mathrm{d}q_{s}/\mathrm{d}T) \approx 22\text{--}30~\mathrm{W\ m^{-2}\ K^{-1}}$ across subtropical and tropical pond conditions. The equilibrium surface water cooling induced by fractional floating solar coverage is therefore:
 \begin{equation}
 \Delta T_{w} = \frac{\Delta R_{s}}{\lambda_{\mathrm{ex}}} = -\frac{f_{\mathrm{cov}}(1-\alpha_{w})\,\tau_{\mathrm{sh}}\,\bar{R}_{s}}{\lambda_{\mathrm{ex}}}.
 \end{equation}
-Across the \VTwoActiveCells~active GHCIP pond cells driven by WorldClim 2.1 monthly irradiance\cite{fick2017worldclim}, 20\% WPV coverage yields an area-weighted mean water cooling of $-\WPVMeanCoolingC$~$^{\circ}$C (range $-0.8$ to $-1.6$~$^{\circ}$C), directly suppressing exponential methanogenesis by an extra \WPVCoolingExtraCHFourCutPct\% (Supplementary Fig.~S8a). Simultaneously, aerodynamic wind sheltering and reduced radiative load suppress open-water evaporation by \WPVEvapCutPct\%\cite{jin2023floating,abdelhamid2021fpv}, conserving \WPVFreshBlueWaterSavedKmCubed~km$^{3}$~yr$^{-1}$ of inland freshwater blue water (\WPVFreshBlueWaterOffsetPct\% of global net depletion) while independently curbing \WPVMarineSalinityStabKmCubed~km$^{3}$~yr$^{-1}$ of coastal saline evaporation (strictly excluded from freshwater blue-water savings).
+Across the \VTwoActiveCells~active GHCIP pond cells driven by WorldClim 2.1 monthly irradiance\cite{fick2017worldclim}, 20\% floating solar coverage yields an area-weighted mean water cooling of $-\WPVMeanCoolingC^{\circ}\mathrm{C}$ (range $-0.8^{\circ}\mathrm{C}$ to $-1.6^{\circ}\mathrm{C}$), suppressing exponential methanogenesis by an additional \WPVCoolingExtraCHFourCutPct\% (Supplementary Fig.~8a). Simultaneously, aerodynamic wind sheltering and reduced radiative load lower open-water evaporation by \WPVEvapCutPct\% (refs.~\citenum{jin2023floating,abdelhamid2021fpv}), conserving \WPVFreshBlueWaterSavedKmCubed~km$^{3}$~yr$^{-1}$ of inland freshwater (\WPVFreshBlueWaterOffsetPct\% of global net depletion) while independently curbing \WPVMarineSalinityStabKmCubed~km$^{3}$~yr$^{-1}$ of coastal saline evaporation (excluded from freshwater blue-water savings).
 
-\section*{Supplementary Note 2: Exact Jensen's inequality integral versus second-order Taylor approximation}
-\addcontentsline{toc}{section}{Supplementary Note 2: Exact Jensen's inequality integral versus Taylor approximation}
+\section*{Supplementary Note 2: Analytical Jensen's inequality integral versus second-order Taylor approximation}
+\addcontentsline{toc}{section}{Supplementary Note 2: Analytical Jensen's inequality integral versus Taylor approximation}
 
-For an exponential temperature response $f(T) = \theta^{T - 20} = \exp(k(T - 20))$ with $k = \ln \theta$, daily pond temperatures $T_{d}$ within month $m$ fluctuate around monthly mean $\bar{T}_{m}$ with variance $\sigma_{T,m}^{2}$. By Jensen's inequality\cite{ruel1999jensen}, because $f''(T) = k^{2}f(T) > 0$ strictly everywhere, $\mathbb{E}[f(T_{d})] > f(\bar{T}_{m})$. Expanding around $\bar{T}_{m}$ gives the second-order Taylor approximation $J_{\mathrm{Taylor}} = 1 + \frac{1}{2}k^{2}\sigma_{T,m}^{2}$, whereas exact analytical integration over $T_{d} \sim \mathcal{N}(\bar{T}_{m}, \sigma_{T,m}^{2})$ yields the log-normal moment-generating factor:
+For an exponential temperature response $f(T) = \theta^{T - 20} = \exp(k(T - 20))$ with $k = \ln \theta$, daily pond temperatures $T_{d}$ within month $m$ fluctuate around monthly mean $\bar{T}_{m}$ with variance $\sigma_{T,m}^{2}$. By Jensen's inequality\cite{ruel1999jensen}, because $f''(T) = k^{2}f(T) > 0$ everywhere, $\mathbb{E}[f(T_{d})] > f(\bar{T}_{m})$. Expanding around $\bar{T}_{m}$ gives the second-order Taylor approximation $J_{\mathrm{Taylor}} = 1 + \frac{1}{2}k^{2}\sigma_{T,m}^{2}$, whereas analytical integration over $T_{d} \sim \mathcal{N}(\bar{T}_{m}, \sigma_{T,m}^{2})$ yields the log-normal moment-generating factor:
 \begin{equation}
-J_{\mathrm{exact}} = \frac{1}{\sqrt{2\pi}\sigma_{T,m}}\int_{-\infty}^{\infty} e^{k(T-\bar{T}_{m})} \exp\!\left(-\frac{(T-\bar{T}_{m})^{2}}{2\sigma_{T,m}^{2}}\right)\mathrm{d}T = \exp\!\left(\frac{1}{2}k^{2}\sigma_{T,m}^{2}\right).
+J_{\mathrm{analytical}} = \frac{1}{\sqrt{2\pi}\sigma_{T,m}}\int_{-\infty}^{\infty} e^{k(T-\bar{T}_{m})} \exp\!\left(-\frac{(T-\bar{T}_{m})^{2}}{2\sigma_{T,m}^{2}}\right)\mathrm{d}T = \exp\!\left(\frac{1}{2}k^{2}\sigma_{T,m}^{2}\right).
 \end{equation}
-For $\theta_{\mathrm{CH_4}} = 1.15$ ($k = 0.1398$) and SSP5-8.5 continental heatwave variability $\sigma_{T} = 3.6^{\circ}$C, $J_{\mathrm{exact}} = 1.135$ versus $J_{\mathrm{Taylor}} = 1.127$ (a $0.7\%$ fourth-moment tail gain). Globally, area-weighted $J_{\mathrm{CH_4}}$ rises from \BaseJensenCHFour~in 2000--2019 to \SSPFiveJensenCHFour~in 2080--2099 under SSP5-8.5, adding \SSPFiveDecompJensenTg~Tg~CH$_{4}$~yr$^{-1}$ directly through heatwave variance alone (Extended Data Fig.~6d).
+For $\theta_{\mathrm{CH_4}} = 1.15$ ($k = 0.1398$) and SSP5-8.5 continental heatwave variability $\sigma_{T} = 3.6^{\circ}\mathrm{C}$, $J_{\mathrm{analytical}} = 1.135$ versus $J_{\mathrm{Taylor}} = 1.127$ (a $0.7\%$ fourth-moment tail gain). Globally, area-weighted $J_{\mathrm{CH_4}}$ rises from \BaseJensenCHFour~in 2000--2019 to \SSPFiveJensenCHFour~in 2080--2099 under SSP5-8.5, adding \SSPFiveDecompJensenTg~Tg~CH$_{4}$~yr$^{-1}$ directly through heatwave variance alone (Extended Data Fig.~6d).
 
-\section*{Supplementary Note 3: National electricity grid carbon intensities, nighttime LFP battery storage and PV+LFP lifecycle carbon audit}
-\addcontentsline{toc}{section}{Supplementary Note 3: Grid carbon intensities, nighttime LFP storage and PV+LFP LCA}
+\section*{Supplementary Note 3: Subnational and diurnal electricity grid carbon intensities, nighttime LFP battery storage and PV+LFP lifecycle carbon audit}
+\addcontentsline{toc}{section}{Supplementary Note 3: Subnational and diurnal grid carbon intensities and PV+LFP LCA}
 
-Contemporary (2024) national electricity generation carbon intensities ($\mathrm{g\ CO_{2}\text{-}eq\ kWh^{-1}}$) were compiled from the Ember Global Electricity Review 2024 and rasterized onto Admin-0 national polygons (Supplementary Table~S2). Major Asian aquaculture producers exhibit coal-heavy contemporary grids---India (695), Indonesia (655), Bangladesh (630), China (550), Egypt (490), Thailand (460), and Vietnam (420~g~CO$_{2}$~kWh$^{-1}$)---in sharp contrast to hydro-dominated Brazil (90) and Norway (22~g~CO$_{2}$~kWh$^{-1}$). Future SSP power-sector decarbonization scales national grid factors to $0.15\times$ (SSP1-2.6), $0.45\times$ (SSP2-4.5), $0.85\times$ (SSP3-7.0), and $0.75\times$ (SSP5-8.5) by 2080--2099 (Extended Data Fig.~7).
+Contemporary (2024) national electricity generation carbon intensities ($\mathrm{g\ CO_{2}\text{-}eq\ kWh^{-1}}$) were compiled from the Ember Global Electricity Review 2024 and rasterized onto Admin-0 national polygons (Supplementary Table~2). Major Asian aquaculture producers exhibit coal-heavy contemporary grids---India (695), Indonesia (655), Bangladesh (630), China (550), Egypt (490), Thailand (460) and Vietnam (420~g~CO$_{2}$~kWh$^{-1}$)---in contrast to hydro-dominated Brazil (90) and Norway (22~g~CO$_{2}$~kWh$^{-1}$). To capture intra-national coal versus hydropower heterogeneity, national averages were replaced inside China, India and the United States by official subnational grid factors mapped onto $0.25^{\circ}$ pond cells: China's 31 provincial average factors (Ministry of Ecology and Environment; ranging from Yunnan $107.3$ and Sichuan $140.4$ to Shandong $641.0$, Anhui $655.3$ and Hebei $725.2~\mathrm{g\ CO_{2}\ kWh^{-1}}$, anchored to the national fossil-power factor of \ChinaFossilAnchorEF~$\mathrm{g\ CO_{2}\ kWh^{-1}}$), India's Central Electricity Authority (CEA v22.0) regional factors (national weighted average $675$ and operating margin \IndiaOMAnchorEF~$\mathrm{g\ CO_{2}\ kWh^{-1}}$, shifting India's pond Scope~2 emissions by +\IndiaSubnatShiftPct\% relative to national averages) and US EPA eGRID2023rev2 subregions (Mississippi Delta SRMV \UsaSrmvEF~$\mathrm{g\ CO_{2}\ kWh^{-1}}$). Accounting for nocturnal pond respiration demand ($f_{\mathrm{night}} = 0.65$, sensitivity $[0.55, 0.75]$) couples midday solar-depressed grid intensity to coal-dominated nighttime baseload margins, elevating 2024 Scope~2 aeration emissions by +\DiurnalPenaltyBasePct\% (to +\GridAerScopeTwoBaseTg~Tg~CO$_{2}$~yr$^{-1}$), generating a +\DiurnalPeakPenSSPThreePct\% to +\DiurnalPeakPenSSPTwoPct\% peak diurnal carbon penalty across SSP1-2.6 to SSP5-8.5 and extending global GWP$_{100}$ trap exit by \DiurnalTrapExtSSPOneYr--\DiurnalTrapExtSSPThreeYr~years (Extended Data Fig.~7).
 
-Because dissolved oxygen depletion peaks overnight when pond photosynthesis ceases, practical off-grid solar aeration requires diurnal battery buffering. Assuming $f_{\mathrm{night}} = 0.60$ of annual aeration electricity (\AerElecDemandBaseTWh~TWh~yr$^{-1}$) is delivered overnight via lithium-iron-phosphate (LFP) battery banks with round-trip efficiency $\eta_{\mathrm{batt}} = 0.85$, the gross solar generation factor is $(1 - f_{\mathrm{night}}) + f_{\mathrm{night}}/\eta_{\mathrm{batt}} = 1.106$, raising gross PV generation to \WPVGrossPVWithLFPTWh~TWh~yr$^{-1}$. Consequently, the Tier-1 off-grid micro-WPV surface-area threshold rises only slightly from \TierOneMinCovAllFleetPct\% to \TierOneAllLFPPct\% of total global pond area (and from \TierOneMinCovUnderAerPct\% to \TierOneUnderAerLFPPct\% of the 65\% under-aerated fleet). Assigning a conservative full cradle-to-grave embodied manufacturing carbon intensity of $45~\mathrm{g\ CO_{2}\text{-}eq\ kWh^{-1}}$ for utility-scale floating PV plus LFP storage yields lifecycle manufacturing emissions of \WPVLcaDeliveredTg~Tg~CO$_{2}$-eq~yr$^{-1}$ per delivered kWh (\WPVLcaGrossTg~Tg~CO$_{2}$-eq~yr$^{-1}$ on gross generation)---representing only \WPVLcaShareOfCoalPct\% of contemporary coal-grid Scope~2 aeration emissions (\GridAerScopeTwoBaseTg~Tg~CO$_{2}$~yr$^{-1}$) and preserving $>91\%$ of Tier-1 net climate benefits.
+Because dissolved oxygen depletion peaks overnight when pond photosynthesis ceases, practical off-grid solar aeration requires diurnal battery buffering. Assuming $f_{\mathrm{night}} = 0.60$--$0.65$ of annual aeration electricity (\AerElecDemandBaseTWh~TWh~yr$^{-1}$) is delivered overnight via lithium-iron-phosphate (LFP) battery banks with round-trip efficiency $\eta_{\mathrm{batt}} = 0.85$, the gross solar generation factor is $(1 - f_{\mathrm{night}}) + f_{\mathrm{night}}/\eta_{\mathrm{batt}} = 1.106$, raising gross PV generation to \WPVGrossPVWithLFPTWh~TWh~yr$^{-1}$. Consequently, the modular off-grid solar surface-area threshold rises only slightly from \TierOneMinCovAllFleetPct\% to \TierOneAllLFPPct\% of total global pond area (and from \TierOneMinCovUnderAerPct\% to \TierOneUnderAerLFPPct\% of the 65\% under-aerated fleet). Assigning a conservative full cradle-to-grave embodied manufacturing carbon intensity of $45~\mathrm{g\ CO_{2}\text{-}eq\ kWh^{-1}}$ for utility-scale floating PV plus LFP storage yields lifecycle manufacturing emissions of \WPVLcaDeliveredTg~Tg~CO$_{2}$-eq~yr$^{-1}$ per delivered kWh (\WPVLcaGrossTg~Tg~CO$_{2}$-eq~yr$^{-1}$ on gross generation)---representing \WPVLcaShareOfCoalPct\% of contemporary diurnal coal-grid Scope~2 aeration emissions (\GridAerScopeTwoBaseTg~Tg~CO$_{2}$~yr$^{-1}$) and preserving $>91\%$ of off-grid solar net climate benefits.
 
 \section*{Supplementary Note 4: Provincial and national GHCIP pond-area closure audit}
 \addcontentsline{toc}{section}{Supplementary Note 4: Provincial and national GHCIP pond-area closure audit}
 
-Combining Sentinel-2 LCAP coastal polygons (\VOneLcapAreaKmSq~km$^{2}$) with hydrologically masked inland disaggregation yields \VTwoGhcipAreaKmSq~km$^{2}$ across \VTwoActiveCells~active $0.25^{\circ}$ cells, with \VTwoMaxProvClosureErrPct\% maximum closure error across China's 29 provinces (\ChinaFreshAreaKmSq~km$^{2}$ freshwater; \ChinaTotalAreaKmSq~km$^{2}$ total) and \VTwoMaxCtryClosureErrPct\% across 43 additional producing countries (Supplementary Table~S3). Hard hyper-arid, alpine, and rainforest zero-masks ensure \SaharaDesertPondAreaKmSq~km$^{2}$ in the western Sahara Desert while strictly isolating India's dedicated aquaculture ponds (\IndiaFreshAreaKmSq~km$^{2}$ freshwater; \IndiaTotalAreaKmSq~km$^{2}$ total) from seasonal agricultural irrigation tanks.
+Combining Sentinel-2 LCAP coastal polygons (\VOneLcapAreaKmSq~km$^{2}$) with hydrologically masked inland disaggregation yields \VTwoGhcipAreaKmSq~km$^{2}$ across \VTwoActiveCells~active $0.25^{\circ}$ cells, with \VTwoMaxProvClosureErrPct\% maximum closure error across China's 29 provinces (\ChinaFreshAreaKmSq~km$^{2}$ freshwater; \ChinaTotalAreaKmSq~km$^{2}$ total) and \VTwoMaxCtryClosureErrPct\% across 43 additional producing countries (Supplementary Table~3). Physical hyper-arid, alpine and rainforest zero-masks ensure \SaharaDesertPondAreaKmSq~km$^{2}$ in the western Sahara Desert while isolating India's dedicated aquaculture ponds (\IndiaFreshAreaKmSq~km$^{2}$ freshwater; \IndiaTotalAreaKmSq~km$^{2}$ total) from seasonal agricultural irrigation tanks.
 
 \section*{Supplementary Note 5: Two-box impulse-response dynamic global warming model}
 \addcontentsline{toc}{section}{Supplementary Note 5: Two-box impulse-response dynamic global warming model}
 
-To complement static GWP$_{20}$, GWP$_{100}$, and GTP$_{100}$ comparisons, continuous annual multi-gas emissions $E_{g}(t)$ ($t \in [2000, 2100]$) were convolved with IPCC AR6 atmospheric decay impulse-response functions\cite{joos2013carbon,ipcc2021ar6wg1}:
+To complement static GWP$_{20}$, GWP$_{100}$ and GTP$_{100}$ comparisons, continuous annual multi-gas emissions $E_{g}(t)$ ($t \in [2000, 2100]$) were convolved with IPCC AR6 atmospheric decay impulse-response functions\cite{joos2013carbon,ipcc2021ar6wg1}:
 \begin{align}
 \mathrm{IRF}_{\mathrm{CO_2}}(t) &= 0.2173 + 0.2240\,e^{-t/394.4} + 0.2824\,e^{-t/36.54} + 0.2763\,e^{-t/4.304}, \\
 \mathrm{IRF}_{\mathrm{CH_4}}(t) &= e^{-t/11.8}, \qquad \mathrm{IRF}_{\mathrm{N_2O}}(t) = e^{-t/109.0},
 \end{align}
-scaled by radiative efficiencies ($A_{\mathrm{CO_2}} = 1.76\times 10^{-15}$, $A_{\mathrm{CH_4}} = 2.11\times 10^{-13}$, $A_{\mathrm{N_2O}} = 3.57\times 10^{-13}$~W~m$^{-2}$~kg$^{-1}$) and convolved with the AR6 two-box thermal response kernel ($c_{1}=0.631$, $d_{1}=8.4$~yr; $c_{2}=0.429$, $d_{2}=409.5$~yr)\cite{shine2005alternatives,allen2018solution}. Unmitigated ponds produce \DynWarmSSPOneTwoOneZeroZeroMK~mK (SSP1-2.6) to \DynWarmSSPFiveTwoOneZeroZeroMK~mK (SSP5-8.5) of cumulative global warming by 2100, and coal-grid aeration erodes over half of long-term aeration cooling relative to solar-powered aeration (Supplementary Fig.~S11).
+scaled by radiative efficiencies ($A_{\mathrm{CO_2}} = 1.76\times 10^{-15}$, $A_{\mathrm{CH_4}} = 2.11\times 10^{-13}$ and $A_{\mathrm{N_2O}} = 3.57\times 10^{-13}$~W~m$^{-2}$~kg$^{-1}$) and convolved with the AR6 two-box thermal response kernel ($c_{1}=0.631$, $d_{1}=8.4$~yr; $c_{2}=0.429$, $d_{2}=409.5$~yr; refs.~\citenum{shine2005alternatives,allen2018solution}). Unmitigated ponds produce \DynWarmSSPOneTwoOneZeroZeroMK~mK (SSP1-2.6) to \DynWarmSSPFiveTwoOneZeroZeroMK~mK (SSP5-8.5) of cumulative global warming by 2100, and coal-grid aeration erodes over half of long-term aeration cooling relative to solar-powered aeration (Supplementary Fig.~11).
 
 % ============================================================================
-% SUPPLEMENTARY TABLES S1-S4
+% SUPPLEMENTARY TABLES 1-4
 % ============================================================================
 \clearpage
 \section*{Supplementary Tables}
-\addcontentsline{toc}{section}{Supplementary Tables S1--S4}
+\addcontentsline{toc}{section}{Supplementary Tables 1--4}
 
 \begin{table}[h!]
   \centering\scriptsize\setlength{\tabcolsep}{4pt}
-  \caption{\textbf{Stage-2 master observational flux compilation summary by gas species and salinity regime.} All values are standardized to full-molecule daily mass flux ($\mathrm{mg\ m^{-2}\ d^{-1}}$) from the SHA-256 locked master table ($n=\AuditMasterSites$ sites, $\AuditMasterRecords$ records). For marine/brackish CH$_{4}$, the arithmetic mean (\ObsCHFourMarineMean~$\mathrm{mg\ m^{-2}\ d^{-1}}$) is strongly elevated by a single oligohaline estuarine shrimp pond (\ObsCHFourMarineMaxOutlier~$\mathrm{mg\ m^{-2}\ d^{-1}}$ at $<5$~psu, below the seawater sulfate-inhibition threshold); excluding that single outlier lowers the mean to \ObsCHFourMarineExclOutlierMean~$\mathrm{mg\ m^{-2}\ d^{-1}}$, whereas the median (\ObsCHFourMarineMed) and geometric mean (\ObsCHFourMarineGeoMean~$\mathrm{mg\ m^{-2}\ d^{-1}}$) confirm $>95\%$ methanogenesis suppression.}
+  \caption{\textbf{Quality-controlled observational flux compilation summary by gas species and salinity regime.} All values are standardized to full-molecule daily mass flux ($\mathrm{mg\ m^{-2}\ d^{-1}}$) from the audited open-pond flux dataset ($n=\AuditMasterSites$ sites, $\AuditMasterRecords$ records). For marine/brackish CH$_{4}$, the arithmetic mean (\ObsCHFourMarineMean~$\mathrm{mg\ m^{-2}\ d^{-1}}$) is elevated by a single oligohaline estuarine shrimp pond (\ObsCHFourMarineMaxOutlier~$\mathrm{mg\ m^{-2}\ d^{-1}}$ at $<5$~psu, below the seawater sulfate-inhibition threshold); excluding that single outlier lowers the mean to \ObsCHFourMarineExclOutlierMean~$\mathrm{mg\ m^{-2}\ d^{-1}}$, whereas the median (\ObsCHFourMarineMed) and geometric mean (\ObsCHFourMarineGeoMean~$\mathrm{mg\ m^{-2}\ d^{-1}}$) confirm $>95\%$ methanogenesis suppression.}
   \resizebox{\textwidth}{!}{%
   \begin{tabular}{@{}lcccc@{}}
     \toprule
@@ -147,17 +155,17 @@ scaled by radiative efficiencies ($A_{\mathrm{CO_2}} = 1.76\times 10^{-15}$, $A_
 \end{table}
 
 \begin{table}[h!]
-  \centering\footnotesize
+  \centering\footnotesize\setlength{\tabcolsep}{10pt}
   \caption{\textbf{GHCIP hybrid pond area recovery, HydroLAKES overlap deduction and Sahara zero-mask audit.}}
   \begin{tabular}{@{}lc@{}}
     \toprule
     Spatial Mask Verification Metric & Value \\
     \midrule
-    V1 Sentinel-2 LCAP coastal pond area & \VOneLcapAreaKmSq~km$^{2}$ \\
-    V2 GHCIP total hybrid pond area (\VTwoFreshSharePct\% fresh / \VTwoMarineSharePct\% marine) & \VTwoGhcipAreaKmSq~km$^{2}$ (\VTwoGhcipAreaMha~Mha) \\
+    Coastal Sentinel-2 LCAP pond area & \VOneLcapAreaKmSq~km$^{2}$ \\
+    GHCIP total hybrid pond area (\VTwoFreshSharePct\% fresh / \VTwoMarineSharePct\% marine) & \VTwoGhcipAreaKmSq~km$^{2}$ (\VTwoGhcipAreaMha~Mha) \\
     Deep-inland freshwater pond recovery (+\VTwoRecoveryGainPct\%) & \VTwoInlandRecoveredKmSq~km$^{2}$ \\
     HydroLAKES $<10$~km$^{2}$ overlap deducted (\VTwoOverlapPctOfGhcip\% of GHCIP) & \VTwoOverlapDeductedKmSq~km$^{2}$ \\
-    Max provincial (China, $n=29$) / national ($n=43$) area closure error & \VTwoMaxProvClosureErrPct\% / \VTwoMaxCtryClosureErrPct\% \\
+    Max provincial (China, $n=29$) / national ($n=43$) area closure error & \VTwoMaxProvClosureErrPct\%\ /\ \VTwoMaxCtryClosureErrPct\% \\
     Western Sahara Desert ($22^{\circ}$--$29^{\circ}$N, $25^{\circ}$--$29.5^{\circ}$E) allocated ponds & \SaharaDesertPondAreaKmSq~km$^{2}$ \\
     \bottomrule
   \end{tabular}
@@ -165,18 +173,18 @@ scaled by radiative efficiencies ($A_{\mathrm{CO_2}} = 1.76\times 10^{-15}$, $A_
 
 \begin{table}[h!]
   \centering\footnotesize
-  \caption{\textbf{Global Saltelli--Sobol variance decomposition ($N=\MCDrawsCount$, SSP5-8.5 2080--2099 CH$_{4}$) and dynamic 2100 warming contributions.}}
+  \caption{\textbf{Global Saltelli--Sobol variance decomposition ($N=\text{\MCDrawsCount}$, SSP5-8.5 2080--2099 CH$_{4}$) and dynamic 2100 warming contributions.}}
   \begin{tabular}{@{}lccc@{}}
     \toprule
     Uncertainty Source & First-Order $S_{1}$ (\%) & Total-Order $S_{T}$ (\%) & Interaction $S_{T}-S_{1}$ (\%) \\
     \midrule
-    Field flux emission factors & \SobolSSPFiveSOneFluxEFPct & \SobolSSPFiveSTotFluxEFPct & 8.8 \\
-    CMIP6 20-GCM ensemble spread & \SobolSSPFiveSOneCMIPPct & \SobolSSPFiveSTotCMIPPct & 3.0 \\
-    Temperature sensitivity $\theta$ & \SobolSSPFiveSOneThetaPct & \SobolSSPFiveSTotThetaPct & 2.1 \\
-    GHCIP inland area mapping & \SobolSSPFiveSOneGHCIPPct & \SobolSSPFiveSTotGHCIPPct & 1.1 \\
-    SSP pond expansion & \SobolSSPFiveSOneExpandPct & \SobolSSPFiveSTotExpandPct & 1.2 \\
-    Heatwave Jensen convexity & \SobolSSPFiveSOneJensenPct & \SobolSSPFiveSTotJensenPct & 0.2 \\
-    Three-phase drawdown/dry-bed pulses & \SobolSSPFiveSOnePulsePct & \SobolSSPFiveSTotPulsePct & 0.4 \\
+    Field flux emission factors & \SobolSSPFiveSOneFluxEFPct & \SobolSSPFiveSTotFluxEFPct & 2.3 \\
+    CMIP6 20-GCM ensemble spread & \SobolSSPFiveSOneCMIPPct & \SobolSSPFiveSTotCMIPPct & 3.1 \\
+    Temperature sensitivity $\theta$ & \SobolSSPFiveSOneThetaPct & \SobolSSPFiveSTotThetaPct & 3.8 \\
+    GHCIP inland area mapping & \SobolSSPFiveSOneGHCIPPct & \SobolSSPFiveSTotGHCIPPct & 0.9 \\
+    SSP pond expansion & \SobolSSPFiveSOneExpandPct & \SobolSSPFiveSTotExpandPct & 1.4 \\
+    Heatwave Jensen convexity & \SobolSSPFiveSOneJensenPct & \SobolSSPFiveSTotJensenPct & 0.4 \\
+    Three-phase drawdown/dry-bed pulses & \SobolSSPFiveSOnePulsePct & \SobolSSPFiveSTotPulsePct & 1.0 \\
     \midrule
     Total interaction index ($\Sigma S_{T} - S_{1}$) & \multicolumn{3}{c}{\SobolSSPFiveInteractPct\%} \\
     \bottomrule
@@ -184,35 +192,35 @@ scaled by radiative efficiencies ($A_{\mathrm{CO_2}} = 1.76\times 10^{-15}$, $A_
 \end{table}
 
 % ============================================================================
-% SUPPLEMENTARY FIGURES S1-S12
+% SUPPLEMENTARY FIGURES 1-12
 % ============================================================================
 \clearpage
 \section*{Supplementary Figures}
-\addcontentsline{toc}{section}{Supplementary Figures S1--S12}
+\addcontentsline{toc}{section}{Supplementary Figures 1--12}
 
-\begin{figure}[p]\centering\includegraphics[width=\textwidth]{../output/figures/supplementary/Fig_S1_PRISMA_Data_Audit_Flowchart.pdf}\caption{\textbf{Stage-2 PRISMA screening and human-audit workflow.} Screening of \AuditCandidateSites~candidate sites into \AuditMasterSites~SHA-256 locked open-pond sites (\AuditMasterRecords~records) while archiving \AuditRiceFishSites~rice--fish co-culture sites and \AuditOtherExcludedSites~other excluded records.}\end{figure}
+\begin{figure}[h!]\centering\includegraphics[width=\textwidth]{../output/figures/supplementary/Fig_S1_PRISMA_Data_Audit_Flowchart.pdf}\caption{\textbf{PRISMA literature screening and ecological boundary workflow.} Screening of \AuditCandidateSites~candidate sites into \AuditMasterSites~quality-controlled dedicated aquaculture pond sites (\AuditMasterRecords~records across \AuditCountriesCount~countries) while archiving \FarmPondSites~unfed agricultural farm ponds and \AuditRiceFishSites~seasonal rice--fish co-culture sites as independent controls and logging \AuditExcludedSites~total non-included or replaced entries.}\end{figure}
 
 \begin{figure}[p]\centering\includegraphics[width=\textwidth]{../output/figures/supplementary/Fig_S2_Taxa_and_Feeding_Raincloud_Matrix.pdf}\caption{\textbf{Complete $3\times 2$ raincloud flux matrix by culture taxa guild and feeding regime.} Distributions of daily CH$_{4}$ (\textbf{a,b}), CO$_{2}$ (\textbf{c,d}) and N$_{2}$O (\textbf{e,f}) fluxes across finfish, shrimp, crab, polyculture, fed and unfed/extensive ponds.}\end{figure}
 
-\begin{figure}[p]\centering\includegraphics[width=\textwidth]{../output/figures/supplementary/Fig_S3_RiceFish_vs_OpenPond_Comparison.pdf}\caption{\textbf{Archived seasonal rice--fish co-culture ($n=\AuditRiceFishSites$) versus permanent open-water aquaculture ponds.} Comparison of CH$_{4}$ (\textbf{a}), CO$_{2}$ (\textbf{b}) and N$_{2}$O (\textbf{c}) daily fluxes demonstrating why seasonal paddy wetlands are separated from open-pond budgets.}\end{figure}
+\begin{figure}[p]\centering\includegraphics[width=\textwidth]{../output/figures/supplementary/Fig_S3_RiceFish_vs_OpenPond_Comparison.pdf}\caption{\textbf{Three-tier trophic raincloud comparison across unfed agricultural farm ponds ($n=\FarmPondSites$), dedicated fed aquaculture ponds ($n=\AquaVTwoCHFourN$ total-pathway CH$_{4}$) and seasonal rice--fish co-culture ($n=\RiceAquaCHFourN$).} Daily CH$_{4}$ (\textbf{a}), CO$_{2}$ (\textbf{b}) and N$_{2}$O (\textbf{c}) fluxes confirming the monotonic organic-loading gradient from unfed farm dams/dugouts (median \FarmPondCHFourMed~$\mathrm{mg\ CH_{4}\ m^{-2}\ d^{-1}}$) to dedicated fed aquaculture ponds (\AquaVTwoCHFourMed, mean \AquaVTwoCHFourMean) and flooded rice--fish systems (\RiceAquaCHFourMed; two-sided Mann--Whitney $P < 0.001$).}\end{figure}
 
-\begin{figure}[p]\centering\includegraphics[width=\textwidth]{../output/figures/supplementary/Fig_S4_Global_CH4_MultiSSP_Atlas.pdf}\caption{\textbf{Global multi-SSP aquaculture pond CH$_{4}$ atlas (native $0.25^{\circ}$ resolution).} Spatial distributions for 2000--2019 baseline (\textbf{a}) and 2080--2099 under SSP1-2.6 (\textbf{b}), SSP2-4.5 (\textbf{c}), SSP3-7.0 (\textbf{d}) and SSP5-8.5 (\textbf{e}), with scenario global totals (\textbf{f}).}\end{figure}
+\begin{figure}[p]\centering\includegraphics[width=\textwidth]{../output/figures/supplementary/Fig_S4_Global_CH4_MultiSSP_Atlas.pdf}\caption{\textbf{Global multi-SSP aquaculture pond CH$_{4}$ atlas (native $0.25^{\circ}$ resolution).} Spatial distributions for 2000--2019 baseline (\textbf{a}) and 2080--2099 under SSP1-2.6 (\textbf{b}), SSP2-4.5 (\textbf{c}), SSP3-7.0 (\textbf{d}) and SSP5-8.5 (\textbf{e}), with scenario global totals (\textbf{f}). Basemap administrative boundaries data from Natural Earth (\url{https://www.naturalearthdata.com}).}\end{figure}
 
-\begin{figure}[p]\centering\includegraphics[width=\textwidth]{../output/figures/supplementary/Fig_S5_Global_CO2_MultiSSP_Atlas.pdf}\caption{\textbf{Global multi-SSP aquaculture pond CO$_{2}$ atlas (native $0.25^{\circ}$ resolution).} Spatial distributions for baseline (\textbf{a}) and 2080--2099 across SSP1-2.6 to SSP5-8.5 (\textbf{b--e}) with global totals (\textbf{f}).}\end{figure}
+\begin{figure}[p]\centering\includegraphics[width=\textwidth]{../output/figures/supplementary/Fig_S5_Global_CO2_MultiSSP_Atlas.pdf}\caption{\textbf{Global multi-SSP aquaculture pond CO$_{2}$ atlas (native $0.25^{\circ}$ resolution).} Spatial distributions for baseline (\textbf{a}) and 2080--2099 across SSP1-2.6 to SSP5-8.5 (\textbf{b--e}) with global totals (\textbf{f}). Basemap administrative boundaries data from Natural Earth (\url{https://www.naturalearthdata.com}).}\end{figure}
 
-\begin{figure}[p]\centering\includegraphics[width=\textwidth]{../output/figures/supplementary/Fig_S6_Global_N2O_MultiSSP_Atlas.pdf}\caption{\textbf{Global multi-SSP aquaculture pond N$_{2}$O atlas (native $0.25^{\circ}$ resolution).} Spatial distributions for baseline (\textbf{a}) and 2080--2099 across SSP1-2.6 to SSP5-8.5 (\textbf{b--e}) with global totals (\textbf{f}).}\end{figure}
+\begin{figure}[p]\centering\includegraphics[width=\textwidth]{../output/figures/supplementary/Fig_S6_Global_N2O_MultiSSP_Atlas.pdf}\caption{\textbf{Global multi-SSP aquaculture pond N$_{2}$O atlas (native $0.25^{\circ}$ resolution).} Spatial distributions for baseline (\textbf{a}) and 2080--2099 across SSP1-2.6 to SSP5-8.5 (\textbf{b--e}) with global totals (\textbf{f}). Basemap administrative boundaries data from Natural Earth (\url{https://www.naturalearthdata.com}).}\end{figure}
 
-\begin{figure}[p]\centering\includegraphics[width=\textwidth]{../output/figures/supplementary/Fig_S7_Penman_Evap_and_Seasonal_BlueWater.pdf}\caption{\textbf{Global FAO-56 Penman--Monteith open-water pond evaporation and seasonal blue-water cycle.} Native $0.25^{\circ}$ gross evaporation (\textbf{a}), net freshwater blue-water loss depth (\textbf{b}), global monthly cycle (\textbf{c}), and baseline versus SSP5-8.5 and WPV water volumes (\textbf{d}).}\end{figure}
+\begin{figure}[p]\centering\includegraphics[width=\textwidth]{../output/figures/supplementary/Fig_S7_Penman_Evap_and_Seasonal_BlueWater.pdf}\caption{\textbf{Global FAO-56 Penman--Monteith evaporation, GRACE depletion basin dry-season synchronicity and floating solar aquifer savings.} Native $0.25^{\circ}$ gross evaporation (\textbf{a}), seasonal net freshwater blue-water deficit (\textbf{b}), monthly net evaporative deficit curves across four major GRACE groundwater depletion basins (Indo-Gangetic \DrySeasonIGPPct\%, North China Plain \DrySeasonNCPPct\%, Egypt Nile \DrySeasonNilePct\% and Indus in driest 4~months; \textbf{c}) and net blue-water versus 20\% floating solar savings across GRACE and Aqueduct hydrological redline zones (\textbf{d}). Basemap administrative boundaries data from Natural Earth (\url{https://www.naturalearthdata.com}).}\end{figure}
 
-\begin{figure}[p]\centering\includegraphics[width=\textwidth]{../output/figures/supplementary/Fig_S8_WPV_Radiation_EnergyBalance_Validation.pdf}\caption{\textbf{Floating aquavoltaics (WPV) energy balance, hydrological separation and dual-denominator thresholds.} Shading water cooling (\textbf{a}), inland freshwater blue-water saving versus coastal salinity stabilization (\textbf{b}), realistic $\mathrm{GCR}=0.50,\ \mathrm{PR}=0.80$ electricity yield (\textbf{c}), and Tier-1 micro-WPV self-sufficiency coverage thresholds (\textbf{d}).}\end{figure}
+\begin{figure}[p]\centering\includegraphics[width=\textwidth]{../output/figures/supplementary/Fig_S8_WPV_Radiation_EnergyBalance_Validation.pdf}\caption{\textbf{Floating solar photovoltaic (aquavoltaic) energy balance, hydrological separation and dual-denominator thresholds.} Shading water cooling (\textbf{a}), inland freshwater blue-water saving versus coastal salinity stabilization (\textbf{b}), realistic $\mathrm{GCR}=0.50,\ \mathrm{PR}=0.80$ electricity yield (\textbf{c}) and modular off-grid solar self-sufficiency coverage thresholds (\textbf{d}).}\end{figure}
 
-\begin{figure}[p]\centering\includegraphics[width=\textwidth]{../output/figures/supplementary/Fig_S9_CMIP6_20Model_PostageStamp_CH4.pdf}\caption{\textbf{Twenty-model CMIP6 postage-stamp ensemble of SSP5-8.5 (2080--2099) full-cycle $\Delta$CH$_{4}$.} Native $0.25^{\circ}$ spatial CH$_{4}$ increments driven independently by each of the 20 participating CMIP6 Earth system models with pond-weighted warming anomalies indicated above each panel.}\end{figure}
+\begin{figure}[p]\centering\includegraphics[width=\textwidth]{../output/figures/supplementary/Fig_S9_CMIP6_20Model_PostageStamp_CH4.pdf}\caption{\textbf{Twenty-model CMIP6 postage-stamp ensemble of SSP5-8.5 (2080--2099) full-cycle $\Delta$CH$_{4}$.} Native $0.25^{\circ}$ spatial CH$_{4}$ increments driven independently by each of the 20 participating CMIP6 Earth system models with pond-weighted warming anomalies indicated above each panel. Basemap administrative boundaries data from Natural Earth (\url{https://www.naturalearthdata.com}).}\end{figure}
 
-\begin{figure}[p]\centering\includegraphics[width=\textwidth]{../output/figures/supplementary/Fig_S10_Tropical_Africa_Rarefaction_Robustness.pdf}\caption{\textbf{Tropical and African 30\% and 50\% Monte Carlo rarefaction falsification test (500 resamples).} Stability of empirical $\theta_{\mathrm{CH_4}}$ (\textbf{a}), global baseline CH$_{4}$ (\textbf{b}), and relative median drift within $\pm 6\%$ (\textbf{c}).}\end{figure}
+\begin{figure}[p]\centering\includegraphics[width=\textwidth]{../output/figures/supplementary/Fig_S10_Tropical_Africa_Rarefaction_Robustness.pdf}\caption{\textbf{Tropical and African 30\% and 50\% Monte Carlo rarefaction stress test (500 resamples).} Stability of empirical $\theta_{\mathrm{CH_4}}$ (\textbf{a}), global baseline CH$_{4}$ (\textbf{b}) and relative median drift within $\pm 6\%$ (\textbf{c}).}\end{figure}
 
-\begin{figure}[p]\centering\includegraphics[width=\textwidth]{../output/figures/supplementary/Fig_S11_Dynamic_ImpulseResponse_Warming_dT.pdf}\caption{\textbf{Dynamic IPCC AR6 two-box global mean surface temperature contribution $\Delta T(t)$ (2000--2100).} \textbf{a}, Cumulative warming across SSP1-2.6 (\DynWarmSSPOneTwoOneZeroZeroMK~mK) to SSP5-8.5 (\DynWarmSSPFiveTwoOneZeroZeroMK~mK). \textbf{b}, Relative temperature trajectory under coal-grid aeration versus Tier-2 20\% WPV and full climate-smart mitigation relative to SSP2-4.5 BAU.}\end{figure}
+\begin{figure}[p]\centering\includegraphics[width=\textwidth]{../output/figures/supplementary/Fig_S11_Dynamic_ImpulseResponse_Warming_dT.pdf}\caption{\textbf{Dynamic IPCC AR6 two-box global mean surface temperature contribution $\Delta T(t)$ (2000--2100).} \textbf{a}, Cumulative warming across SSP1-2.6 (\DynWarmSSPOneTwoOneZeroZeroMK~mK) to SSP5-8.5 (\DynWarmSSPFiveTwoOneZeroZeroMK~mK). \textbf{b}, Relative temperature trajectory under coal-grid aeration versus 20\% floating solar and full climate-smart mitigation relative to SSP2-4.5 BAU.}\end{figure}
 
-\begin{figure}[p]\centering\includegraphics[width=\textwidth]{../output/figures/supplementary/Fig_S12_Top10_Countries_Mitigation_Waterfall.pdf}\caption{\textbf{Top ten aquaculture-producing nations marginal abatement potential across four mitigation levers.} \textbf{a}, Stacked Scope~1+2 GWP$_{100}$ abatement across Tier-1 micro-WPV aeration, Tier-2 20\% WPV cooling, FCR optimization and desludging. \textbf{b}, Net GWP$_{100}$ reversal from coal-grid aeration to Tier-1 micro-WPV aeration.}\end{figure}
+\begin{figure}[p]\centering\includegraphics[width=\textwidth]{../output/figures/supplementary/Fig_S12_Top10_Countries_Mitigation_Waterfall.pdf}\caption{\textbf{Top ten aquaculture-producing nations marginal abatement potential across four mitigation levers.} \textbf{a}, Stacked Scope~1+2 GWP$_{100}$ abatement across modular off-grid solar ($\sim 1\%$) aeration, 20\% floating solar cooling, FCR optimization and off-season desludging. \textbf{b}, Net GWP$_{100}$ reversal from coal-grid aeration to modular off-grid solar aeration.}\end{figure}
 
 \clearpage
 \bibliographystyle{naturemag}

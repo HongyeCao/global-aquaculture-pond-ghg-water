@@ -1,0 +1,31 @@
+{
+  "grid_shape": [
+    720,
+    1440
+  ],
+  "grace_time_span_yr": [
+    2002.253,
+    2024.749
+  ],
+  "grace_n_months": 238,
+  "grace_regional_checks_cm_yr": {
+    "North_China_Plain_TheilSen": -1.4989,
+    "North_China_Plain_OLS": -1.3037,
+    "Indo_Gangetic_Plain_TheilSen": -2.2975,
+    "Indo_Gangetic_Plain_OLS": -2.2931
+  },
+  "grace_depletion_land_cells_lt_neg0p5": 63889,
+  "grace_depletion_sig_land_cells_p_lt_0p05": 63889,
+  "aqueduct_bws_valid_cells": 253433,
+  "aqueduct_high_stress_cells_ge_3": 67273,
+  "mangrove_excluded_pixels_total": 6371,
+  "mangrove_pixels_imta_cap_sum_km2": 0.0,
+  "coastal_belt_pixels": 14135,
+  "global_A_imta_cap_total_km2": 102819.73,
+  "global_A_imta_saline_only_total_km2": 45529.93,
+  "global_pond_area_km2": 100122.27,
+  "pond_area_in_grace_gw_depletion_km2": 20647.13,
+  "pond_area_in_grace_gw_depletion_pct": 20.62,
+  "pond_area_in_high_bws_km2": 32911.11,
+  "pond_area_in_high_bws_pct": 32.87
+}

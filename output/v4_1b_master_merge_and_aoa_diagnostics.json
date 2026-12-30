@@ -1,0 +1,316 @@
+{
+  "master_v1_sites": 118,
+  "master_v1_rows": 190,
+  "master_v1_sha256_preserved": "29ac7e5ed67e23721e4ebd6d422a6fb33f084ca0b52853657dff3fefa4a399e0",
+  "master_v2_sites": 176,
+  "master_v2_rows": 304,
+  "master_v2_sha256": "cfaac46b20241b22542a4154b60a625296b6dabbba2d071cef87fb9f1fe0b794",
+  "master_v2_countries_sites": {
+    "China": 99,
+    "Brazil": 55,
+    "India": 12,
+    "Czech Republic": 3,
+    "Vietnam": 2,
+    "Bangladesh": 1,
+    "Germany": 1,
+    "France": 1,
+    "Indonesia": 1,
+    "New Caledonia": 1
+  },
+  "master_v2_flux_pathways_ch4": {
+    "total_or_chamber_v1": 70,
+    "total_diff_plus_ebul": 32,
+    "total_chamber_incl_bubbles": 21,
+    "total_chamber_flux": 4,
+    "diffusive_only": 2
+  },
+  "supplementary_farm_ponds_sites": 188,
+  "supplementary_farm_ponds_rows": 376,
+  "exclusion_log_total_rows": 76,
+  "exclusion_log_added_v4_rows": 0,
+  "calibration_pathway_control_check": {
+    "v1": {
+      "unadjusted": {
+        "n_ch4": 70,
+        "n_diffusive_only": 0,
+        "b_temp": 0.08598,
+        "theta": 1.0898,
+        "e20_fresh_temperate_mg_m2_d": 170.24,
+        "e20_fresh_tropical_mg_m2_d": 338.66,
+        "e20_marine_tropical_mg_m2_d": 27.06
+      },
+      "pathway_controlled_total_flux": {
+        "n_ch4": 70,
+        "n_diffusive_only": 0,
+        "b_temp": 0.08598,
+        "theta": 1.0898,
+        "e20_fresh_temperate_mg_m2_d": 170.24,
+        "e20_fresh_tropical_mg_m2_d": 338.66,
+        "e20_marine_tropical_mg_m2_d": 27.06
+      }
+    },
+    "v2": {
+      "unadjusted": {
+        "n_ch4": 128,
+        "n_diffusive_only": 2,
+        "b_temp": 0.03958,
+        "theta": 1.0404,
+        "e20_fresh_temperate_mg_m2_d": 196.11,
+        "e20_fresh_tropical_mg_m2_d": 269.16,
+        "e20_marine_tropical_mg_m2_d": 26.74
+      },
+      "pathway_controlled_total_flux": {
+        "n_ch4": 128,
+        "n_diffusive_only": 2,
+        "b_temp": 0.03805,
+        "theta": 1.0388,
+        "b_diffusive_only_log_shift": -1.7917,
+        "diffusive_to_total_ratio": 0.1667,
+        "e20_fresh_temperate_mg_m2_d": 201.69,
+        "e20_fresh_tropical_mg_m2_d": 273.45,
+        "e20_marine_tropical_mg_m2_d": 26.09
+      }
+    }
+  },
+  "three_tier_trophic_ch4_comparison": {
+    "tier1_dedicated_aquaculture_ponds_v2_all": {
+      "n_ch4": 129,
+      "median_mg_m2_d": 39.6,
+      "mean_mg_m2_d": 226.62
+    },
+    "tier1_dedicated_aquaculture_ponds_v2_total_pathway_only": {
+      "n_ch4": 127,
+      "median_mg_m2_d": 41.58,
+      "mean_mg_m2_d": 230.03
+    },
+    "tier2_rice_aquaculture_coculture": {
+      "n_ch4": 30,
+      "median_mg_m2_d": 245.88,
+      "mean_mg_m2_d": 266.96
+    },
+    "tier3_unfed_agricultural_farm_ponds_AUS_CAN": {
+      "n_sites": 188,
+      "n_ch4": 188,
+      "median_mg_m2_d": 23.49,
+      "mean_mg_m2_d": 93.47
+    }
+  },
+  "aoa_v1_summary": {
+    "di_threshold": 0.3155,
+    "weights_mat_map_sal": [
+      0.505,
+      1.044,
+      1.451
+    ],
+    "global_area_aoa_pct": 73.01,
+    "global_ch4_aoa_pct": 64.92
+  },
+  "aoa_v2_summary": {
+    "di_threshold": 0.1704,
+    "weights_mat_map_sal": [
+      0.395,
+      0.989,
+      1.617
+    ],
+    "global_area_aoa_pct": 64.19,
+    "global_ch4_aoa_pct": 56.21
+  },
+  "aoa_raw_unclustered_sensitivity": {
+    "v1_di_thresh": 0.3657,
+    "v2_di_thresh": 0.2178,
+    "v1_area_aoa_pct": 72.95,
+    "v2_area_aoa_pct": 64.55
+  },
+  "aoa_fixed_v1_metric_expansion": {
+    "di_threshold_v1": 0.3657,
+    "weights_v1": [
+      0.507,
+      0.958,
+      1.535
+    ],
+    "regional_jump": [
+      {
+        "region": "Global",
+        "pond_area_km2": 100121.9,
+        "v1_area_aoa_pct": 72.9,
+        "v2_area_aoa_pct": 75.7,
+        "delta_area_aoa_pp": 2.8,
+        "v1_ch4_aoa_pct": 64.9,
+        "v2_ch4_aoa_pct": 69.6,
+        "delta_ch4_aoa_pp": 4.8
+      },
+      {
+        "region": "Asia",
+        "pond_area_km2": 84549.1,
+        "v1_area_aoa_pct": 75.9,
+        "v2_area_aoa_pct": 78.3,
+        "delta_area_aoa_pp": 2.4,
+        "v1_ch4_aoa_pct": 66.6,
+        "v2_ch4_aoa_pct": 70.7,
+        "delta_ch4_aoa_pp": 4.1
+      },
+      {
+        "region": "East Asia",
+        "pond_area_km2": 39409.4,
+        "v1_area_aoa_pct": 96.8,
+        "v2_area_aoa_pct": 97.4,
+        "delta_area_aoa_pp": 0.5,
+        "v1_ch4_aoa_pct": 97.1,
+        "v2_ch4_aoa_pct": 97.5,
+        "delta_ch4_aoa_pp": 0.3
+      },
+      {
+        "region": "South Asia",
+        "pond_area_km2": 21126.2,
+        "v1_area_aoa_pct": 58.5,
+        "v2_area_aoa_pct": 65.6,
+        "delta_area_aoa_pp": 7.1,
+        "v1_ch4_aoa_pct": 59.4,
+        "v2_ch4_aoa_pct": 68.1,
+        "delta_ch4_aoa_pp": 8.8
+      },
+      {
+        "region": "Southeast Asia",
+        "pond_area_km2": 25938.5,
+        "v1_area_aoa_pct": 59.0,
+        "v2_area_aoa_pct": 60.3,
+        "delta_area_aoa_pp": 1.4,
+        "v1_ch4_aoa_pct": 45.9,
+        "v2_ch4_aoa_pct": 48.3,
+        "delta_ch4_aoa_pp": 2.4
+      },
+      {
+        "region": "Africa",
+        "pond_area_km2": 4906.7,
+        "v1_area_aoa_pct": 35.4,
+        "v2_area_aoa_pct": 44.7,
+        "delta_area_aoa_pp": 9.3,
+        "v1_ch4_aoa_pct": 43.7,
+        "v2_ch4_aoa_pct": 56.1,
+        "delta_ch4_aoa_pp": 12.4
+      },
+      {
+        "region": "Latin America",
+        "pond_area_km2": 4700.9,
+        "v1_area_aoa_pct": 48.9,
+        "v2_area_aoa_pct": 53.5,
+        "delta_area_aoa_pp": 4.6,
+        "v1_ch4_aoa_pct": 52.0,
+        "v2_ch4_aoa_pct": 60.2,
+        "delta_ch4_aoa_pp": 8.2
+      },
+      {
+        "region": "Europe",
+        "pond_area_km2": 3960.7,
+        "v1_area_aoa_pct": 90.8,
+        "v2_area_aoa_pct": 92.0,
+        "delta_area_aoa_pp": 1.3,
+        "v1_ch4_aoa_pct": 92.8,
+        "v2_ch4_aoa_pct": 94.1,
+        "delta_ch4_aoa_pp": 1.2
+      },
+      {
+        "region": "North America",
+        "pond_area_km2": 1889.2,
+        "v1_area_aoa_pct": 59.5,
+        "v2_area_aoa_pct": 59.9,
+        "delta_area_aoa_pp": 0.4,
+        "v1_ch4_aoa_pct": 67.8,
+        "v2_ch4_aoa_pct": 68.2,
+        "delta_ch4_aoa_pp": 0.4
+      }
+    ]
+  },
+  "aoa_v1_vs_v2_regional_jump": [
+    {
+      "region": "Global",
+      "pond_area_km2": 100121.9,
+      "v1_area_aoa_pct": 73.0,
+      "v2_area_aoa_pct": 64.2,
+      "delta_area_aoa_pp": -8.8,
+      "v1_ch4_aoa_pct": 64.9,
+      "v2_ch4_aoa_pct": 56.2,
+      "delta_ch4_aoa_pp": -8.7
+    },
+    {
+      "region": "Asia",
+      "pond_area_km2": 84549.1,
+      "v1_area_aoa_pct": 76.0,
+      "v2_area_aoa_pct": 67.6,
+      "delta_area_aoa_pp": -8.4,
+      "v1_ch4_aoa_pct": 66.6,
+      "v2_ch4_aoa_pct": 57.9,
+      "delta_ch4_aoa_pp": -8.7
+    },
+    {
+      "region": "East Asia",
+      "pond_area_km2": 39409.4,
+      "v1_area_aoa_pct": 96.9,
+      "v2_area_aoa_pct": 91.4,
+      "delta_area_aoa_pp": -5.5,
+      "v1_ch4_aoa_pct": 97.2,
+      "v2_ch4_aoa_pct": 89.6,
+      "delta_ch4_aoa_pp": -7.6
+    },
+    {
+      "region": "South Asia",
+      "pond_area_km2": 21126.2,
+      "v1_area_aoa_pct": 58.5,
+      "v2_area_aoa_pct": 53.2,
+      "delta_area_aoa_pp": -5.3,
+      "v1_ch4_aoa_pct": 59.4,
+      "v2_ch4_aoa_pct": 54.1,
+      "delta_ch4_aoa_pp": -5.3
+    },
+    {
+      "region": "Southeast Asia",
+      "pond_area_km2": 25938.5,
+      "v1_area_aoa_pct": 59.1,
+      "v2_area_aoa_pct": 43.5,
+      "delta_area_aoa_pp": -15.6,
+      "v1_ch4_aoa_pct": 46.1,
+      "v2_ch4_aoa_pct": 31.1,
+      "delta_ch4_aoa_pp": -15.0
+    },
+    {
+      "region": "Africa",
+      "pond_area_km2": 4906.7,
+      "v1_area_aoa_pct": 35.5,
+      "v2_area_aoa_pct": 28.5,
+      "delta_area_aoa_pp": -7.0,
+      "v1_ch4_aoa_pct": 43.9,
+      "v2_ch4_aoa_pct": 36.1,
+      "delta_ch4_aoa_pp": -7.8
+    },
+    {
+      "region": "Latin America",
+      "pond_area_km2": 4700.9,
+      "v1_area_aoa_pct": 48.9,
+      "v2_area_aoa_pct": 36.3,
+      "delta_area_aoa_pp": -12.6,
+      "v1_ch4_aoa_pct": 52.0,
+      "v2_ch4_aoa_pct": 45.0,
+      "delta_ch4_aoa_pp": -7.0
+    },
+    {
+      "region": "Europe",
+      "pond_area_km2": 3960.7,
+      "v1_area_aoa_pct": 91.0,
+      "v2_area_aoa_pct": 72.7,
+      "delta_area_aoa_pp": -18.3,
+      "v1_ch4_aoa_pct": 93.1,
+      "v2_ch4_aoa_pct": 75.6,
+      "delta_ch4_aoa_pp": -17.5
+    },
+    {
+      "region": "North America",
+      "pond_area_km2": 1889.2,
+      "v1_area_aoa_pct": 59.6,
+      "v2_area_aoa_pct": 57.0,
+      "delta_area_aoa_pp": -2.6,
+      "v1_ch4_aoa_pct": 67.8,
+      "v2_ch4_aoa_pct": 64.2,
+      "delta_ch4_aoa_pp": -3.6
+    }
+  ]
+}
